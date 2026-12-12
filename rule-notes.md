@@ -1,0 +1,61 @@
+Source: KPBR 2019 compiled (amended upto 19.03.2025), Rajesh T Varghese, cdn.web.lsgkerala.gov.in KPBR2025_0.pdf
+R29(1) car 5.5x2.7; 2W 3 sqm. R29(3) on total floor area. Table 9 A1: <=75 1/3DU; 75-185 1/DU; 185-300 1.5/DU; >300 2/DU. Fractions round up next whole.
+Table10: A2 90 up to 1200 then 60; B(i) schools 300; B(ii) higher ed 120; C 90; D 20 (wedding: auditorium or dining whichever higher; library excl stacking); E 90/1200/60; F >90sqm 90/1200/60; G1 240; G2 240; H 240; J 50. IT parks E 100.
+R29(5) +25% of area for 2W. (6) A1 flats +15% of Table9 visitors. (7) F,G1,G2,H loading 30 sqm per 1000 sqm or fraction exceeding first 700 sqm. (4)(i) driveway 3m; A1 <=8 units 2.4m. (ii) ramp 3.5 one way /5.5 two-way. (iii) aisle 4.0. (10) 50% mechanised. (12) EV charging.
+R34(1) bath 1.5 sqm side 1.1; latrine 1.1 sqm side 1.0; combined 2.2 side 1.1; height 2.2. R34(2) >50 sqm built up => 1 WC. R34(3) Table13 occupant load: A2,B,C,E,F 5.9; D,J 1.8; G1,G2,H,I 30 sqm/person; 2/3 male 1/3 female. Parking area inside bldg deductible.
+Table14 (see screenshots)
+== 2025 AMENDMENT (GO(P)54/2025, civilianz pdf 98 pages) ==
+R34 substituted (amend item 29, pdf p56): bath 1.5 sqm side 1.1; latrine 1.1 side 1.0; combined 2.2 side 1.1; height 2.10; urinal 0.60x0.70.
+R34(2)(i) floor area >50 sqm other than A1, toilet blocks, kitchen blocks => Tables 13,14,15. Sanitation area inside bldg deductible from floor area.
+Table13 (floor area per fitment, "and part thereof") cols: MWC, FWC, UrinalM, SpecialUrinal/addl WC Female, WBm, WBf, BathM, BathF
+A2 hotels/resorts/lodging: 1200,1200,300,900,300,300,-,-
+A2 hostels/dorm/old age etc: 125,125,300,300,125,125,125,125
+B educational: 475,300,600,600,475,475,-,-
+Table14 (C hospitals) cols MWC,FWC,UrM,SpF,WBm,WBf,Bath,Bedpan,Cleaner,Kitchen,Tap
+C-IP wards: 8beds,8beds,-,-,30beds,30beds,8beds,1/ward,1/ward,1/ward,50beds
+C-OP: 1200,1200,600,600,1200,1200,-,-,1/floor,-,300
+C-Admin: 300,175,175,175,300,300,1/floor,-,1/floor,-,300
+Table15 cols MWC,FWC,CommonWC(gender neutral),UrM,SpF,WBm,WBf,Drinking fountain
+D bus terminal/transport: MWC 900 for first 3600 + 1 per addl 1800; FWC same(?); Common 900 exceeding first 1800; Ur 600 first 1800 + 1 per addl 1800..; SpF 1800; WB 1 per 2 WC; fountain -
+D bus terminal (row1): MWC 900 first3600 then 1/1800 addl; FWC same; Common 1/900 exceeding first 1800; Ur 600 first1800 then 1/1800; SpF 1800; WB m/f 1 per 2 WC; fountain -
+D airport/railway (row2): MWC 725 first3600 then 1/1800; FWC same; Common 900 exceeding first 1800; Ur 600 first1800 then 1/1800; SpF 1800; WB 1 per 2 WC; -
+D other (row3): MWC 725 first1000 then 1/1500; FWC same; Common 900 exceeding first 1000; Ur 180 first1000 then 1/360; SpF 550 first1000 then 1/1100; WBm 720 first1000 then 1/1440; WBf same; fountain -
+D1 recreational: MWC -, FWC -, Common min 2 per 1000; Ur min 1 per 500; SpF min 1/1000; WBm min 1/1000; WBf min 1/1000; -
+E: MWC 250; FWC 250; Common min 1 per 900 for bldgs floor area >500; Ur 300; SpF 900; WBm 400; WBf 400; -
+F-commercial with ... (row6): -, -, min 1, min 1, ...
+F up to 100 m2: Common min 1, Urinal min 1, rest -
+F above 100: MWC 300, FWC 300, Common min 1 per 900 for floor area >1000, Ur 300, SpF 900, WBm 300, WBf 300
+G1,G2 industrial: MWC 1200, FWC 1200, Common -, Ur 1500, SpF 4500, WB -, -
+G3: Common min 1 for BUA up to 750, min 2 for ...
+G3: Common min 1 for BUA up to 750, min 2 for BUA above 750
+H storage: MWC 2250, FWC 2250, Common -, Ur 6000, SpF 6000, -
+I hazardous: MWC 1 for first 3000 + 1 per addl 4200; FWC same; Ur 6000; SpF 6000; drinking fountain 1 per 3000
+Notes: every WC with flushing/ablution; single-gender building -> whole building that gender; children<=6 -> 1 child-friendly toilet.
+IT parks: 75% of office. Table 15A reduction by floor area: <=2000 100%; 2000-5000 90%; 5000-8000 80%; 8000-12000 70%; 12000-18000 60%; >18000 50%.
+Hazardous <=5 workers: at least 1 WC. R34(3) segregated visitor sanitation for civil stations, panchayat/taluk/village offices, govt offices, ...
+R29 substituted (amend item 25, pdf p48): car 5.5x2.7, parallel 6.0x2.7, 2W 3 sqm min dim 1.5. (2) Tables 9,10. (3) total floor area.
+Table9 A1 apartments/flats: <=75 1 per 2 DU; 75-185 1/DU; 185-300 1.5/DU; >300 2/DU. (floor area measured from ext faces / centre line common walls)
+Table10: A2 90 up to 1170 then 60; hostels min 50%; hostels w/ educational same plot, old age, retirement, senior community, seminaries/convents, orphanages 25%.
+B(i) schools 300; B(ii) higher ed 120; C 90; D wedding/community/exhibition/convention/auditorium 15 (dining vs main hall larger?)
+D wedding etc: main hall (excl common lobby, passages) or dining hall whichever higher alone.
+D other 20; D1 recreational 250; E 90 up to 1170 then 60 (library excl stacking); F exceeding 90 sqm floor area: 90 up to 1170 then 60; G1 240; G2 240; H 240; J 60. (no I, G3 rows)
+Mixed occupancy: each separately in same plot. Non-A1: up to 75% (excl differently-abled parking) in another parking plot same ownership ...
+Parking plot within 200 m; max 70% of parking in parking plot mechanical. Fractions: add across occupancies then round up. IT/BT parks E: 1 per 100.
+R29(4)(i) driveway 3 m; A1 <=8 units 2.4 m. (ii) ramp 3.5 one-way/5.5 two-way, curves 4/6, slope <=1:7; two-way not needed if <=75 cars A1 / <=25 other. (iii) aisle 4.0. (iv)(v) headroom 2.2.
+R29(5) 2W: area = 25% of mandatory car parking area, as 2W units (3 sqm) rounded up; 2W driveway 1.2 m.
+R29(6) flats: +15% of Table 9 number for visitors. R29(7) loading per Table 10A.
+Table10A loading: F 30 sqm per 1000 sqm or fraction excluding first 700; G1/G2 30 per 800 excl first 500; H 30 per 700 excl first 300. Min one space 3.0x6.0. 
+R29(8) at least 50% of each mandatory yard vacant; remaining may be parking. (10) max 50% mechanised.
+R22(5) substituted (amend item 18(ii), pdf p27-28): Table 2 horizontal only: LT/MV up to & incl 11kV 1.20; HV >11kV to 33kV 2.00; EHV >33kV 2.00 + 0.30 per addl 33kV or part. Single-storied allowed w/ NOC from Chief Electrical Inspector.
+== FSI (amend item 23, pdf p43-45) ==
+Table 6 substituted: cols cov C1, cov C2, FSI C1, C1 w/ fee Rs5000/sqm extra, FSI C2, C2 w/fee
+A1 65,60,3,4,2.5,- ; A2 65,55,2.5,4,1.5,2.25 ; B<=HSS 35,35,2.5,3,1.5,1.75 ; B others 50,45,2.5,3,1.5,1.75 ; C 50,45,2.5,3.5,2.5,- ; D 40,35,1.5,2.5,0.7,1.25 ; D1 70,70,1.5,-,1.5,- ; E 60,50,3,4,3,- ; F 65,60,3,4,2.75,3.5 ; G1 65,55,3.5,-,2.75,- ; G2 65,50,3,-,2.5,- ; G3 75,75,-,-,-,- ; H 70,65,3,4,2.75,3.75 ; I 45,40,2,-,2,- ; J 65,60,3,3.5,2.75,3
+R27(2)(iv) IT parks E: FSI 7, cov 70%, no fee for govt/govt approved. (viii) commercial in commercial/TOD/CBD zones w/o scheme FSI: 70%, FSI 7.
+
+== KMBR 2019 amended by G.O.(P) 53/2025 (S.R.O. 1240/2025), buildingpermit.lsgkerala.gov.in/Content/Rules/KBR2025.pdf (191pp) ==
+R22(5) Table 2 (pdf p26): same as KPBR: 1.20 / 2.00 / 2.00+0.30 per addl 33kV.
+R27 Table 6 (pdf p41): single coverage; FSI no fee / +Rs5000 / +Rs7500
+A1 65,3,4,6; A2 65,2.5,4,-; B<=HSS 40,2.5,3,-; B others 50,2.5,3,-; C 50,2.5,3.5,-; D 40,1.5,2.5,-; D1 70,1.5,1.5,-; E 60,3,4,-; F 65,3,4,6; G1 65,3.5,4.5,5; G2 65,2.5,4,5; G3 75,2.5,-,-; H 70,3,4,-; I 45,1.2,-,-
+KMBR J 65,3,4,- (WebFetch). R27 IT parks FSI 7/70%; (viii) commercial zones 70%/7 — same as KPBR.
+KMBR R29 parking (pdf p44-): Tables 9,10,10A identical to KPBR values (WebFetch check).
+KMBR R34 (pdf p53-59): Tables 13,14,15,15A identical to KPBR; 34(2)(i) excludes A1 and stand-alone toilet blocks; 34(3) list: civil stations, municipal/taluk/village offices, govt/municipality offices, hospitals >1000 sqm BUA, bus/rail/air/water terminals, fuel stations.

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building Rule calculator</title>
+<meta name="claude:search" content="A phone-friendly calculator for Kerala Panchayat Building Rules 2019 as amended in 2025. Pick a tab to work out off-street parking and loading space, clearance from overhead electric lines, the number of toilets, urinals and wash basins a building needs, or the coverage and FSI (floor space index, FAR) allowed on a plot. A switch picks the panchayat rules (KPBR) or the municipality rules (KMBR). Each answer shows the rule and table it comes from. Blue and white with a red accent, in the style of a site engineer's pocket reference.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="description" content="Building Rule calculator for LENSFED members: parking, electric line clearance, sanitation and FSI under KPBR and KMBR 2019 with the 2025 amendments.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LENSFED Building Rule">
+<meta property="og:title" content="Building Rule calculator">
+<meta property="og:description" content="For LENSFED members: parking, electric line clearance, sanitation and FSI under KPBR and KMBR 2019 (2025 amendments).">
+<meta property="og:url" content="https://radiant-taffy-6574ab.netlify.app/">
+<meta property="og:image" content="https://radiant-taffy-6574ab.netlify.app/og-image.jpg">
+<meta property="og:image:secure_url" content="https://radiant-taffy-6574ab.netlify.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Building Rule calculator app icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://radiant-taffy-6574ab.netlify.app/og-image.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4fa3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Building Rule">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1526);--ink:light-dark(#0f1b33,#e8eef8);--mut:light-dark(#4d5b75,#9fb0cc);
+--blue:#1d4fa3;--blue2:light-dark(#e8effa,#16264a);--line:light-dark(#d5deec,#24365c);--red:#d92b2b;--ok:light-dark(#0b7a3e,#4fd08a);
+--card:light-dark(#ffffff,#111d35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:0}
+.brand{display:flex;gap:14px;align-items:center}
+.chip{background:#fff;border-radius:12px;padding:6px;flex:none;width:64px;height:64px;display:grid;place-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.seg button{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:14px;padding:6px 12px;min-height:40px}.seg button[aria-pressed=true]{background:#fff;color:#1d4fa3;border-color:#fff}
+.chip img{width:100%;height:auto;display:block}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:99px}
+h1{font-size:clamp(26px,5.5vw,40px);line-height:1.05;margin:6px 0 4px;font-weight:800}
+.sub{font-size:14px;opacity:.9;margin:0}
+nav{display:flex;gap:2px;font-size:15px;margin-top:18px;overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:12px 10px;border-radius:12px 12px 0 0;min-height:44px;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--blue);opacity:1}
+:root[data-theme=dark] nav a[aria-current=page]{color:#8fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{color:#8fb4ff}}
+main{padding-top:22px;padding-bottom:40px}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.res{background:var(--blue2);border:0}
+h2{font-size:22px;margin:0 0 4px;line-height:1.15}
+h3{font-size:17px;margin:18px 0 8px}
+.ref{font-size:13px;color:var(--mut);margin:0 0 14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,button{font:inherit;font-size:16px}
+input,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+:root[data-theme=dark] button.ghost{color:#8fb4ff;border-color:#8fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.ghost{color:#8fb4ff;border-color:#8fb4ff}}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row label{margin-top:0}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 44px}.row>div:first-child{grid-column:1/-1}}
+.lay li{display:block}.lay li b{display:block;font-size:15px;white-space:normal;font-weight:600}
+.x{background:transparent;color:var(--mut);border:1px solid var(--line);padding:0;width:44px}
+.a1{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.a1 label{font-weight:500;font-size:13px}
+@media(max-width:420px){.a1{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:14px}
+.chk input{width:22px;min-height:22px;height:22px;flex:none}
+.big{font-size:clamp(44px,10vw,64px);font-weight:800;line-height:1;color:var(--blue)}
+:root[data-theme=dark] .big{color:#8fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#8fb4ff}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:6px 0 10px}
+.kpi span{display:block;font-size:14px;color:var(--mut)}
+.kpi b{font-family:"Inter Tight",sans-serif;font-size:30px;line-height:1.1}
+.kpi.main b{font-size:clamp(40px,9vw,58px);color:var(--red);white-space:nowrap}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.list li b{font-family:"Inter Tight",sans-serif;font-size:18px;white-space:nowrap}
+.list li small{display:block;color:var(--mut);font-size:13px}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.warn{background:light-dark(#fdeaea,#3a1616);color:light-dark(#8a1717,#ffb3b3);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.good{color:var(--ok);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.presets button{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:6px 12px}
+.presets button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:22px;font-size:14px}
+footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
+@media(prefers-reduced-motion:no-preference){.big,.kpi b{transition:color .2s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="brand">
+   <div class="chip"><img src="logo.png" alt="LENSFED logo"></div>
+   <div>
+    <span class="tag">Building Rule</span>
+    <h1>Building Rule calculator</h1>
+    <p class="sub" id="sub"></p>
+    <div class="seg" role="group" aria-label="Rule book"><button type="button" id="rb-k" data-rb="kpbr">KPBR · Panchayat</button><button type="button" id="rb-m" data-rb="kmbr">KMBR · Municipality</button></div>
+   </div>
+  </div>
+  <nav aria-label="Calculators">
+   <a href="#parking" id="t-parking">Parking</a>
+   <a href="#electric" id="t-electric">Electric lines</a>
+   <a href="#sanitation" id="t-sanitation">Sanitation</a>
+   <a href="#fsi" id="t-fsi">FSI</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+
+<!-- PARKING -->
+<section id="v-parking">
+ <div class="grid">
+  <div class="panel">
+   <h2>Off-street parking</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rule 29, Tables 9, 10 &amp; 10A</p>
+   <p class="note" style="margin-top:0">Add one line per occupancy in the plot. Parking is worked out on total floor area (Rule 29(3)).</p>
+   <div id="prows"></div>
+   <button class="ghost" id="padd" type="button" style="margin-top:12px">Add occupancy</button>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Car parking spaces</span><b id="p-cars">0</b></div>
+    <div class="kpi"><span>Two-wheeler spaces</span><b id="p-tw">0</b></div>
+    <div class="kpi"><span>Loading/unloading area</span><b id="p-load">0 m²</b></div>
+   </div>
+   <ul class="list" id="p-list"></ul>
+   <h3>Layout minimums</h3>
+   <ul class="list lay" id="p-lay"></ul>
+   <p class="note">Fractions from each occupancy are added and then rounded up to the next whole number (Rule 29, note). On-street parking does not count.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ELECTRIC -->
+<section id="v-electric" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Clearance from overhead electric lines</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rule 22(5), Table 2 (as substituted in 2025)</p>
+   <label for="e-kv">Line voltage (kV)</label>
+   <input id="e-kv" type="number" inputmode="decimal" min="0" step="any" value="11">
+   <div class="presets" id="e-pre"></div>
+   <label for="e-d">Measured horizontal distance from the line to the building (m), optional</label>
+   <input id="e-d" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1.5">
+   <label class="chk"><input type="checkbox" id="e-single"> Single-storied building</label>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Minimum horizontal clearance</span><b id="e-out">1.20 m</b></div>
+   </div>
+   <p id="e-cat" style="margin:0"></p>
+   <p id="e-chk" style="margin:8px 0 0"></p>
+   <svg id="e-svg" viewBox="0 0 360 200" role="img" aria-label="Diagram of building and overhead line clearance"></svg>
+   <div id="e-warn"></div>
+   <p class="note">No building, addition or alteration may be made in the space between the building and the line inside this distance. The 2025 Table 2 gives horizontal clearances only; vertical clearance follows the electricity safety regulations the rule refers to.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SANITATION -->
+<section id="v-sanitation" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Sanitation facilities</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rule 34, Tables 13, 14, 15 &amp; 15A (as substituted in 2025)</p>
+   <label for="s-occ">Occupancy</label>
+   <select id="s-occ"></select>
+   <label for="s-area">Floor area (m²)</label>
+   <input id="s-area" type="number" inputmode="decimal" min="0" step="any" value="1200">
+   <p class="note" style="margin-top:4px">The area of sanitation facilities inside the building can be deducted (Rule 34(2)(i)).</p>
+   <div id="s-beds-box" hidden>
+    <label for="s-beds">Number of beds</label>
+    <input id="s-beds" type="number" inputmode="numeric" min="0" step="1" value="50">
+   </div>
+   <label class="chk" id="s-it-box" hidden><input type="checkbox" id="s-it"> IT / technology park (75% of office)</label>
+   <label class="chk" id="s-vis-box"><input type="checkbox" id="s-vis"> Needs a segregated visitor block (Rule 34(3))</label>
+   <details>
+    <summary>Minimum sizes, Rule 34(1)</summary>
+    <ul class="list">
+     <li><span>Bathroom (bath with shower)</span><b>1.50 m², side ≥ 1.1 m</b></li>
+     <li><span>Latrine</span><b>1.10 m², side ≥ 1.0 m</b></li>
+     <li><span>Combined bath and WC</span><b>2.2 m², side ≥ 1.1 m</b></li>
+     <li><span>Height of bathroom or latrine</span><b>2.10 m</b></li>
+     <li><span>Urinal</span><b>0.60 × 0.70 m</b></li>
+    </ul>
+   </details>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Water closets in total</span><b id="s-wc">0</b></div>
+    <div class="kpi"><span>Table 15A factor</span><b id="s-pct">100%</b></div>
+   </div>
+   <ul class="list" id="s-list"></ul>
+   <div id="s-visout"></div>
+   <div id="s-warn"></div>
+   <p class="note">Every WC needs its flushing system and ablution tap. A building for one gender only provides everything for that gender. A building only for children up to 6 years needs at least one child-friendly toilet.</p>
+  </div>
+ </div>
+</section>
+
+<!-- FSI -->
+<section id="v-fsi" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Coverage and FSI</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rule 27, Table 6 (as substituted in 2025)</p>
+   <label for="f-occ">Occupancy</label>
+   <select id="f-occ"></select>
+   <div id="f-cat-box"><label for="f-cat">Panchayat category</label>
+   <select id="f-cat"><option value="0">Category 1</option><option value="1">Category 2</option></select></div>
+   <label for="f-plot">Plot area</label>
+   <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px">
+    <input id="f-plot" type="number" inputmode="decimal" min="0" step="any" value="5">
+    <select id="f-unit" aria-label="Plot area unit"><option value="c">cents</option><option value="m">m²</option></select>
+   </div>
+   <p class="note" id="f-plotm" style="margin-top:4px"></p>
+   <label for="f-gf">Proposed ground coverage, optional (m²)</label>
+   <input id="f-gf" type="number" inputmode="decimal" min="0" step="any" placeholder="built-up area at ground level">
+   <label for="f-tfa">Proposed total floor area, optional (m²)</label>
+   <input id="f-tfa" type="number" inputmode="decimal" min="0" step="any" placeholder="all floors added together">
+   <label class="chk" id="f-it-box" hidden><input type="checkbox" id="f-it"> Government owned or approved IT park (FSI 7, coverage 70%)</label>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Floor area allowed</span><b id="f-tfamax">0 m²</b></div>
+    <div class="kpi"><span>With extra fee</span><b id="f-feemax">–</b></div>
+    <div class="kpi"><span>Ground coverage</span><b id="f-covmax">0 m²</b></div>
+   </div>
+   <ul class="list" id="f-list"></ul>
+   <div id="f-chk"></div>
+   <p class="note" id="f-fee-note"></p>
+   <p class="note">FSI = total floor area of all floors ÷ plot area. Coverage = built-up area at ground level ÷ plot area. Commercial buildings in commercial, TOD and CBD zones of town planning schemes that set no FSI or coverage get coverage 70% and FSI 7, with fees as the scheme decides (Rule 27(2)(viii)). Yards and other rules often limit the building before FSI does.</p>
+  </div>
+ </div>
+</section>
+
+</div></main>
+
+<footer class="band">
+ <div class="wrap">
+  <b>Building Rule Sub Committee</b> · LENSFED<br>
+  <span id="foot"></span> A quick-check tool: confirm against the gazette before submitting drawings.
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=Math.ceil, num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-IN');
+let store={};try{store=JSON.parse(localStorage.getItem('kpbr-calc')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('kpbr-calc',JSON.stringify(store))}catch(e){}};
+let RB=store.rb==='kmbr'?'kmbr':'kpbr';
+const RBINFO={kpbr:{sub:'Kerala Panchayat Building Rules 2019, as amended by G.O.(P) No. 54/2025/LSGD',foot:'Based on KPBR 2019 as amended up to G.O.(P) No. 54/2025/LSGD (S.R.O. 1241/2025, 29 Oct 2025).'},
+ kmbr:{sub:'Kerala Municipality Building Rules 2019, as amended by G.O.(P) No. 53/2025/LSGD',foot:'Based on KMBR 2019 as amended up to G.O.(P) No. 53/2025/LSGD (S.R.O. 1240/2025, 29 Oct 2025).'}};
+const recalc=[];
+function setRB(v){RB=v;store.rb=v;save();
+ $('sub').textContent=RBINFO[v].sub;$('foot').textContent=RBINFO[v].foot;
+ document.querySelectorAll('.rb').forEach(e=>e.textContent=v.toUpperCase());
+ $('rb-k').setAttribute('aria-pressed',String(v==='kpbr'));$('rb-m').setAttribute('aria-pressed',String(v==='kmbr'));
+ recalc.forEach(f=>f())}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
+
+/* ---------- tabs ---------- */
+const views=['parking','electric','sanitation','fsi'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
+ views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
+addEventListener('hashchange',route);route();
+
+/* ---------- PARKING ---------- */
+const tier=(a,r1,cap,r2)=>a<=cap?a/r1:cap/r1+(a-cap)/r2;
+const POCC=[
+ {k:'a1',n:'A1 – Apartments / flats (Table 9)'},
+ {k:'a2',n:'A2 – Lodging houses, special residential',f:a=>tier(a,90,1170,60),r:'90 m² up to 1170 m², then 60 m²'},
+ {k:'a2h',n:'A2 – Hostel',f:a=>tier(a,90,1170,60)*.5,r:'50% of A2 rate'},
+ {k:'a2s',n:'A2 – Hostel with school/college in same plot, old age home, retirement home, senior living, seminary, convent, orphanage',f:a=>tier(a,90,1170,60)*.25,r:'25% of A2 rate'},
+ {k:'b1',n:'B – High school, HSS, ITI, technical school',f:a=>a/300,r:'1 per 300 m²'},
+ {k:'b2',n:'B – Higher educational institution',f:a=>a/120,r:'1 per 120 m²'},
+ {k:'c',n:'C – Medical / hospital',f:a=>a/90,r:'1 per 90 m²'},
+ {k:'dw',n:'D – Wedding, community, exhibition, convention hall, auditorium',f:a=>a/15,r:'1 per 15 m² of main hall or dining hall, whichever is more'},
+ {k:'do',n:'D – Assembly, other',f:a=>a/20,r:'1 per 20 m²'},
+ {k:'d1',n:'D1 – Recreational construction',f:a=>a/250,r:'1 per 250 m²'},
+ {k:'e',n:'E – Office',f:a=>tier(a,90,1170,60),r:'90 m² up to 1170 m², then 60 m²'},
+ {k:'eit',n:'E – Govt / approved IT or BT park',f:a=>a/100,r:'1 per 100 m²'},
+ {k:'f',n:'F – Mercantile / commercial',f:a=>a<=90?0:tier(a,90,1170,60),r:'over 90 m² only: 90 m² up to 1170 m², then 60 m²',ld:[700,1000]},
+ {k:'g1',n:'G1 – Industrial I',f:a=>a/240,r:'1 per 240 m²',ld:[500,800]},
+ {k:'g2',n:'G2 – Industrial II',f:a=>a/240,r:'1 per 240 m²',ld:[500,800]},
+ {k:'h',n:'H – Storage',f:a=>a/240,r:'1 per 240 m²',ld:[300,700]},
+ {k:'j',n:'J – Multiplex complex',f:a=>a/60,r:'1 per 60 m²'}];
+const BANDS=[['≤ 75 m²',.5],['75–185 m²',1],['185–300 m²',1.5],['> 300 m²',2]];
+let prows=store.prows||[{k:'f',a:450},{k:'a1',u:[0,4,2,0]}];
+function prow(r,i){
+ const opts=POCC.map(o=>`<option value="${o.k}"${o.k===r.k?' selected':''}>${o.n}</option>`).join('');
+ const a1=r.k==='a1';
+ return `<div class="row" data-i="${i}">
+  <div><label for="po${i}">Occupancy</label><select id="po${i}" data-f="k">${opts}</select></div>
+  <div>${a1?'<label>&nbsp;</label><span class="note">Units by floor area</span>':`<label for="pa${i}">Floor area (m²)</label><input id="pa${i}" data-f="a" type="number" inputmode="decimal" min="0" step="any" value="${r.a??''}">`}</div>
+  <button type="button" class="x" data-del="${i}" aria-label="Remove line">✕</button>
+  ${a1?`<div class="a1">${BANDS.map((b,j)=>`<div><label for="pu${i}_${j}">${b[0]}</label><input id="pu${i}_${j}" data-u="${j}" type="number" inputmode="numeric" min="0" step="1" value="${(r.u||[])[j]||''}"></div>`).join('')}</div>`:''}
+ </div>`}
+function drawP(){ $('prows').innerHTML=prows.map(prow).join(''); calcP() }
+$('prows').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row)return;const r=prows[+row.dataset.i];
+ if(e.target.dataset.f==='k'){r.k=e.target.value;if(r.k==='a1'){r.u=r.u||[0,0,0,0]}drawP();return}
+ if(e.target.dataset.f==='a')r.a=e.target.value;
+ if(e.target.dataset.u!=null){r.u=r.u||[0,0,0,0];r.u[+e.target.dataset.u]=e.target.value}
+ calcP()});
+$('prows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;prows.splice(+d.dataset.del,1);drawP()});
+$('padd').addEventListener('click',()=>{prows.push({k:'e',a:''});drawP()});
+function calcP(){
+ store.prows=prows;save();
+ let raw=0,a1raw=0,a1units=0,onlyA1=true,load=0,lines=[];
+ prows.forEach(r=>{const o=POCC.find(x=>x.k===r.k);if(!o)return;
+  if(o.k==='a1'){const u=(r.u||[]).map(num);const s=u.reduce((t,v,j)=>t+v*BANDS[j][1],0);a1raw+=s;a1units+=u.reduce((t,v)=>t+v,0);raw+=s;
+   lines.push([o.n,`${u.reduce((t,v)=>t+v,0)} units · Table 9`,s]);return}
+  onlyA1=false;const a=num(r.a);const s=o.f(a);raw+=s;
+  lines.push([o.n,`${fmt(a)} m² · ${o.r}`,s]);
+  if(o.ld&&a>o.ld[0]){const l=30*C((a-o.ld[0])/o.ld[1]);load+=l;lines.push(['Loading/unloading for '+o.n.split(' – ')[0],`30 m² per ${o.ld[1]} m² beyond the first ${o.ld[0]} m² · Table 10A`,l+' m²'])}
+ });
+ const cars=C(raw-1e-9);const vis=a1raw>0?C(.15*C(a1raw-1e-9)-1e-9):0;const totalCars=cars+vis;
+ const tw=totalCars?C(.25*totalCars*5.5*2.7/3-1e-9):0;
+ $('p-cars').textContent=totalCars;$('p-tw').textContent=tw;$('p-load').textContent=load+' m²';
+ const li=lines.map(([n,s,v])=>`<li><span>${n}<small>${s}</small></span><b>${typeof v==='number'?fmt(v):v}</b></li>`);
+ li.push(`<li><span>Mandatory car spaces<small>sum of the lines above, rounded up</small></span><b>${cars}</b></li>`);
+ if(vis)li.push(`<li><span>Visitor parking for flats<small>15% of the Table 9 number · Rule 29(6)</small></span><b>+${vis}</b></li>`);
+ li.push(`<li><span>Two-wheeler spaces<small>area = 25% of car parking area (${totalCars} × 5.5 × 2.7 m), in 3 m² units · Rule 29(5)</small></span><b>${tw}</b></li>`);
+ if(totalCars)li.push(`<li><span>Mechanised parking allowed<small>up to 50% of car spaces · Rule 29(10)</small></span><b>≤ ${Math.floor(totalCars/2)}</b></li>`);
+ $('p-list').innerHTML=li.join('');
+ const dw=onlyA1&&a1units>0&&a1units<=8?'2.4 m (A1 with 8 units or fewer)':'3.0 m';
+ $('p-lay').innerHTML=[
+  ['Car space','5.5 × 2.7 m (parallel 6.0 × 2.7 m) · Rule 29(1)'],
+  ['Two-wheeler space','3 m², min. side 1.5 m · driveway 1.2 m'],
+  ['Driveway to car parking',dw+' · Rule 29(4)(i)'],
+  ['Aisle between parking rows','4.0 m · Rule 29(4)(iii)'],
+  ['Ramp width','3.5 m one-way, 5.5 m two-way; 4 m / 6 m at curves; slope ≤ 1:7'],
+  ['Headroom','2.2 m on drives, ramps and parking floors'],
+  ...(load?[['Loading bay','at least one 3.0 × 6.0 m bay inside the loading area']]:[])
+ ].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+}
+drawP();
+
+/* ---------- ELECTRIC ---------- */
+const PRE=[['LT 415 V',.415],['11 kV',11],['33 kV',33],['66 kV',66],['110 kV',110],['220 kV',220],['400 kV',400]];
+$('e-pre').innerHTML=PRE.map(p=>`<button type="button" data-kv="${p[1]}">${p[0]}</button>`).join('');
+$('e-pre').addEventListener('click',e=>{const b=e.target.closest('[data-kv]');if(!b)return;$('e-kv').value=b.dataset.kv;calcE()});
+['e-kv','e-d','e-single'].forEach(id=>$(id).addEventListener('input',calcE));
+if(store.e){$('e-kv').value=store.e.kv??11;$('e-d').value=store.e.d??'';$('e-single').checked=!!store.e.s}
+function calcE(){
+ const kv=num($('e-kv').value),d=parseFloat($('e-d').value),single=$('e-single').checked;
+ store.e={kv:$('e-kv').value,d:$('e-d').value,s:single};save();
+ let c,cat;
+ if(kv<=11){c=1.2;cat='Low and medium voltage line, up to and including 11,000 V'}
+ else if(kv<=33){c=2;cat='High voltage line, above 11,000 V up to and including 33,000 V'}
+ else{const steps=C((kv-33)/33-1e-9);c=2+.3*steps;cat=`Extra high voltage line above 33,000 V: 2.00 m + 0.30 m × ${steps} (each extra 33 kV or part)`}
+ $('e-out').textContent=c.toFixed(2)+' m';$('e-cat').textContent=cat;
+ [...$('e-pre').children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.kv===kv)));
+ const ok=isFinite(d)&&d>=0?d>=c-1e-9:null;
+ $('e-chk').innerHTML=ok===null?'':ok?`<span class="good">Meets the clearance:</span> ${fmt(d)} m available, ${c.toFixed(2)} m needed.`:`<span class="bad">Short by ${fmt(c-d)} m:</span> ${fmt(d)} m available, ${c.toFixed(2)} m needed.`;
+ $('e-warn').innerHTML=ok===false&&single?'<div class="warn">A single-storied building can still be allowed if the applicant produces a no-objection certificate from the Chief Electrical Inspector, or an officer he authorises, before the permit is issued (Rule 22(5), proviso).</div>':ok===false?'<div class="warn">A multi-storey building cannot be placed inside this clearance. Only single-storied buildings can use the Chief Electrical Inspector NOC route.</div>':'';
+ // diagram
+ const show=ok===null?c:d,scale=Math.min(60,180/Math.max(c,show,1));
+ const lx=60,bx=lx+show*scale,cx=lx+c*scale,col=ok===false?'var(--red)':'var(--blue)';
+ $('e-svg').innerHTML=`
+  <line x1="${lx}" y1="20" x2="${lx}" y2="180" stroke="var(--mut)" stroke-width="2"/>
+  <rect x="${lx-6}" y="20" width="12" height="160" fill="var(--mut)" opacity=".25"/>
+  <circle cx="${lx}" cy="40" r="6" fill="var(--red)"/>
+  <text x="${lx-8}" y="196" font-size="12" fill="var(--ink)" text-anchor="middle">Line</text>
+  <rect x="${lx}" y="60" width="${c*scale}" height="120" fill="var(--red)" opacity=".12"/>
+  <line x1="${cx}" y1="55" x2="${cx}" y2="180" stroke="var(--red)" stroke-dasharray="4 4"/>
+  <rect x="${bx}" y="${single?120:70}" width="${Math.max(60,330-bx)}" height="${single?60:110}" fill="${col}" opacity=".9"/>
+  ${single?'':`<line x1="${bx}" y1="125" x2="${Math.max(bx+60,330)}" y2="125" stroke="var(--bg)" stroke-width="2"/>`}
+  <line x1="${lx}" y1="46" x2="${cx}" y2="46" stroke="var(--ink)" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+  <text x="${(lx+cx)/2}" y="38" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">${c.toFixed(2)} m</text>
+  <text x="${Math.min(bx+8,300)}" y="${single?114:64}" font-size="12" fill="var(--ink)">Building</text>`;
+}
+calcE();
+
+/* ---------- SANITATION ---------- */
+const per=(a,r)=>a>0?C(a/r-1e-9):0;
+const step=(a,first,r1,r2)=>per(Math.min(a,first),r1)+per(Math.max(0,a-first),r2);
+const F={mwc:'Male WC',fwc:'Female WC',cwc:'Common WC (gender neutral)',ur:'Urinals (male)',sp:'Special urinal for female / additional WC',wbm:'Wash basins, male',wbf:'Wash basins, female',bm:'Bath / WC with bath, male',bf:'Bath / WC with bath, female',bath:'Bath with shower',bed:'Bed-pan washing sink',cln:'Cleaners sink',kit:'Kitchen sink and dish washer (where kitchen is provided)',tap:'Water tap with drainage near WCs and urinals',ftn:'Drinking water fountain'};
+const SOCC=[
+ {k:'a2h',t:13,n:'A2 – Hotel, resort, lodging, tourist home',f:a=>({mwc:per(a,1200),fwc:per(a,1200),ur:per(a,300),sp:per(a,900),wbm:per(a,300),wbf:per(a,300)})},
+ {k:'a2d',t:13,n:'A2 – Hostel, dormitory, seminary, convent, orphanage, old age or retirement home',f:a=>({mwc:per(a,125),fwc:per(a,125),ur:per(a,300),sp:per(a,300),wbm:per(a,125),wbf:per(a,125),bm:per(a,125),bf:per(a,125)})},
+ {k:'b',t:13,n:'B – Educational',f:a=>({mwc:per(a,475),fwc:per(a,300),ur:per(a,600),sp:per(a,600),wbm:per(a,475),wbf:per(a,475)})},
+ {k:'cip',t:14,n:'C – Hospital with in-patient wards',beds:1,f:(a,b)=>({mwc:per(b,8),fwc:per(b,8),wbm:per(b,30),wbf:per(b,30),bath:per(b,8),bed:'1 per ward',cln:'1 per ward',kit:'1 per ward',tap:per(b,50)})},
+ {k:'cop',t:14,n:'C – Hospital with out-patients',f:a=>({mwc:per(a,1200),fwc:per(a,1200),ur:per(a,600),sp:per(a,600),wbm:per(a,1200),wbf:per(a,1200),cln:'1 per floor',tap:per(a,300)})},
+ {k:'cad',t:14,n:'C – Hospital administration building',f:a=>({mwc:per(a,300),fwc:per(a,175),ur:per(a,175),sp:per(a,175),wbm:per(a,300),wbf:per(a,300),bath:'1 per floor',cln:'1 per floor',tap:per(a,300)})},
+ {k:'dbus',t:15,n:'D – Bus terminal and other transport terminals',f:a=>{const m=step(a,3600,900,1800);return{mwc:m,fwc:m,cwc:per(Math.max(0,a-1800),900),ur:step(a,1800,600,1800),sp:per(a,1800),wbm:C(m/2),wbf:C(m/2)}}},
+ {k:'dair',t:15,n:'D – Airport, railway station',f:a=>{const m=step(a,3600,725,1800);return{mwc:m,fwc:m,cwc:per(Math.max(0,a-1800),900),ur:step(a,1800,600,1800),sp:per(a,1800),wbm:C(m/2),wbf:C(m/2)}}},
+ {k:'doth',t:15,n:'D – Assembly, other',f:a=>{const m=step(a,1000,725,1500);const w=step(a,1000,720,1440);return{mwc:m,fwc:m,cwc:per(Math.max(0,a-1000),900),ur:step(a,1000,180,360),sp:step(a,1000,550,1100),wbm:w,wbf:w}}},
+ {k:'d1',t:15,n:'D1 – Recreational construction',f:a=>({cwc:2*per(a,1000),ur:per(a,500),sp:per(a,1000),wbm:per(a,1000),wbf:per(a,1000)})},
+ {k:'e',t:15,n:'E – Office',it:1,f:a=>({mwc:per(a,250),fwc:per(a,250),cwc:a>500?per(a,900):0,ur:per(a,300),sp:per(a,900),wbm:per(a,400),wbf:per(a,400)})},
+ {k:'f',t:15,n:'F – Commercial / mercantile',f:a=>a<=100?{cwc:1,ur:1}:{mwc:per(a,300),fwc:per(a,300),cwc:a>1000?per(a,900):0,ur:per(a,300),sp:per(a,900),wbm:per(a,300),wbf:per(a,300)}},
+ {k:'g12',t:15,n:'G1, G2 – Industrial',f:a=>({mwc:per(a,1200),fwc:per(a,1200),ur:per(a,1500),sp:per(a,4500)})},
+ {k:'g3',t:15,n:'G3',f:a=>({cwc:a<=750?1:2})},
+ {k:'h',t:15,n:'H – Storage',f:a=>({mwc:per(a,2250),fwc:per(a,2250),ur:per(a,6000),sp:per(a,6000)})},
+ {k:'i',t:15,n:'I – Hazardous',f:a=>{const m=1+per(Math.max(0,a-3000),4200);return{mwc:m,fwc:m,ur:per(a,6000),sp:per(a,6000),ftn:per(a,3000)}}}];
+$('s-occ').innerHTML=SOCC.map(o=>`<option value="${o.k}">${o.n}</option>`).join('');
+if(store.s){$('s-occ').value=store.s.k||'e';$('s-area').value=store.s.a??1200;$('s-beds').value=store.s.b??50;$('s-it').checked=!!store.s.it;$('s-vis').checked=!!store.s.v}else $('s-occ').value='e';
+['s-occ','s-area','s-beds','s-it','s-vis'].forEach(id=>$(id).addEventListener('input',calcS));
+const pct15A=a=>a<=2000?1:a<=5000?.9:a<=8000?.8:a<=12000?.7:a<=18000?.6:.5;
+function calcS(){
+ const o=SOCC.find(x=>x.k===$('s-occ').value)||SOCC[0];const a=num($('s-area').value),b=num($('s-beds').value),it=$('s-it').checked&&o.it,vis=$('s-vis').checked;
+ store.s={k:o.k,a:$('s-area').value,b:$('s-beds').value,it:$('s-it').checked,v:vis};save();
+ $('s-beds-box').hidden=!o.beds;$('s-it-box').hidden=!o.it;$('s-vis-box').hidden=o.t===13;
+ const warn=[];
+ if(a<=50&&!o.beds){$('s-list').innerHTML='';$('s-wc').textContent='–';$('s-pct').textContent='–';$('s-visout').innerHTML='';
+  $('s-warn').innerHTML='<div class="warn">Tables 13–15 apply to buildings with floor area above 50 m² (other than A1 residential, toilet blocks and kitchen blocks) under Rule 34(2)(i). Enter a larger floor area.</div>';return}
+ const p=pct15A(a)*(it?.75:1);const base=o.f(a,b);const out={};
+ for(const k in base){const v=base[k];out[k]=typeof v==='number'?(v>0?C(v*p-1e-9):0):v}
+ const wc=['mwc','fwc','cwc'].reduce((t,k)=>t+(typeof out[k]==='number'?out[k]:0),0);
+ $('s-wc').textContent=wc;$('s-pct').textContent=Math.round(p*100)+'%';
+ $('s-list').innerHTML=Object.keys(out).filter(k=>out[k]!==0).map(k=>{const v=out[k],bv=base[k];
+  return `<li><span>${F[k]}${typeof v==='number'&&v!==bv?`<small>${bv} before reduction</small>`:''}</span><b>${v}</b></li>`}).join('')+
+  `<li><span>Source<small>Table ${o.t}${o.t!==14||o.k!=='cip'?', rates per m² of floor area “and part thereof”':', rates per bed'}${p<1?`; reduced to ${Math.round(p*100)}%${it?' (IT park 75% × Table 15A)':' by Table 15A'}`:''}</small></span><b></b></li>`;
+ if(o.k==='i')warn.push('Where the total number of workers does not exceed 5, at least one water closet is enough (Rule 34(2), proviso).');
+ if(o.k==='f'&&a<=100)warn.push('Commercial buildings up to 100 m² need a minimum of one common WC and one urinal.');
+ $('s-warn').innerHTML=warn.map(w=>`<div class="warn">${w}</div>`).join('');
+ if(vis&&o.t!==13){const t=x=>typeof out[x]==='number'?out[x]:0;
+  const v=[['Male WC',Math.max(1,C(.1*t('mwc')-1e-9))],['Urinal',Math.max(1,C(.1*t('ur')-1e-9))],['Wash basin, male',Math.max(1,C(.1*t('wbm')-1e-9))],['Female WC',Math.max(1,C(.1*t('fwc')-1e-9))],['Wash basin, female',Math.max(1,C(.1*t('wbf')-1e-9))],['WC for disabled persons',1],['Wash basin for disabled persons',1]];
+  $('s-visout').innerHTML=`<h3>Segregated visitor block</h3><ul class="list">${v.map(([n,c])=>`<li><span>${n}</span><b>${c}</b></li>`).join('')}</ul><p class="note">10% of the Table 14/15 numbers, with the minimums in Rule 34(3)(b), entered from a common area and open to the public in working hours. Required for the new buildings listed in Rule 34(3)(a), such as civil stations, ${RB==="kmbr"?"municipal":"panchayat"}, taluk and village offices, hospitals over 1000 m² built-up area, bus and railway stations, airports, water transport terminals and fuel stations. Disabled-access sizes follow Rule 42.</p>`}
+ else $('s-visout').innerHTML='';
+}
+calcS();
+
+/* ---------- FSI ---------- */
+// KPBR Table 6: [name, cov c1, cov c2, fsi c1, c1 with Rs5000, fsi c2, c2 with Rs5000, flag]
+const T6=[
+ ['A1 – Residential',65,60,3,4,2.5,null],
+ ['A2 – Lodging houses and special residential',65,55,2.5,4,1.5,2.25],
+ ['B – Educational, up to higher secondary',35,35,2.5,3,1.5,1.75],
+ ['B – Educational, others',50,45,2.5,3,1.5,1.75],
+ ['C – Medical / hospital',50,45,2.5,3.5,2.5,null],
+ ['D – Assembly',40,35,1.5,2.5,0.7,1.25],
+ ['D1 – Assembly (recreational)',70,70,1.5,null,1.5,null],
+ ['E – Office',60,50,3,4,3,null,'it'],
+ ['F – Mercantile / commercial',65,60,3,4,2.75,3.5],
+ ['G1 – Industrial I',65,55,3.5,null,2.75,null],
+ ['G2 – Industrial II',65,50,3,null,2.5,null],
+ ['G3 – Industrial III',75,75,null,null,null,null],
+ ['H – Storage',70,65,3,4,2.75,3.75],
+ ['I – Hazardous',45,40,2,null,2,null],
+ ['J – Multiplex complex',65,60,3,3.5,2.75,3]];
+// KMBR Table 6 (same row order): [coverage, fsi, with Rs5000, with Rs7500]
+const M6=[[65,3,4,6],[65,2.5,4,null],[40,2.5,3,null],[50,2.5,3,null],[50,2.5,3.5,null],[40,1.5,2.5,null],[70,1.5,null,null],[60,3,4,null],[65,3,4,6],[65,3.5,4.5,5],[65,2.5,4,5],[75,2.5,null,null],[70,3,4,null],[45,1.2,null,null],[65,3,4,null]];
+$('f-occ').innerHTML=T6.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
+const fs=store.f||{o:0,c:0,p:5,u:'c',g:'',t:''};
+$('f-occ').value=fs.o;$('f-cat').value=fs.c;$('f-plot').value=fs.p;$('f-unit').value=fs.u;$('f-gf').value=fs.g;$('f-tfa').value=fs.t;$('f-it').checked=!!fs.it;
+['f-occ','f-cat','f-plot','f-unit','f-gf','f-tfa','f-it'].forEach(id=>$(id).addEventListener('input',calcF));
+const CENT=40.4686,rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function calcF(){
+ const i=+$('f-occ').value,c=+$('f-cat').value,u=$('f-unit').value,row=T6[i],km=RB==='kmbr';
+ store.f={o:i,c,p:$('f-plot').value,u,g:$('f-gf').value,t:$('f-tfa').value,it:$('f-it').checked};save();
+ $('f-cat-box').hidden=km;
+ $('f-it-box').hidden=row[7]!=='it';const it=row[7]==='it'&&$('f-it').checked;
+ const pv=num($('f-plot').value),plot=u==='c'?pv*CENT:pv;
+ $('f-plotm').textContent=u==='c'?`= ${fmt(plot)} m² (1 cent = 40.47 m²)`:`= ${fmt(plot/CENT)} cents`;
+ // tiers: [fsi, fee per m² for area above the previous tier]
+ let cov,f0,tiers=[];
+ if(km){const m=M6[i];cov=m[0];f0=m[1];if(m[2]!=null)tiers.push([m[2],5000]);if(m[3]!=null)tiers.push([m[3],7500])}
+ else{cov=c?row[2]:row[1];f0=c?row[5]:row[3];const x=c?row[6]:row[4];if(x!=null)tiers.push([x,5000])}
+ if(it){cov=70;f0=7;tiers=[]}
+ const covA=plot*cov/100,a0=f0==null?null:plot*f0,top=tiers.length?tiers[tiers.length-1][0]:null,a1=top==null?null:plot*top;
+ const feeFor=t=>{let fee=0,prev=a0;for(const[f,r]of tiers){const cap=plot*f;if(t>prev)fee+=(Math.min(t,cap)-prev)*r;prev=cap}return fee};
+ $('f-covmax').textContent=fmt(covA)+' m²';
+ $('f-tfamax').textContent=a0==null?'Not set':Math.floor(a0)+' m²';$('f-feemax').textContent=a1==null?'–':Math.floor(a1)+' m²';
+ const li=[[km?'Coverage':`Coverage, Category ${c+1}`,cov+'%',fmt(covA)+' m²']];
+ if(a0==null)li.push(['FSI','Table 6 gives no FSI for this occupancy','–']);
+ else{li.push(['FSI without extra fee','FSI '+f0,fmt(a0)+' m²']);
+  if(!tiers.length)li.push(['FSI with extra fee',it?'No extra-fee FSI; fee not applicable to these IT parks':'Not available for this occupancy'+(km?'':' and category'),'–']);
+  let prev=f0;for(const[f,r]of tiers){li.push([`FSI ${f} with extra fee`,`₹${r.toLocaleString('en-IN')} per m² for the area from FSI ${prev} to ${f}`,fmt(plot*f)+' m²']);prev=f}
+  if(a1!=null)li.push(['Most fee payable','to build up to FSI '+top,rs(feeFor(a1))])}
+ $('f-list').innerHTML=li.map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${v}</b></li>`).join('');
+ $('f-fee-note').textContent=km&&tiers.length>1?'KMBR Table 6 sets two fee levels. The app charges ₹5,000 per m² up to the first extra FSI and ₹7,500 per m² beyond it. Confirm this reading with your municipality.':'';
+ const g=parseFloat($('f-gf').value),t=parseFloat($('f-tfa').value),out=[];
+ if(g>0&&plot>0){const pc=g/plot*100;out.push(g<=covA+1e-9?`<p><span class="good">Coverage OK:</span> ${fmt(pc)}% used of ${cov}%.</p>`:`<p><span class="bad">Coverage over by ${fmt(g-covA)} m²:</span> ${fmt(pc)}% against ${cov}%.</p>`)}
+ if(t>0&&plot>0&&a0!=null){const f=t/plot;
+  if(t<=a0+1e-9)out.push(`<p><span class="good">FSI OK:</span> ${f.toFixed(2)} against ${f0}, no extra fee.</p>`);
+  else if(a1!=null&&t<=a1+1e-9)out.push(`<p><span class="good">Allowed with fee:</span> FSI ${f.toFixed(2)}. Extra area ${fmt(t-a0)} m², fee <b>${rs(feeFor(t))}</b>.</p>`);
+  else out.push(`<p><span class="bad">FSI exceeded:</span> ${f.toFixed(2)} against a maximum of ${top??f0}. Reduce by ${fmt(t-(a1??a0))} m².</p>`)}
+ $('f-chk').innerHTML=out.join('');
+}
+recalc.push(calcF,calcS);
+setRB(RB);
+}
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

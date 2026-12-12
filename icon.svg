@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63c2"/><stop offset="1" stop-color="#173f86"/></linearGradient></defs>
+ <rect width="512" height="512" rx="112" fill="url(#g)"/>
+ <!-- set square -->
+ <path d="M92 96 L92 420 L398 420 Z" fill="#fff"/>
+ <path d="M142 226 L142 370 L286 370 Z" fill="#1f4fa3"/>
+ <!-- ruler ticks on the vertical edge -->
+ <g stroke="#1f4fa3" stroke-width="8" stroke-linecap="round">
+  <line x1="92" y1="140" x2="114" y2="140"/><line x1="92" y1="180" x2="106" y2="180"/>
+  <line x1="92" y1="220" x2="114" y2="220"/><line x1="92" y1="260" x2="106" y2="260"/>
+  <line x1="92" y1="300" x2="114" y2="300"/><line x1="92" y1="340" x2="106" y2="340"/>
+ </g>
+ <!-- calculator -->
+ <rect x="268" y="232" width="168" height="208" rx="26" fill="#d92b2b" stroke="#fff" stroke-width="10"/>
+ <rect x="292" y="258" width="120" height="44" rx="8" fill="#fff"/>
+ <g fill="#fff">
+  <rect x="292" y="320" width="32" height="28" rx="6"/><rect x="336" y="320" width="32" height="28" rx="6"/><rect x="380" y="320" width="32" height="28" rx="6"/>
+  <rect x="292" y="360" width="32" height="28" rx="6"/><rect x="336" y="360" width="32" height="28" rx="6"/><rect x="380" y="360" width="32" height="56" rx="6"/>
+  <rect x="292" y="400" width="76" height="16" rx="6"/>
+ </g>
+</svg>
