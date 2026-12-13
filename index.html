@@ -503,6 +503,9 @@ function calcP(){
  li.push(`<li><span>Mandatory car spaces<small>sum of the lines above, rounded up</small></span><b>${cars}</b></li>`);
  if(vis)li.push(`<li><span>Visitor parking for flats<small>15% of the Table 9 number · Rule 29(6)</small></span><b>+${vis}</b></li>`);
  li.push(`<li><span>Two-wheeler spaces<small>area = 25% of car parking area (${totalCars} × 5.5 × 2.7 m), in 3 m² units · Rule 29(5)</small></span><b>${tw}</b></li>`);
+ const r42=prows.some(r=>!['d1','h'].includes(r.k)&&(r.k==='a1'?((r.u||[]).map(num).reduce((t,v)=>t+v,0)>0):num(r.a)>0));
+ const dis=r42&&totalCars?Math.max(1,C(.03*totalCars-1e-9)):0;
+ if(dis)li.push(`<li><span>For the differently-abled, out of the spaces above<small>3% of the required car parking, at least one · bay width 3.6 m, near the entrance, within 30 m travel of the building entrance · Rule 42(5)</small></span><b>${dis}</b></li>`);
  if(totalCars)li.push(`<li><span>Mechanised parking allowed<small>up to 50% of car spaces · Rule 29(10)</small></span><b>≤ ${Math.floor(totalCars/2)}</b></li>`);
  $('p-list').innerHTML=li.join('');
  const dw=onlyA1&&a1units>0&&a1units<=8?'2.4 m (A1 with 8 units or fewer)':'3.0 m';
@@ -513,6 +516,7 @@ function calcP(){
   ['Aisle between parking rows','4.0 m · Rule 29(4)(iii)'],
   ['Ramp width','3.5 m one-way, 5.5 m two-way; 4 m / 6 m at curves; slope ≤ 1:7'],
   ['Headroom','2.2 m on drives, ramps and parking floors'],
+  ...(dis?[['Differently-abled bay','3.6 m wide, near the entrance, within 30 m travel · Rule 42(5)']]:[]),
   ...(load?[['Loading bay','at least one 3.0 × 6.0 m bay inside the loading area']]:[])
  ].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
 }
