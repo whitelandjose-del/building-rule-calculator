@@ -8,3 +8,5 @@ Static site, no build step. Served by GitHub Pages from the main branch root: ht
 `rule-notes.md` lists every value and the gazette page it came from.
 
 A quick-check tool: confirm against the gazette before submitting drawings.
+
+Live app: https://whitelandjose-del.github.io/building-rule-calculator/
