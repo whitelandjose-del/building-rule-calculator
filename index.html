@@ -7,11 +7,11 @@
 <meta name="claude:search" content="A phone-friendly calculator for Kerala Panchayat Building Rules 2019 as amended in 2025. Pick a tab to work out off-street parking and loading space, clearance from overhead electric lines, the number of toilets, urinals and wash basins a building needs, or the coverage and FSI (floor space index, FAR) allowed on a plot. A switch picks the panchayat rules (KPBR) or the municipality rules (KMBR). Each answer shows the rule and table it comes from. Blue and white with a red accent, in the style of a site engineer's pocket reference.">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
-<meta name="description" content="Building Rule calculator for LENSFED members: parking, electric line clearance, sanitation and FSI under KPBR and KMBR 2019 with the 2025 amendments.">
+<meta name="description" content="Building Rule calculator for LENSFED members: parking, electric line clearance, sanitation, FSI, permit fees and exit widths under KPBR and KMBR 2019 with the 2025 amendments.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LENSFED Building Rule">
 <meta property="og:title" content="Building Rule calculator">
-<meta property="og:description" content="For LENSFED members: parking, electric line clearance, sanitation and FSI under KPBR and KMBR 2019 (2025 amendments).">
+<meta property="og:description" content="For LENSFED members: parking, electric lines, sanitation, FSI, permit fees and exits under KPBR and KMBR 2019 (2025 amendments).">
 <meta property="og:url" content="https://whitelandjose-del.github.io/building-rule-calculator/">
 <meta property="og:image" content="https://whitelandjose-del.github.io/building-rule-calculator/og-image.jpg">
 <meta property="og:image:secure_url" content="https://whitelandjose-del.github.io/building-rule-calculator/og-image.jpg">
@@ -49,8 +49,8 @@ header{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:0}
 .tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:99px}
 h1{font-size:clamp(26px,5.5vw,40px);line-height:1.05;margin:6px 0 4px;font-weight:800}
 .sub{font-size:14px;opacity:.9;margin:0}
-nav{display:flex;gap:2px;font-size:15px;margin-top:18px;overflow-x:auto}
-nav a{flex:1 0 auto;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:12px 10px;border-radius:12px 12px 0 0;min-height:44px;opacity:.85}
+nav{display:flex;gap:0;font-size:clamp(13px,3.6vw,15px);margin-top:18px;overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:12px 8px;border-radius:12px 12px 0 0;min-height:44px;opacity:.85}
 nav a[aria-current=page]{background:var(--bg);color:var(--blue);opacity:1}
 :root[data-theme=dark] nav a[aria-current=page]{color:#8fb4ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{color:#8fb4ff}}
@@ -74,7 +74,7 @@ button.ghost{background:transparent;color:var(--blue)}
 .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
 .row label{margin-top:0}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 44px}.row>div:first-child{grid-column:1/-1}}
-.lay li{display:block}.lay li b{display:block;font-size:15px;white-space:normal;font-weight:600}
+.list.lay li{display:block}.list li>span{flex:1}.list.lay li b{display:block;font-size:15px;white-space:normal;font-weight:600}
 .x{background:transparent;color:var(--mut);border:1px solid var(--line);padding:0;width:44px}
 .a1{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .a1 label{font-weight:500;font-size:13px}
@@ -125,9 +125,11 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   </div>
   <nav aria-label="Calculators">
    <a href="#parking" id="t-parking">Parking</a>
-   <a href="#electric" id="t-electric">Electric lines</a>
+   <a href="#electric" id="t-electric">Electric</a>
    <a href="#sanitation" id="t-sanitation">Sanitation</a>
    <a href="#fsi" id="t-fsi">FSI</a>
+   <a href="#fee" id="t-fee">Fees</a>
+   <a href="#exit" id="t-exit">Exits</a>
   </nav>
  </div>
 </header>
@@ -261,6 +263,74 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
  </div>
 </section>
 
+<!-- FEES -->
+<section id="v-fee" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Permit fee</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Schedule I (application fee) and Schedule II (permit fee), as substituted in 2025</p>
+   <div id="fe-body-box"><label for="fe-body">Local body</label>
+   <select id="fe-body"><option value="corp">Municipal Corporation</option><option value="council">Municipal Council</option></select></div>
+   <p class="note" style="margin-top:8px">Add one line per occupancy in this building. The slab is decided by the total built-up area; the fee is added up for each occupancy's area (Schedule II, note 5).</p>
+   <div id="ferows"></div>
+   <button class="ghost" id="feadd" type="button" style="margin-top:12px">Add occupancy</button>
+   <label for="fe-ex">Existing / regularisation area of this building, if an addition (m²)</label>
+   <input id="fe-ex" type="number" inputmode="decimal" min="0" step="any" placeholder="leave blank for a new building">
+   <label for="fe-oth">Built-up area of other buildings in the plot (m²)</label>
+   <input id="fe-oth" type="number" inputmode="decimal" min="0" step="any" placeholder="only used for the application fee slab">
+   <label class="chk" id="fe-ex6-box"><input type="checkbox" id="fe-ex6"> Single or dual family house, up to 2 storeys, in a Category 2 village panchayat</label>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Total to pay</span><b id="fe-tot">₹0</b></div>
+    <div class="kpi"><span>Permit fee</span><b id="fe-pf">₹0</b></div>
+    <div class="kpi"><span>Application fee</span><b id="fe-af">₹0</b></div>
+   </div>
+   <ul class="list" id="fe-list"></ul>
+   <div id="fe-msg"></div>
+   <p class="note">Accessory buildings such as a car shed, toilet or watch-and-ward cabin are added to the main building (note 1). A separate building in the same plot is a separate fee calculation with its own slab (note 3), but the application fee slab uses all buildings in the plot (Schedule I, note 3). Tourist resorts pay the pucca rate (note 2).</p>
+   <h3>Other works</h3>
+   <label for="fo-k">Work</label>
+   <select id="fo-k"></select>
+   <label for="fo-q" id="fo-ql">Quantity</label>
+   <input id="fo-q" type="number" inputmode="decimal" min="0" step="any" value="">
+   <ul class="list" id="fo-list" style="margin-top:10px"></ul>
+  </div>
+ </div>
+</section>
+
+<!-- EXITS -->
+<section id="v-exit" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Exits, doors and stairs</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rules 35 to 39A, Tables 16 &amp; 17 (2025 amendments included)</p>
+   <label for="x-occ">Occupancy</label>
+   <select id="x-occ"></select>
+   <label for="x-area">Built-up area of the busiest floor (m²)</label>
+   <input id="x-area" type="number" inputmode="decimal" min="0" step="any" value="500">
+   <label for="x-act">Actual number of occupants on that floor, optional</label>
+   <input id="x-act" type="number" inputmode="numeric" min="0" step="1" placeholder="used only if more than Table 17 gives">
+   <label for="x-st">Storeys above the lowest floor, basements and stair cabin not counted</label>
+   <input id="x-st" type="number" inputmode="numeric" min="0" step="1" value="3">
+   <label for="x-bs">Number of basement floors</label>
+   <input id="x-bs" type="number" inputmode="numeric" min="0" step="1" value="0">
+   <label class="chk"><input type="checkbox" id="x-spr"> Fully sprinklered building</label>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Stair exit width</span><b id="x-sw">0 m</b></div>
+    <div class="kpi"><span>Staircases</span><b id="x-sn">0</b></div>
+    <div class="kpi"><span>Door exit width</span><b id="x-dw">0 m</b></div>
+   </div>
+   <ul class="list" id="x-list"></ul>
+   <h3>Minimum sizes</h3>
+   <ul class="list lay" id="x-lay"></ul>
+   <p class="note">Exit width is counted in units of 50 cm; an extra 25 cm counts as half a unit and less than 25 cm is not counted (Rule 37(1)). Occupants are the actual number, but never fewer than Table 17 gives (Rule 37(3)). For a staircase the exit width is the width of the flight (Rule 37(6)). Lifts and escalators are not exits. Tables 16 and 17 have no rows for D1 and G3.</p>
+  </div>
+ </div>
+</section>
+
 </div></main>
 
 <footer class="band">
@@ -289,7 +359,7 @@ function setRB(v){RB=v;store.rb=v;save();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
 
 /* ---------- tabs ---------- */
-const views=['parking','electric','sanitation','fsi'];
+const views=['parking','electric','sanitation','fsi','fee','exit'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
  views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
 addEventListener('hashchange',route);route();
@@ -508,7 +578,114 @@ function calcF(){
   else out.push(`<p><span class="bad">FSI exceeded:</span> ${f.toFixed(2)} against a maximum of ${top??f0}. Reduce by ${fmt(t-(a1??a0))} m².</p>`)}
  $('f-chk').innerHTML=out.join('');
 }
-recalc.push(calcF,calcS);
+
+/* ---------- FEES ---------- */
+// Schedule II pucca rates, Rs per m² for slabs <=80, 80-150, 150-300, >300
+const SCH2={
+ kpbr:{A1:[3.5,25,50,100],G:[10,30,50,100],FJ:[10,40,70,120],O:[10,30,60,90],D1:[5,20,35,50]},
+ corp:{A1:[5,20,70,150],G:[15,50,70,120],FJ:[15,60,100,150],O:[15,50,80,120],D1:[7.5,25,40,60]},
+ council:{A1:[3.5,17.5,60,150],G:[10,40,60,100],FJ:[10,50,80,150],O:[10,40,70,100],D1:[5,20,35,50]}};
+// Schedule I application fee for buildings: <=100, 100-300, >300 m²
+const SCH1={kpbr:[150,500,2000],corp:[150,500,4000],council:[150,500,3000]};
+const FOCC=[['A1','A1 – Residential','A1'],['A2','A2 – Lodging, special residential','O'],['B','B – Educational','O'],['C','C – Medical / hospital','O'],['D','D – Assembly','O'],['D1','D1 – Recreational','D1'],['E','E – Office','O'],['F','F – Mercantile / commercial','FJ'],['G1','G1 – Industrial I','G'],['G2','G2 – Industrial II','G'],['G3','G3 – Industrial III','G'],['H','H – Storage','O'],['I','I – Hazardous','O'],['J','J – Multiplex complex','FJ']];
+const SLAB=['up to 80 m²','above 80 up to 150 m²','above 150 up to 300 m²','above 300 m²'];
+// other works: [label, unit, permit fee {kpbr,corp,council}, application fee {kpbr,corp,council}]
+const OTH=[
+ ['Plot subdivision','Area of land (ares, 1 are = 100 m²)','per are',{kpbr:750,corp:1000,council:750},{kpbr:30,corp:50,council:30}],
+ ['Well','Number of wells','per well',{kpbr:20,corp:25,council:20},{kpbr:10,corp:15,council:10}],
+ ['Compound wall','Length (m)','per metre',{kpbr:3,corp:4,council:3},{kpbr:10,corp:15,council:10}],
+ ['Shutter or door conversion / erection','Number of shutters or doors','per unit',{kpbr:300,corp:500,council:300},{kpbr:15,corp:20,council:15}],
+ ['Roof conversion','Built-up area (m²)','per m²',{kpbr:3,corp:4,council:3},{kpbr:15,corp:20,council:15}],
+ ['Sheds','Number of sheds','per unit',{kpbr:50,corp:75,council:50},null]];
+$('fo-k').innerHTML=OTH.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('');
+const fst=store.fe||{b:'corp',rows:[{k:'A1',a:150}],ex:'',oth:'',x6:false,ok:2,oq:''};
+let ferows=fst.rows;
+$('fe-body').value=fst.b;$('fe-ex').value=fst.ex;$('fe-oth').value=fst.oth;$('fe-ex6').checked=!!fst.x6;$('fo-k').value=fst.ok;$('fo-q').value=fst.oq;
+function ferow(r,i){return `<div class="row" data-i="${i}">
+  <div><label for="fk${i}">Occupancy</label><select id="fk${i}" data-f="k">${FOCC.map(o=>`<option value="${o[0]}"${o[0]===r.k?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+  <div><label for="fa${i}">Built-up area (m²)</label><input id="fa${i}" data-f="a" type="number" inputmode="decimal" min="0" step="any" value="${r.a??''}"></div>
+  <button type="button" class="x" data-del="${i}" aria-label="Remove line">✕</button></div>`}
+function drawFe(){$('ferows').innerHTML=ferows.map(ferow).join('');calcFe()}
+$('ferows').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row)return;const r=ferows[+row.dataset.i];r[e.target.dataset.f]=e.target.value;calcFe()});
+$('ferows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;ferows.splice(+d.dataset.del,1);drawFe()});
+$('feadd').addEventListener('click',()=>{ferows.push({k:'F',a:''});drawFe()});
+['fe-body','fe-ex','fe-oth','fe-ex6','fo-k','fo-q'].forEach(id=>$(id).addEventListener('input',calcFe));
+const slabOf=a=>a<=80?0:a<=150?1:a<=300?2:3;
+function calcFe(){
+ const km=RB==='kmbr',body=km?$('fe-body').value:'kpbr';
+ store.fe={b:$('fe-body').value,rows:ferows,ex:$('fe-ex').value,oth:$('fe-oth').value,x6:$('fe-ex6').checked,ok:$('fo-k').value,oq:$('fo-q').value};save();
+ $('fe-body-box').hidden=!km;
+ const onlyA1=ferows.length>0&&ferows.every(r=>r.k==='A1');
+ $('fe-ex6-box').hidden=km||!onlyA1;
+ const newA=ferows.reduce((s,r)=>s+num(r.a),0),ex=num($('fe-ex').value),oth=num($('fe-oth').value);
+ const bldg=newA+ex,plotA=bldg+oth,sl=slabOf(bldg);
+ let pf=0;const li=[];
+ ferows.forEach(r=>{const a=num(r.a);if(!a)return;const o=FOCC.find(x=>x[0]===r.k),rate=SCH2[body][o[2]][sl],f=a*rate;pf+=f;
+  li.push([`${o[1]}`,`${fmt(a)} m² × ₹${rate} per m²`,rs(f)])});
+ const as=plotA<=100?0:plotA<=300?1:2;let af=newA>0?SCH1[body][as]:0;
+ const exempt=!km&&onlyA1&&$('fe-ex6').checked&&plotA<=100;
+ if(exempt){pf=0;af=0}
+ const head=[['Slab',`Total built-up area of this building ${fmt(bldg)} m², ${SLAB[sl]}`+(ex?' (existing included)':''),''],
+  ['Application fee slab',`All buildings in the plot ${fmt(plotA)} m², ${['up to 100 m²','above 100 up to 300 m²','above 300 m²'][as]}`,newA?rs(SCH1[body][as]):'–']];
+ $('fe-list').innerHTML=head.concat(li).map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${exempt&&v?'<s>'+v+'</s> ₹0':v}</b></li>`).join('');
+ $('fe-pf').textContent=rs(pf);$('fe-af').textContent=rs(af);$('fe-tot').textContent=rs(pf+af);
+ const msg=[];
+ if(exempt)msg.push(`<p><span class="good">No fee:</span> single or dual family A1 house in a Category 2 village panchayat with total built-up area in the plot up to 100 m² and up to two storeys pays no permit fee or application fee (Schedule II, note 6).</p>`);
+ else if(!km&&onlyA1&&$('fe-ex6').checked)msg.push(`<p class="warn">The note 6 exemption needs the total built-up area in the plot (existing and proposed) to be 100 m² or less. Here it is ${fmt(plotA)} m².</p>`);
+ if(ex)msg.push(`<p class="note">Addition: the slab uses the existing, proposed and regularisation area together; the fee is charged only on the added area (note 4).</p>`);
+ $('fe-msg').innerHTML=msg.join('');
+ // other works
+ const o=OTH[+$('fo-k').value],q=num($('fo-q').value);
+ $('fo-ql').textContent=o[1];
+ const op=o[3][body]*q,oa=o[4]?o[4][body]:null;
+ $('fo-list').innerHTML=[[`Permit fee`,`₹${o[3][body]} ${o[2]}`,rs(op)],['Application fee',oa==null?'Sheds are charged as buildings in Schedule I':'per application',oa==null?'–':rs(q?oa:0)],['Total','',rs(op+(oa&&q?oa:0))]]
+  .map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${v}</b></li>`).join('');
+}
+drawFe();
+
+/* ---------- EXITS ---------- */
+// [group, name, Table 17 m² per person, Table 16 persons per unit: stair, door, residential?]
+const XT=[['A1','A1 – Residential',12.5,25,75,1],['A2','A2 – Lodging, special residential',4,50,75,1],['B','B – Educational',4,25,75],['C','C – Medical / hospital',15,25,75],['D','D – Assembly',1.5,60,90],['E','E – Office',10,50,75],['F','F – Mercantile / commercial',4.5,50,75],['G1','G1 – Industrial I',10,50,75],['G2','G2 – Industrial II',10,50,75],['H','H – Storage',30,50,75],['I','I – Hazardous',10,25,40],['J','J – Multiplex complex',4.5,50,75]];
+$('x-occ').innerHTML=XT.map((r,i)=>`<option value="${i}">${r[1]}</option>`).join('');
+const xs=store.x||{o:0,a:500,p:'',s:3,b:0,sp:false};
+$('x-occ').value=xs.o;$('x-area').value=xs.a;$('x-act').value=xs.p;$('x-st').value=xs.s;$('x-bs').value=xs.b;$('x-spr').checked=!!xs.sp;
+['x-occ','x-area','x-act','x-st','x-bs','x-spr'].forEach(id=>$(id).addEventListener('input',calcX));
+const half=n=>Math.ceil(n*2-1e-9)/2, m2=n=>(Math.round(n*100)/100).toFixed(2)+' m';
+function calcX(){
+ const r=XT[+$('x-occ').value],area=num($('x-area').value),act=num($('x-act').value),st=Math.floor(num($('x-st').value)),bs=Math.floor(num($('x-bs').value)),spr=$('x-spr').checked;
+ store.x={o:$('x-occ').value,a:$('x-area').value,p:$('x-act').value,s:$('x-st').value,b:$('x-bs').value,sp:spr};save();
+ const t17=C(area/r[2]-1e-9),occ=Math.max(act,t17);
+ const su=half(occ/r[3]),du=half(occ/r[4]);
+ const floors=st+1+bs; // lowest floor + storeys above + basements
+ const nStair=floors<=1?0:floors>3?2:1;
+ const sw=nStair?Math.max(1.2,su*0.5):su*0.5;
+ const res=!!r[5],fe=res?st>3:st>2;
+ const dmin=r[0]==='A1'?0.75:1.2,dw=Math.max(du*0.5,dmin),dn=Math.max(1,C(dw/dmin-1e-9));
+ $('x-sw').textContent=m2(sw);$('x-sn').textContent=nStair;$('x-dw').textContent=m2(dw);
+ const li=[
+  ['Occupants on the floor',act>t17?`Actual number entered (Table 17 gives ${t17})`:`${fmt(area)} m² ÷ ${r[2]} m² per person (Table 17)`,occ],
+  ['Stair exit units',`${occ} ÷ ${r[3]} persons per unit (Table 16), rounded up to half a unit`,su],
+  ['Stair exit width',nStair?`${su} × 0.50 m, not less than 1.20 m`:'Single floor: no staircase needed (Rule 35(1)(1))',m2(sw)],
+  ['Staircases',floors>3?`${floors} floors including basements: at least two, one may be the fire escape stair (Rule 35(1)(5))`:floors>1?'At least one (Rule 35(1)(1))':'Not needed',nStair]];
+ if(nStair===2)li.push(['Each staircase, if shared equally','total exit width ÷ 2, each flight not less than 1.20 m (a fire escape stair not less than 1.00 m)',m2(Math.max(1.2,half(su/2)*0.5))]);
+ li.push(['Door exit units',`${occ} ÷ ${r[4]} persons per unit (Table 16)`,du],
+  ['Door exit width',`${du} × 0.50 m`+(du*0.5<dmin?`, raised to the ${dmin} m minimum`:''),m2(dw)],
+  ['Exit doors at minimum width',`each at least ${dmin===0.75?'75 cm (residential)':'1.20 m'} (Rule 38(2))`,dn],
+  ['Fire escape staircase',fe?`Required: ${res?'residential above 3':'non-residential above 2'} storeys over the lowest floor (Rule 35(2)(1))`+(bs>2?'. More than two basements, so take it down to the lowest basement':''):`Not required (${res?'residential up to 3':'non-residential up to 2'} storeys over the lowest floor)`,fe?'Yes':'No'],
+  ['Travel distance to an exit',spr?'Fully sprinklered building (Rule 36(2))':'Building not fully sprinklered (Rule 36(2))',spr?'45 m':'30 m']);
+ $('x-list').innerHTML=li.map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${v}</b></li>`).join('');
+ const lay=[['Staircase (Rule 35(1)(3), (4))','Width 1.20 m, tread 30 cm, riser up to 15 cm, handrail 90 cm high, headroom 2.20 m under landings. Travel between two stairs not more than 60 m.'],
+  ['Fire escape stair (Rule 35(2))','Width 1.00 m, tread 25 cm, riser up to 19 cm, not more than 16 risers a flight, handrail 100 to 120 cm, baluster gap under 15 cm. Spiral only up to 10 m height, at least 1.50 m across. Straight flights above 10 m.'],
+  ['Exit door (Rule 38)',`${r[0]==='A1'?'75 cm for residential':'1.20 m for this occupancy (75 cm only for residential)'}. Revolving doors are not exits.`],
+  ['Corridor and passage (Rule 39)','Clear width 1.20 m at every point (raised from 1.0 m in 2025). A passage to a stair is not narrower than the stair.'],
+  ['Parapet or guard rail (Rule 39A)','At least 120 cm high on an accessible terrace or open balcony, with gaps under 10 cm.'],
+  ['Ramp instead of stairs (Rule 35(3))','Slope not steeper than 1 in 10, non-slip surface.'],
+  ['Escalator (Rule 35(1)(6))','At least 1.00 m wide, only in addition to staircases.']];
+ $('x-lay').innerHTML=lay.map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('');
+}
+calcX();
+
+recalc.push(calcF,calcS,calcFe);
 setRB(RB);
 }
 </script>
