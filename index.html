@@ -7,11 +7,11 @@
 <meta name="claude:search" content="A phone-friendly calculator for Kerala Panchayat Building Rules 2019 as amended in 2025. Pick a tab to work out off-street parking and loading space, clearance from overhead electric lines, the number of toilets, urinals and wash basins a building needs, or the coverage and FSI (floor space index, FAR) allowed on a plot. A switch picks the panchayat rules (KPBR) or the municipality rules (KMBR). Each answer shows the rule and table it comes from. Blue and white with a red accent, in the style of a site engineer's pocket reference.">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
-<meta name="description" content="Building Rule calculator for LENSFED members: parking, electric line clearance, sanitation, FSI, permit fees and exit widths under KPBR and KMBR 2019 with the 2025 amendments.">
+<meta name="description" content="Building Rule calculator for LENSFED members: parking, electric line clearance, sanitation, FSI, permit fees, exits, height and lifts under KPBR and KMBR 2019 with the 2025 amendments.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LENSFED Building Rule">
 <meta property="og:title" content="Building Rule calculator">
-<meta property="og:description" content="For LENSFED members: parking, electric lines, sanitation, FSI, permit fees and exits under KPBR and KMBR 2019 (2025 amendments).">
+<meta property="og:description" content="For LENSFED members: parking, electric lines, sanitation, FSI, fees, exits, height and lifts under KPBR and KMBR 2019 (2025 amendments).">
 <meta property="og:url" content="https://whitelandjose-del.github.io/building-rule-calculator/">
 <meta property="og:image" content="https://whitelandjose-del.github.io/building-rule-calculator/og-image.jpg">
 <meta property="og:image:secure_url" content="https://whitelandjose-del.github.io/building-rule-calculator/og-image.jpg">
@@ -56,6 +56,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--blue);opacity:1}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{color:#8fb4ff}}
 main{padding-top:22px;padding-bottom:40px}
 [hidden]{display:none!important}
+@media(max-width:600px){nav{flex-wrap:wrap;overflow:visible}nav a{flex:1 0 24%;padding:9px 2px;min-height:40px;border-radius:10px 10px 0 0}}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -130,6 +131,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <a href="#fsi" id="t-fsi">FSI</a>
    <a href="#fee" id="t-fee">Fees</a>
    <a href="#exit" id="t-exit">Exits</a>
+   <a href="#height" id="t-height">Height</a>
   </nav>
  </div>
 </header>
@@ -331,6 +333,47 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
  </div>
 </section>
 
+<!-- HEIGHT & LIFT -->
+<section id="v-height" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Height, yards and lift</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rules 24, 26 (Table 4), 35, 40 &amp; 42 (2025 amendments included)</p>
+   <label for="h-occ">Occupancy</label>
+   <select id="h-occ"></select>
+   <label for="h-bua">Total built-up area (m²)</label>
+   <input id="h-bua" type="number" inputmode="decimal" min="0" step="any" value="300">
+   <label for="h-plot">Plot area (m²)</label>
+   <input id="h-plot" type="number" inputmode="decimal" min="0" step="any" value="400">
+   <label class="chk" id="h-white-box" hidden><input type="checkbox" id="h-white"> White category under the Pollution Control Board</label>
+   <label for="h-ht">Height of building from average ground level (m)</label>
+   <input id="h-ht" type="number" inputmode="decimal" min="0" step="any" value="12">
+   <label for="h-fl">Number of storeys above ground, ground floor included</label>
+   <input id="h-fl" type="number" inputmode="numeric" min="1" step="1" value="4">
+   <label for="h-st">Width of the abutting street (m)</label>
+   <input id="h-st" type="number" inputmode="decimal" min="0" step="any" value="6">
+   <label for="h-fy">Front yard provided, building to that street (m)</label>
+   <input id="h-fy" type="number" inputmode="decimal" min="0" step="any" value="3">
+   <label for="h-du">Dwelling units, for apartments</label>
+   <input id="h-du" type="number" inputmode="numeric" min="0" step="1" placeholder="optional">
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Height allowed by street</span><b id="h-max">0 m</b></div>
+    <div class="kpi"><span>Lifts</span><b id="h-lift">0</b></div>
+    <div class="kpi"><span>Staircases</span><b id="h-stair">0</b></div>
+   </div>
+   <ul class="list" id="h-list"></ul>
+   <h3>Yards for this height</h3>
+   <div class="scroll"><table id="h-yards"></table></div>
+   <p class="note" id="h-ynote"></p>
+   <h3>Lift and stairs</h3>
+   <ul class="list" id="h-lst"></ul>
+   <p class="note">Stair and door widths from the number of occupants are on the Exits tab. Lifts and escalators are planned to the National Building Code 2016, Part 8, Volume 2, Section 5 (Rule 40(2)). Height near airports and in security zones has further limits (Rule 24(2), (3)).</p>
+  </div>
+ </div>
+</section>
+
 </div></main>
 
 <footer class="band">
@@ -359,7 +402,7 @@ function setRB(v){RB=v;store.rb=v;save();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
 
 /* ---------- tabs ---------- */
-const views=['parking','electric','sanitation','fsi','fee','exit'];
+const views=['parking','electric','sanitation','fsi','fee','exit','height'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
  views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
 addEventListener('hashchange',route);route();
@@ -685,7 +728,66 @@ function calcX(){
 }
 calcX();
 
-recalc.push(calcF,calcS,calcFe);
+/* ---------- HEIGHT, YARDS, LIFT ---------- */
+// Table 4 rows: [label, frontAvg, frontMin, rearAvg, rearMin, sideAvg, sideMin]
+const T4={1:['Row 1',3,1.8,1.5,1,1,1],2:['Row 2, small plot',1.8,1.2,1,.5,.6,.6],3:['Row 3',5,3,2,1.5,2,1.5],4:['Row 4',6,4.5,3,1.5,2,1.5],5:['Row 5',6,4.5,2,1.5,2,1.5],6:['Row 6',7.5,5,3,1.5,4,1.5],7:['Row 7',10.5,6,3,1.5,5,1.5],8:['Row 8',3,3,1.5,1.5,1.5,1.5],9:['Row 9',3,3,1.5,1.5,1,1],10:['Row 10',3,3,2,2,2,2],11:['Row 11',3,3,3,3,3,3],12:['Row 12',5,5,5,5,3,3],13:['Row 13',3,3,2,2,2,2],14:['Row 14',5,5,5,5,3,3],15:['Row 15',3,3,2,2,2,2],16:['Row 16',5,5,5,5,3,3],17:['Row 17',6,4.5,3,1.5,2,1.5],18:['Row 18',7.5,7.5,7.5,7.5,7.5,7.5],19:['Row 19',10.5,10.5,5,5,5,5]};
+const HOCC=[['A1s','A1 – Single / dual unit house'],['A1','A1 – Apartment / flats'],['A2','A2 – Lodging, special residential'],['B','B – Educational'],['C','C – Medical / hospital'],['D','D – Assembly'],['D1','D1 – Recreational'],['E','E – Office'],['F','F – Mercantile / commercial'],['G1','G1 – Industrial I'],['G2','G2 – Industrial II'],['G3b','G3 – Industrial III, birds'],['G3a','G3 – Industrial III, animals'],['H','H – Storage'],['I','I – Hazardous'],['J','J – Multiplex complex']];
+$('h-occ').innerHTML=HOCC.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+const hs=store.h||{o:'A1',b:300,p:400,w:false,ht:12,fl:4,st:6,fy:3,du:''};
+$('h-occ').value=hs.o;$('h-bua').value=hs.b;$('h-plot').value=hs.p;$('h-white').checked=!!hs.w;$('h-ht').value=hs.ht;$('h-fl').value=hs.fl;$('h-st').value=hs.st;$('h-fy').value=hs.fy;$('h-du').value=hs.du;
+['h-occ','h-bua','h-plot','h-white','h-ht','h-fl','h-st','h-fy','h-du'].forEach(id=>$(id).addEventListener('input',calcH));
+function t4row(k,b,p,white){
+ const small=(k==='A1s'||k==='A1'||k==='F')&&b<=200&&p>0&&p<=125;
+ if(small)return 2;
+ if(k==='A1s'||k==='A1'||k==='A2')return 1;
+ if(k==='F')return b<=200?1:9;
+ if(k==='B'||k==='C'||k==='E')return b>500?4:b>200?3:null;
+ if(k==='D')return b>800?7:b>500?6:b>200?5:null;
+ if(k==='D1')return 8;
+ if(k==='G1')return white&&b<200?1:b<=200?10:11;
+ if(k==='G2')return 12;
+ if(k==='G3b')return b>750?14:b>100?13:null;
+ if(k==='G3a')return b>750?16:b>250?15:null;
+ if(k==='H')return b<=300?1:17;
+ if(k==='I')return 18; if(k==='J')return 19; return null}
+function calcH(){
+ const k=$('h-occ').value,b=num($('h-bua').value),p=num($('h-plot').value),white=$('h-white').checked,ht=num($('h-ht').value),fl=Math.floor(num($('h-fl').value)),st=num($('h-st').value),fy=num($('h-fy').value),du=Math.floor(num($('h-du').value));
+ store.h={o:k,b:$('h-bua').value,p:$('h-plot').value,w:white,ht:$('h-ht').value,fl:$('h-fl').value,st:$('h-st').value,fy:$('h-fy').value,du:$('h-du').value};save();
+ $('h-white-box').hidden=k!=='G1';
+ // Rule 24
+ const exempt=k==='A1s'&&ht<=8, hmax=2*(st+fy);
+ $('h-max').textContent=exempt?'No limit':st?m2(hmax):'–';
+ const li=[];
+ if(exempt)li.push(['Rule 24 height limit','Single or dual unit house up to 8.0 m: not limited by street width','Not applicable']);
+ else if(st){li.push(['Rule 24(1)(a)',`2 × street ${fmt(st)} m + 2 × front yard ${fmt(fy)} m`,m2(hmax)]);
+  li.push(['Your building',ht<=hmax?'Within the street-width limit':'Over the limit for the part within 9 m of the building line',ht?`<span class="${ht<=hmax?'good':'bad'}">${m2(ht)}</span>`:'–'])}
+ li.push(['Where it applies','Only for the building or part within 9 m of the building line (2025 proviso). If the plot touches two streets, the wider street decides and the height continues along the narrower one.','']);
+ $('h-list').innerHTML=li.map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${v}</b></li>`).join('');
+ // Table 4 + Rule 26(6)
+ const r=t4row(k,b,p,white);
+ if(r==null){$('h-yards').innerHTML='';$('h-ynote').innerHTML=`<span class="bad">Table 4 has no row for this occupancy at ${fmt(b)} m².</span> Check with the ${RB==='kmbr'?'municipality':'panchayat'} before fixing the yards.`}
+ else{const t=T4[r],steps=ht>10?C((ht-10)/3-1e-9):0,inc=steps*0.5;
+  const yd=(avg,min)=>{const add=Math.min(inc,Math.max(0,16-min));return [avg+add,min+add]};
+  const rows=[['Front',...yd(t[1],t[2])],['Rear',...yd(t[3],t[4])],['Side',...yd(t[5],t[6])]];
+  $('h-yards').innerHTML=`<thead><tr><th>Yard</th><th>Minimum</th><th>Average</th></tr></thead><tbody>${rows.map(([n,a,m])=>`<tr><td>${n}</td><td>${m2(m)}</td><td>${m2(a)}</td></tr>`).join('')}</tbody>`;
+  $('h-ynote').innerHTML=`Table 4, ${t[0]}${r===2?' (A1 or F, built-up area up to 200 m² on a plot up to 125 m²)':''}. `+(inc?`Height ${fmt(ht)} m is above 10 m, so each yard is increased by 0.5 m for every 3 m or part above 10 m: ${steps} × 0.5 = ${fmt(inc)} m, until the minimum reaches 16 m (Rule 26(6)). The same increase applies to interior open spaces.`:'Building up to 10 m: Table 4 values as they are (Rule 26(4)).')+(r<=2&&ht<=10?' Without openings, one side and/or rear yard may be reduced to 50 cm.':'')+' Average yard is worked out on the area of the yard between the building and the plot boundary.'}
+ // Lift (Rule 40, 42) and stairs (Rule 35)
+ const need=k==='C'?fl>3:fl>4;
+ let lifts=need?1+Math.max(0,C((b-4000)/2500-1e-9)):0;
+ const rampOrLift=fl>1&&((k==='A1'&&b>2500)||(!['A1','A1s','D1','G3b','G3a','H','I'].includes(k)&&b>1000));
+ const stairs=fl<=1?0:fl>3?2:1;
+ $('h-lift').textContent=lifts;$('h-stair').textContent=stairs;
+ const ll=[['Lift (Rule 40(1))',need?`${fl} storeys: more than ${k==='C'?'3 for medical / hospital':'4'} needs at least one lift`:`Not required up to ${k==='C'?3:4} storeys`,need?'Yes':'No']];
+ if(need)ll.push(['Number of lifts',`One, plus one for every 2500 m² or part above the first 4000 m² of built-up area (parking inside the building not counted). Or work it out by the NBC with a signed certificate.`,lifts]);
+ if(lifts>1||(k==='A1'&&du>16))ll.push(['Stretcher lift (Rule 40(3), (4))',lifts>1?'More than one lift: at least one must carry a stretcher':'High-rise apartment with more than 16 dwelling units: one lift must carry a stretcher','1']);
+ ll.push(['Lift or ramp for the disabled (Rule 42(2))',rampOrLift?`Built-up area over ${k==='A1'?'2500 m² for flats':'1000 m²'} with more than one floor: lift or ramp to each floor`:'Not triggered by size',rampOrLift?'Yes':'No']);
+ ll.push(['Staircases (Rule 35(1))',fl>3?'More than three floors including basements: at least two':fl>1?'At least one':'Not needed',stairs]);
+ ll.push(['Fire escape stair (Rule 35(2))',`Needed for residential above 3 storeys and other occupancies above 2 storeys over the lowest floor`,(k.startsWith('A')?fl-1>3:fl-1>2)?'Yes':'No']);
+ $('h-lst').innerHTML=ll.map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${v}</b></li>`).join('');
+}
+calcH();
+
+recalc.push(calcF,calcS,calcFe,calcH);
 setRB(RB);
 }
 </script>
