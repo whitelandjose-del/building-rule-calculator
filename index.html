@@ -110,6 +110,14 @@ footer{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:22px;fo
 footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 @media(prefers-reduced-motion:no-preference){.big,.kpi b{transition:color .2s}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+#reg{position:fixed;inset:0;z-index:50;background:rgba(8,18,40,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+#reg form{background:var(--card);color:var(--ink);border-radius:16px;max-width:440px;width:100%;padding:20px 20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#reg h2{margin:0 0 4px;font-size:22px;color:var(--blue)}
+#reg .ml{font-size:14px;color:var(--mut);margin:0 0 6px}
+#reg .note{font-size:13px;color:var(--mut);background:var(--blue2);border-radius:10px;padding:10px 12px;margin:14px 0 12px}
+#reg .err{color:var(--red);font-size:14px;margin:8px 0 0;min-height:1em}
+#reg button[type=submit]{width:100%;margin-top:4px}
+#reg-who button{min-height:32px;padding:2px 10px;font-size:13px;background:transparent;border-color:rgba(255,255,255,.7);margin-left:6px}
 </style>
 </head>
 <body>
@@ -416,10 +424,35 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 </div></main>
 
+<div id="reg" hidden role="dialog" aria-modal="true" aria-labelledby="reg-h">
+ <form id="reg-f" novalidate>
+  <h2 id="reg-h">Welcome · സ്വാഗതം</h2>
+  <p class="ml">ആദ്യമായി ഉപയോഗിക്കുമ്പോൾ മാത്രം നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക. ആപ്പ് സൗജന്യമാണ്.</p>
+  <label for="reg-name">Name · പേര്</label>
+  <input id="reg-name" autocomplete="name" maxlength="80" required>
+  <label for="reg-phone">Mobile number · മൊബൈൽ നമ്പർ</label>
+  <input id="reg-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="10 digits" required>
+  <label for="reg-place">Place / District · സ്ഥലം</label>
+  <input id="reg-place" autocomplete="address-level2" maxlength="80" required>
+  <label for="reg-prof">Profession · ജോലി</label>
+  <select id="reg-prof" required>
+   <option value="">Select…</option>
+   <option>Engineer</option><option>Architect</option><option>Building Designer</option><option>Supervisor</option>
+   <option>LSGI / Government staff</option><option>Student</option><option>Building owner</option><option>Other</option>
+  </select>
+  <label for="reg-mem">LENSFED membership no. (if any) · അംഗത്വ നമ്പർ</label>
+  <input id="reg-mem" maxlength="30">
+  <p class="note">Your name, mobile number, place and profession are sent to the LENSFED Building Rule Sub Committee, with the dates you open the app, only to know who uses it. They are not shared with anyone else.<br>നിങ്ങളുടെ വിവരങ്ങളും ആപ്പ് തുറക്കുന്ന തീയതികളും LENSFED Building Rule Sub Committee-ക്ക് മാത്രം ലഭിക്കും. മറ്റാർക്കും നൽകില്ല.</p>
+  <button type="submit">Continue · തുടരുക</button>
+  <p class="err" id="reg-err" role="alert"></p>
+ </form>
+</div>
+
 <footer class="band">
  <div class="wrap">
   <b>Building Rule Sub Committee</b> · LENSFED<br>
   <span id="foot"></span> A quick-check tool: confirm against the gazette before submitting drawings.
+  <div id="reg-who" hidden style="margin-top:8px"></div>
  </div>
 </footer>
 
@@ -898,6 +931,48 @@ calcN();
 
 recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN);
 setRB(RB);
+}
+</script>
+<script>
+// One-time registration + daily "app opened" record, sent to the committee's Google Sheet (Apps Script web app).
+// Leave TRACK_URL empty to switch this off.
+{
+const TRACK_URL='';
+const K='kpbr-user',$=id=>document.getElementById(id);
+const load=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}};
+const keep=u=>{try{localStorage.setItem(K,JSON.stringify(u))}catch(e){}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const rb=()=>{try{return JSON.parse(localStorage.getItem('kpbr-calc')||'{}').rb||'kpbr'}catch(e){return 'kpbr'}};
+function send(u,type){
+ if(!navigator.onLine)return;
+ const body=JSON.stringify({type,id:u.id,name:u.name,phone:u.phone,place:u.place,prof:u.prof,mem:u.mem,rb:rb(),standalone:matchMedia('(display-mode: standalone)').matches});
+ fetch(TRACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
+  .then(()=>{u.last=today();u.sent=true;keep(u)}).catch(()=>{});
+}
+function ping(){const u=load();if(u&&u.id&&(u.last!==today()||!u.sent))send(u,u.sent?'open':'register')}
+function who(){const u=load(),w=$('reg-who');if(!u)return;w.hidden=false;w.textContent='Registered as '+u.name+' · '+u.place;
+ const b=document.createElement('button');b.type='button';b.textContent='Change details';b.onclick=()=>open(u);w.append(b)}
+function open(u){$('reg').hidden=false;if(u){$('reg-name').value=u.name;$('reg-phone').value=u.phone;$('reg-place').value=u.place;$('reg-prof').value=u.prof;$('reg-mem').value=u.mem||''}
+ document.body.style.overflow='hidden';setTimeout(()=>$('reg-name').focus(),50)}
+if(TRACK_URL){
+ $('reg-f').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$(id).value.trim(),phone=v('reg-phone').replace(/[\s-]/g,'').replace(/^(\+91|0)/,'');
+  let err='';
+  if(v('reg-name').length<2)err='Please enter your name · പേര് നൽകുക';
+  else if(!/^[6-9]\d{9}$/.test(phone))err='Enter a 10-digit mobile number · 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക';
+  else if(!v('reg-place'))err='Please enter your place · സ്ഥലം നൽകുക';
+  else if(!v('reg-prof'))err='Please pick your profession · ജോലി തിരഞ്ഞെടുക്കുക';
+  $('reg-err').textContent=err;if(err)return;
+  const old=load()||{};
+  const u={id:old.id||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)),
+   name:v('reg-name'),phone,place:v('reg-place'),prof:v('reg-prof'),mem:v('reg-mem'),sent:false,last:''};
+  keep(u);$('reg').hidden=true;document.body.style.overflow='';$('reg-who').textContent='';who();send(u,old.id?'update':'register');
+ });
+ const u=load();
+ if(!u)open();else{who();ping()}
+ addEventListener('online',ping);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping()});
+}
 }
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>

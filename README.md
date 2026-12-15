@@ -10,3 +10,7 @@ Static site, no build step. Served by GitHub Pages from the main branch root: ht
 A quick-check tool: confirm against the gazette before submitting drawings.
 
 Live app: https://whitelandjose-del.github.io/building-rule-calculator/
+
+## Who uses the app
+On first open the app asks for name, mobile, place and profession (once per device) and records one "opened" row per day.
+Both go to a Google Sheet through the Apps Script web app in `tracking/apps-script.gs`. Paste its `/exec` URL into `TRACK_URL` in `index.html`; empty switches it off.
