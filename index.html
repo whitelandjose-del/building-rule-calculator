@@ -432,6 +432,8 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   <input id="reg-name" autocomplete="name" maxlength="80" required>
   <label for="reg-phone">Mobile number · മൊബൈൽ നമ്പർ</label>
   <input id="reg-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="10 digits" required>
+  <label for="reg-email">Email · ഇമെയിൽ</label>
+  <input id="reg-email" type="email" inputmode="email" autocomplete="email" maxlength="100" required>
   <label for="reg-place">Place / District · സ്ഥലം</label>
   <input id="reg-place" autocomplete="address-level2" maxlength="80" required>
   <label for="reg-prof">Profession · ജോലി</label>
@@ -442,7 +444,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   </select>
   <label for="reg-mem">LENSFED membership no. (if any) · അംഗത്വ നമ്പർ</label>
   <input id="reg-mem" maxlength="30">
-  <p class="note">Your name, mobile number, place and profession are sent to the LENSFED Building Rule Sub Committee, with the dates you open the app, only to know who uses it. They are not shared with anyone else.<br>നിങ്ങളുടെ വിവരങ്ങളും ആപ്പ് തുറക്കുന്ന തീയതികളും LENSFED Building Rule Sub Committee-ക്ക് മാത്രം ലഭിക്കും. മറ്റാർക്കും നൽകില്ല.</p>
+  <p class="note">Your name, mobile number, email, place and profession are sent to the LENSFED Building Rule Sub Committee, with the dates you open the app, only to know who uses it. They are not shared with anyone else.<br>നിങ്ങളുടെ വിവരങ്ങളും ആപ്പ് തുറക്കുന്ന തീയതികളും LENSFED Building Rule Sub Committee-ക്ക് മാത്രം ലഭിക്കും. മറ്റാർക്കും നൽകില്ല.</p>
   <button type="submit">Continue · തുടരുക</button>
   <p class="err" id="reg-err" role="alert"></p>
  </form>
@@ -945,14 +947,14 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const rb=()=>{try{return JSON.parse(localStorage.getItem('kpbr-calc')||'{}').rb||'kpbr'}catch(e){return 'kpbr'}};
 function send(u,type){
  if(!navigator.onLine)return;
- const body=JSON.stringify({type,id:u.id,name:u.name,phone:u.phone,place:u.place,prof:u.prof,mem:u.mem,rb:rb(),standalone:matchMedia('(display-mode: standalone)').matches});
+ const body=JSON.stringify({type,id:u.id,name:u.name,phone:u.phone,email:u.email,place:u.place,prof:u.prof,mem:u.mem,rb:rb(),standalone:matchMedia('(display-mode: standalone)').matches});
  fetch(TRACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
   .then(()=>{u.last=today();u.sent=true;keep(u)}).catch(()=>{});
 }
 function ping(){const u=load();if(u&&u.id&&(u.last!==today()||!u.sent))send(u,u.sent?'open':'register')}
 function who(){const u=load(),w=$('reg-who');if(!u)return;w.hidden=false;w.textContent='Registered as '+u.name+' · '+u.place;
  const b=document.createElement('button');b.type='button';b.textContent='Change details';b.onclick=()=>open(u);w.append(b)}
-function open(u){$('reg').hidden=false;if(u){$('reg-name').value=u.name;$('reg-phone').value=u.phone;$('reg-place').value=u.place;$('reg-prof').value=u.prof;$('reg-mem').value=u.mem||''}
+function open(u){$('reg').hidden=false;if(u){$('reg-name').value=u.name;$('reg-phone').value=u.phone;$('reg-email').value=u.email||'';$('reg-place').value=u.place;$('reg-prof').value=u.prof;$('reg-mem').value=u.mem||''}
  document.body.style.overflow='hidden';setTimeout(()=>$('reg-name').focus(),50)}
 if(TRACK_URL){
  $('reg-f').addEventListener('submit',e=>{e.preventDefault();
@@ -960,12 +962,13 @@ if(TRACK_URL){
   let err='';
   if(v('reg-name').length<2)err='Please enter your name · പേര് നൽകുക';
   else if(!/^[6-9]\d{9}$/.test(phone))err='Enter a 10-digit mobile number · 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക';
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('reg-email')))err='Enter a valid email · ശരിയായ ഇമെയിൽ നൽകുക';
   else if(!v('reg-place'))err='Please enter your place · സ്ഥലം നൽകുക';
   else if(!v('reg-prof'))err='Please pick your profession · ജോലി തിരഞ്ഞെടുക്കുക';
   $('reg-err').textContent=err;if(err)return;
   const old=load()||{};
   const u={id:old.id||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)),
-   name:v('reg-name'),phone,place:v('reg-place'),prof:v('reg-prof'),mem:v('reg-mem'),sent:false,last:''};
+   name:v('reg-name'),phone,email:v('reg-email').toLowerCase(),place:v('reg-place'),prof:v('reg-prof'),mem:v('reg-mem'),sent:false,last:''};
   keep(u);$('reg').hidden=true;document.body.style.overflow='';$('reg-who').textContent='';who();send(u,old.id?'update':'register');
  });
  const u=load();
