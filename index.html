@@ -939,7 +939,7 @@ setRB(RB);
 // One-time registration + daily "app opened" record, sent to the committee's Google Sheet (Apps Script web app).
 // Leave TRACK_URL empty to switch this off.
 {
-const TRACK_URL='';
+const TRACK_URL='https://script.google.com/macros/s/AKfycbzKZs4IpmpeNbN5o97EEPOxYYIqoSxfJtiRw6dI_YpfmZLlt8D449v8JS2uzyQFi1ytnQ/exec';
 const K='kpbr-user',$=id=>document.getElementById(id);
 const load=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}};
 const keep=u=>{try{localStorage.setItem(K,JSON.stringify(u))}catch(e){}};
