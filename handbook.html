@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building Rule Handbook · LENSFED</title>
+<meta name="description" content="LENSFED അംഗങ്ങൾക്കുള്ള Building Rule Handbook: KPBR / KMBR 2019, 2025 amendment. മലയാളം വിശദീകരണം, English technical terms, Rule / Table നമ്പറുകൾ സഹിതം.">
+<meta name="theme-color" content="#1d4fa3">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--blue:#1d4fa3;--blue2:#e8effa;--ink:#0f1b33;--mut:#4d5b75;--line:#d5deec;--red:#d92b2b;--ok:#0b7a3e;--warn:#fff6e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.7 "Noto Sans Malayalam","Manjari","Noto Sans",system-ui,sans-serif}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.3;color:var(--blue)}
+h2{font-size:1.45rem;margin:0 0 .3rem}
+h2 .no{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:0 .5rem;margin-right:.4rem;font-size:1.1rem}
+h3{font-size:1.08rem;margin:1.3rem 0 .4rem}
+.ref{display:inline-block;font:600 .78rem/1.4 "Noto Sans",system-ui,sans-serif;color:var(--blue);background:var(--blue2);border-radius:6px;padding:2px 8px;margin:0 0 .6rem}
+.en{font-family:"Noto Sans",system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem;font-size:.86rem;line-height:1.4}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:var(--blue2);color:var(--ink);font-weight:700}
+td.n,th.n{text-align:center;white-space:nowrap}
+.tw{overflow-x:auto}
+.box{border-left:4px solid var(--blue);background:var(--blue2);padding:.6rem .8rem;border-radius:0 8px 8px 0;margin:.8rem 0}
+.warn{border-left-color:#e0a100;background:var(--warn)}
+.chk{border-left-color:var(--red);background:#fdecec}
+.calc{font-family:"Noto Sans Mono",ui-monospace,monospace;font-size:.85rem;background:#f5f7fb;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;white-space:pre-wrap;line-height:1.5}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 .8rem}
+li{margin:.15rem 0}
+.tag{font:700 .72rem/1 "Noto Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:4px;padding:3px 6px}
+.v{font:600 .72rem/1 "Noto Sans",sans-serif;color:#7a5200;background:#ffe9b3;border-radius:4px;padding:2px 5px;white-space:nowrap}
+/* cover */
+.cover{text-align:center;padding:2rem 1rem}
+.cover img{width:150px;height:auto}
+.cover h1{font-size:2rem;margin:.6rem 0 .2rem}
+.cover .sub{font-size:1.1rem;color:var(--mut)}
+.cover .sc{margin-top:1.4rem;font:700 1rem "Noto Sans",sans-serif;color:var(--ink)}
+.cover .tagline{margin-top:.6rem}
+.toc ol{columns:1;padding-left:1.6rem}
+.toc a{text-decoration:none}
+/* screen */
+@media screen{
+ body{background:#f3f6fb}
+ .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem}
+ .top img{width:30px;height:30px;background:#fff;border-radius:6px;padding:2px}
+ .top b{font:700 .95rem "Noto Sans",sans-serif;flex:1}
+ .top a{color:#fff;font:600 .82rem "Noto Sans",sans-serif;text-decoration:none;border:1px solid #ffffff66;border-radius:6px;padding:3px 8px;white-space:nowrap}
+ main{max-width:820px;margin:0 auto;padding:.8rem}
+ section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 1rem;scroll-margin-top:56px}
+ footer{text-align:center;color:var(--mut);font:600 .85rem "Noto Sans",sans-serif;padding:1rem 0 2rem}
+ .print-only{display:none}
+}
+/* print: A5 */
+@page{size:A5;margin:14mm 11mm 16mm}
+@media print{
+ body{font-size:9.6pt;line-height:1.6}
+ .top,.screen-only,footer{display:none}
+ section{break-before:page}
+ section.cover{break-before:auto;padding-top:18mm}
+ h2{font-size:14pt}
+ h3{font-size:11pt;break-after:avoid}
+ table{font-size:7.6pt}
+ tr,.box,.calc{break-inside:avoid}
+ .calc{font-size:6.9pt;padding:.45rem .55rem}
+ a{color:inherit;text-decoration:none}
+ .tw{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt=""><b>Handbook</b><a href="#toc">ഉള്ളടക്കം</a><a href="handbook.pdf" download>PDF</a><a href="./">Calculator</a></div>
+<main>
+
+<section class="cover" id="cover">
+ <img src="logo.png" alt="LENSFED logo">
+ <h1>Building Rule<br>Handbook</h1>
+ <div class="sub">LENSFED അംഗങ്ങൾക്കുള്ള കൈപ്പുസ്തകം</div>
+ <p>Kerala Panchayat Building Rules (KPBR) 2019<br>Kerala Municipality Building Rules (KMBR) 2019<br><b>2025 ഭേദഗതി ഉൾപ്പെടെ</b></p>
+ <p class="en" style="font-size:.85rem;color:var(--mut)">G.O.(P) No. 54/2025/LSGD (S.R.O. 1241/2025) · G.O.(P) No. 53/2025/LSGD (S.R.O. 1240/2025) · 29.10.2025</p>
+ <div class="tagline"><span class="tag">Building Rule</span></div>
+ <div class="sc">Building Rule Sub Committee</div>
+ <p class="en" style="font-size:.8rem;color:var(--mut)">Edition 1 · December 2026</p>
+</section>
+
+<section class="toc" id="toc">
+ <h2>ഉള്ളടക്കം</h2>
+ <p><b>ഭാഗം 1: അടിസ്ഥാനം</b></p>
+ <ol>
+  <li><a href="#c1">ആമുഖം: ഈ Handbook എങ്ങനെ ഉപയോഗിക്കാം</a></li>
+  <li><a href="#c2">2025 amendment: പ്രധാന മാറ്റങ്ങൾ</a></li>
+  <li><a href="#c3">Definitions: പ്രധാന നിർവചനങ്ങൾ</a></li>
+  <li><a href="#c4">Occupancy groups (A1 മുതൽ J വരെ)</a></li>
+ </ol>
+ <p><b>ഭാഗം 2: Permit</b></p>
+ <ol start="5">
+  <li><a href="#c5">Permit തരങ്ങൾ: Self-certified / Regular, Validity</a></li>
+  <li><a href="#c6">NOC: Rule 5(4), Table A</a></li>
+  <li><a href="#c7">Fees: Schedule I, II</a></li>
+ </ol>
+ <p><b>ഭാഗം 3: Planning rules</b></p>
+ <ol start="8">
+  <li><a href="#c8">Electric line clearance</a></li>
+  <li><a href="#c9">Street-ൽ നിന്നുള്ള അകലം, Street width &amp; Height</a></li>
+  <li><a href="#c10">Setbacks / Yards</a></li>
+  <li><a href="#c11">FSI &amp; Coverage</a></li>
+  <li><a href="#c12">Parking</a></li>
+  <li><a href="#c13">Sanitation</a></li>
+  <li><a href="#c14">Exits &amp; Stairs</a></li>
+  <li><a href="#c15">Lifts &amp; ramps</a></li>
+ </ol>
+ <p><b>ഭാഗം 4: Practice</b></p>
+ <ol start="16">
+  <li><a href="#c16">Worked examples</a></li>
+  <li><a href="#c17">K-SMART submission checklist</a></li>
+  <li><a href="#c18">Quick reference</a></li>
+ </ol>
+</section>
+
+<!-- ============ PART 1 ============ -->
+<section id="c1">
+ <h2><span class="no">1</span>ആമുഖം</h2>
+ <p>Kerala-യിലെ ഗ്രാമപഞ്ചായത്തുകളിൽ <b>KPBR 2019</b>-ഉം, മുനിസിപ്പാലിറ്റികളിലും കോർപ്പറേഷനുകളിലും <b>KMBR 2019</b>-ഉം ആണ് ബാധകം. 2025 ഒക്ടോബർ 29-ന് രണ്ടിനും വലിയ ഭേദഗതി വന്നു. പല rules-ഉം tables-ഉം പൂർണ്ണമായി മാറ്റി എഴുതി (substituted).</p>
+ <p>ഈ Handbook LENSFED അംഗങ്ങൾക്ക് site-ലും office-ലും പെട്ടെന്ന് നോക്കാനുള്ള ഒരു reference ആണ്. വിശദീകരണം മലയാളത്തിലും technical terms English-ലും കൊടുത്തിരിക്കുന്നു, കാരണം plan-ലും K-SMART-ലും നമ്മൾ ഉപയോഗിക്കുന്നത് ആ വാക്കുകളാണ്.</p>
+ <h3>എങ്ങനെ വായിക്കാം</h3>
+ <ul>
+  <li>ഓരോ chapter-ന്റെയും തുടക്കത്തിൽ നീല box-ൽ Rule / Table നമ്പർ ഉണ്ട്. Gazette-ൽ തിരയാൻ ഇത് ഉപയോഗിക്കുക.</li>
+  <li>പറഞ്ഞിരിക്കുന്ന സംഖ്യകൾ എല്ലാം <b>KPBR</b>-ന്റേതാണ്. KMBR-ൽ വ്യത്യാസമുള്ളിടത്ത് (FSI, Fees) അത് പ്രത്യേകം കാണിച്ചിട്ടുണ്ട്. Parking, Electric line, Sanitation, Exits, Height, NOC എന്നിവയിൽ രണ്ടിലും ഒരേ values ആണ്.</li>
+  <li><span class="v">പരിശോധിക്കുക</span> എന്ന് അടയാളപ്പെടുത്തിയവ gazette-ൽ നേരിട്ട് ഉറപ്പാക്കാത്തതോ വ്യാഖ്യാനം (interpretation) ആവശ്യമുള്ളതോ ആണ്. അവ LSGI-യോട് ഉറപ്പാക്കുക.</li>
+ </ul>
+ <h3>ഉറവിടങ്ങൾ (Sources)</h3>
+ <ul class="en" style="font-size:.88rem">
+  <li>Kerala Panchayat Building (Amendment) Rules, 2025: G.O.(P) No. 54/2025/LSGD, S.R.O. No. 1241/2025, dated 29.10.2025.</li>
+  <li>Kerala Municipality Building (Amendment) Rules, 2025: G.O.(P) No. 53/2025/LSGD, S.R.O. No. 1240/2025.</li>
+  <li>KPBR 2019 compiled up to 19.03.2025 (for rules not amended in Oct 2025).</li>
+ </ul>
+ <div class="box warn">ഇതൊരു പഠന സഹായി മാത്രമാണ്. Permit നൽകുന്നത് gazette-ലെ വാചകവും Secretary-യുടെ തീരുമാനവും അനുസരിച്ചാണ്. സംശയമുള്ളിടത്ത് gazette നോക്കുക. പുതിയ ഉത്തരവുകൾ (circulars) വന്നാൽ അതും നോക്കണം.</div>
+ <p class="screen-only">Print ചെയ്യാൻ: <a href="handbook.pdf" download>A5 PDF download</a>.</p>
+ <p class="screen-only">കണക്കുകൂട്ടാൻ: <a href="./">Building Rule Calculator</a> (Parking, Electric, Sanitation, FSI, Fees, Exits, Height, NOC).</p>
+</section>
+
+<section id="c2">
+ <h2><span class="no">2</span>2025 amendment: പ്രധാന മാറ്റങ്ങൾ</h2>
+ <span class="ref">G.O.(P) 54/2025 (KPBR) · G.O.(P) 53/2025 (KMBR)</span>
+ <div class="tw"><table>
+  <tr><th>വിഷയം</th><th>പുതിയ നിയമം</th><th class="n">Rule</th></tr>
+  <tr><td>Low risk buildings</td><td>A1 വീട് 300 m²-ൽ താഴെ, 2 നില വരെ (basement ഒഴികെ). F കട 250 m²-ൽ താഴെ, 2 നില വരെ (basement ഉൾപ്പെടെ). A2, B, D (മതപരം), G1 white category: 200 m²-ൽ താഴെ.</td><td class="n">2(1)(bna)</td></tr>
+  <tr><td>Self-certified permit</td><td>Low risk, medium risk industrial buildings-ന് Secretary-യുടെ Acknowledgement Certificate തന്നെ permit ആയി കണക്കാക്കും.</td><td class="n">4(2)</td></tr>
+  <tr><td>Site inspection</td><td>Ownership-ഉം plan-ഉം electronic ആയി verify ചെയ്താൽ permit-നു മുമ്പ് site inspection വേണ്ട. പരിശോധന plinth level-ൽ.</td><td class="n">9</td></tr>
+  <tr><td>Permit validity</td><td>5 വർഷം. Extension, renewal എല്ലാം ചേർത്ത് പരമാവധി 15 വർഷം.</td><td class="n">15</td></tr>
+  <tr><td>FAR → FSI</td><td>FAR എന്ന പേര് FSI (Floor Space Index) ആയി. Table 6 പൂർണ്ണമായി പുതുക്കി.</td><td class="n">27, T6</td></tr>
+  <tr><td>Street distance</td><td>Table 3 പുതുക്കി. ചെറിയ lanes, cul-de-sac എന്നിവയ്ക്ക് ഇളവുകൾ.</td><td class="n">23, T3</td></tr>
+  <tr><td>Yards</td><td>Rule 26, Table 4 പുതുക്കി: minimum-ഉം average-ഉം. 10 m-നു മുകളിൽ ഓരോ 3 m-നും +0.5 m.</td><td class="n">26, T4</td></tr>
+  <tr><td>Height &amp; street</td><td>Street-width height limit ബാധകം building line-ൽ നിന്ന് 9 m ഉള്ളിലുള്ള ഭാഗത്തിന് മാത്രം (മുമ്പ് 12 m).</td><td class="n">24</td></tr>
+  <tr><td>Parking</td><td>Rule 29, Tables 9, 10, 10A പൂർണ്ണമായി മാറ്റി. Parallel parking 6.0 × 2.7 m. Parking plot (200 m ഉള്ളിൽ) അനുവദിച്ചു.</td><td class="n">29</td></tr>
+  <tr><td>Disabled parking</td><td>3% (min 1) ഇനി ആവശ്യമായ car parking-ന് <b>ഉള്ളിൽ</b> തന്നെ, അധികമല്ല.</td><td class="n">42(5)</td></tr>
+  <tr><td>Electric line</td><td>Table 2-ൽ horizontal clearance മാത്രം.</td><td class="n">22(5)</td></tr>
+  <tr><td>Sanitation</td><td>Rule 34 പൂർണ്ണമായി മാറ്റി. Toilet height 2.10 m. Tables 13, 14, 15, 15A.</td><td class="n">34</td></tr>
+  <tr><td>Exits</td><td>Corridor 1.0 → 1.2 m. Travel distance 45 m (sprinklered) / 30 m. Table 17-ൽ Office (E) 10 m²/person.</td><td class="n">35-39A</td></tr>
+  <tr><td>NOC</td><td>Table A (22 വരി) പുതുക്കി. Fire NOC പരിധി: 1000 m² അല്ലെങ്കിൽ 15 m.</td><td class="n">5(4)</td></tr>
+  <tr><td>Fees</td><td>Schedule I, II പുതുക്കി. KPBR Category-II-ൽ 100 m² വരെയുള്ള ചെറിയ വീടിന് ഫീസ് ഇല്ല.</td><td class="n">Sch I, II</td></tr>
+  <tr><td>Additions</td><td>Addition-ന് പുതിയ ഭാഗത്തിന് മാത്രം rules ബാധകം; പക്ഷേ FSI, coverage, parking, access width, lift, disabled facilities എന്നിവയ്ക്ക് മുഴുവൻ കെട്ടിടവും കണക്കാക്കും.</td><td class="n">3(1)(d)</td></tr>
+ </table></div>
+</section>
+
+<section id="c3">
+ <h2><span class="no">3</span>Definitions</h2>
+ <span class="ref">Rule 2(1) · 2025-ൽ മാറിയതും പുതിയതും</span>
+ <p>Plan തയ്യാറാക്കുമ്പോൾ ഏറ്റവും കൂടുതൽ തെറ്റ് വരുന്നത് ഈ നിർവചനങ്ങളിലാണ്.</p>
+ <h3>Plot area <span class="ref">2(1)(cg)</span></h3>
+ <p>Revenue records-ലെ (possession certificate / land tax receipt) area-യും യഥാർത്ഥ അളവും: ഇവയിൽ <b>കുറവ് ഏതോ</b> അതാണ് plot area.</p>
+ <h3>Built-up area (BUA) <span class="ref">2(1)(p)</span></h3>
+ <p>എല്ലാ നിലകളിലെയും മൂടിയ ഭാഗങ്ങളുടെ ആകെ area. Mezzanine, terrace penthouse, covered recreational area, vehicular ramp എന്നിവ ഉൾപ്പെടും.</p>
+ <p><b>ഒഴിവാക്കുന്നവ:</b> voids, cut-outs, lift cut-out, ducts, interior open space, 5 cm വരെയുള്ള plinth offset, column projection, vertical sun breakers / box louvers, architectural bands, cornices; cantilever ആയ മുകൾ നിലയ്ക്ക് താഴെ മൂന്ന് വശമെങ്കിലും തുറന്ന, ഉപയോഗിക്കാത്ത yard-level ഭാഗം.</p>
+ <div class="box">Low risk ആണോ, fee slab ഏത് എന്നിവ നോക്കുന്നത് BUA വെച്ചാണ്.</div>
+ <h3>Total floor area <span class="ref">2(1)(aqa)</span></h3>
+ <p>BUA-ൽ നിന്ന് താഴെ പറയുന്നവ കുറച്ചത്. FSI കണക്കാക്കുന്നത് ഇതുവെച്ചാണ്.</p>
+ <ol type="i">
+  <li>Terrace-നു മുകളിലെ towers, turrets, domes</li>
+  <li>ഒരു വശമെങ്കിലും തുറന്ന verandah, balcony എന്നിവയുടെ <b>50%</b></li>
+  <li>Open platforms, ground floor terraces, porches</li>
+  <li>Loft, കെട്ടിടത്തിനുള്ളിലെ vehicle parking, driveways, loading/unloading, electrical room, pump room, gas bank, solar battery room, AC plant room, generator room, internal sanitary shafts, AC ducts</li>
+  <li>Water tank, STP എന്നിവയ്ക്ക് മാത്രം ഉപയോഗിക്കുന്ന ഭാഗം</li>
+ </ol>
+ <h3>Height of building <span class="ref">2(1)(bf)</span></h3>
+ <p>Average proposed ground level-ൽ നിന്ന്: flat roof-ന്റെ ഏറ്റവും ഉയർന്ന ഭാഗം വരെ; pitched roof-ന് eaves-ന്റെയും ridge-ന്റെയും മധ്യം വരെ; dome-ന്റെ ഏറ്റവും ഉയർന്ന ഭാഗം വരെ.</p>
+ <p><b>കൂട്ടാത്തവ:</b> stair tower, overhead tank, AC plant room, lift room, telecom equipment, chimney, helipad, open swimming pool, parapet. (Penthouse കൂട്ടും.) ചരിഞ്ഞ ഭൂമിയിൽ താഴത്തെ നിലയെ താങ്ങാൻ മാത്രമുള്ള 3.0 m വരെയുള്ള columns കൂട്ടില്ല.</p>
+ <p>Average proposed ground level = കെട്ടിടത്തിനടുത്തുള്ള ഏറ്റവും താഴ്ന്നതും ഉയർന്നതുമായ proposed ground level-ന്റെ ശരാശരി.</p>
+ <h3>Basement <span class="ref">2(1)(l)</span></h3>
+ <p>ഏറ്റവും താഴ്ന്ന proposed ground level-ന് താഴെ ഭാഗികമായോ പൂർണ്ണമായോ ഉള്ള നില. തറയ്ക്ക് മുകളിലുള്ള ഭാഗം ഏറ്റവും ഉയർന്ന proposed ground level-ൽ നിന്ന് 120 cm കവിയരുത്.</p>
+ <h3>Yards <span class="ref">2(1)(au), (cj), (cy), (dt)</span></h3>
+ <ul>
+  <li><b>Front yard:</b> main entrance ഉള്ള വശം. ഒന്നിലധികം entrance ഉണ്ടെങ്കിൽ ground floor-ന്റെ കൂടുതൽ ഭാഗത്തേക്കുള്ള entrance ആണ് main entrance.</li>
+  <li><b>Rear / Side yard:</b> ഏത് side yard-ഉം rear yard-ഉം പരസ്പരം മാറ്റി എടുക്കാം.</li>
+  <li><b>Yard അളക്കുന്നത്:</b> plot boundary-യിൽ നിന്ന് കെട്ടിടത്തിന്റെ ഏറ്റവും അടുത്ത ഭാഗം വരെയുള്ള കുറഞ്ഞ ദൂരം, enclosed porch ഉൾപ്പെടെ.</li>
+ </ul>
+ <h3>Road width <span class="ref">2(1)(co), (ds)</span></h3>
+ <p>Carriageway, footpath, drain, median തുടങ്ങിയവ ഉൾപ്പെടെ. ഏത് ഭാഗത്തെയും കുറഞ്ഞ നിലവിലെ വീതിയും road custodian-ന്റെ asset register-ലെ വീതിയും: ഇവയിൽ <b>കൂടുതൽ</b> ഏതോ അത്.</p>
+ <h3>പുതിയ നിർവചനങ്ങൾ (2025)</h3>
+ <div class="tw"><table>
+  <tr><th>Term</th><th>അർത്ഥം</th><th class="n">2(1)</th></tr>
+  <tr><td>Lane</td><td>1.8 m വരെ വീതിയുള്ള, ഒന്നിലധികം plot-ലേക്കുള്ള വഴി</td><td class="n">(bla)</td></tr>
+  <tr><td>Cul-de-sac</td><td>ഒരറ്റം അടഞ്ഞ, പല plots-ലേക്കുള്ള street</td><td class="n">(ac)</td></tr>
+  <tr><td>Main street</td><td>ആവശ്യമായ access width എങ്കിലും ഉള്ള, plot-ലേക്ക് എത്തുന്ന പ്രധാന റോഡ്</td><td class="n">(bnb)</td></tr>
+  <tr><td>Internal access</td><td>Plot-നുള്ളിൽ കെട്ടിടങ്ങളിലേക്കുള്ള വഴി</td><td class="n">(bka)</td></tr>
+  <tr><td>Parking plot</td><td>അതേ ഉടമയുടെ, parking-നു മാത്രമുള്ള മറ്റൊരു plot</td><td class="n">(bxa)</td></tr>
+  <tr><td>Parallel parking</td><td>Driveway-ക്ക് സമാന്തരമായി നിരയായുള്ള parking</td><td class="n">(bva)</td></tr>
+  <tr><td>Podium</td><td>16 m വരെ ഉയരമുള്ള, കെട്ടിടത്തിനു പുറത്തേക്ക് നീളുന്ന platform; കെട്ടിടത്തിന്റെ ആകെ ഉയരം 16 m എങ്കിലും വേണം</td><td class="n">(cha)</td></tr>
+  <tr><td>Shed</td><td>Metal sheet, തുണി, മരം, ഓല, plastic എന്നിവ കൊണ്ടുള്ള, എളുപ്പം അഴിച്ചുമാറ്റാവുന്ന താൽക്കാലിക നിർമ്മിതി</td><td class="n">(cxa)</td></tr>
+  <tr><td>Game court / Turf</td><td>Fencing ഉള്ള outdoor കളിസ്ഥലം</td><td class="n">(ava), (dka)</td></tr>
+  <tr><td>Flatted factory</td><td>പല യൂണിറ്റുകളായി തിരിച്ച multi-storey industrial building</td><td class="n">(apa)</td></tr>
+  <tr><td>Incidental use</td><td>പ്രധാന ഉപയോഗത്തെ സഹായിക്കുന്ന ചെറിയ ഉപയോഗം</td><td class="n">(bhb)</td></tr>
+  <tr><td>Medium risk industrial</td><td>KSPCB green category, 200 m² വരെ BUA ഉള്ള G1</td><td class="n">(boa)</td></tr>
+  <tr><td>Plinth level inspection</td><td>Plinth level-ൽ (pile foundation-ന് pile cap കഴിഞ്ഞ്) site inspection</td><td class="n">(cea)</td></tr>
+ </table></div>
+ <p><b>Owner</b> <span class="ref">2(1)(bv)</span>: Trust (managing trustee വഴി), LLP (designated partner), registered company (managing director) എന്നിവയും 2025 മുതൽ owner-ൽ ഉൾപ്പെടും.</p>
+</section>
+
+<section id="c4">
+ <h2><span class="no">4</span>Occupancy groups</h2>
+ <span class="ref">Rule 25(2) (2025-ൽ substituted)</span>
+ <p>കെട്ടിടത്തിന്റെ ഉപയോഗം അനുസരിച്ചാണ് FSI, parking, sanitation, fees, yards എല്ലാം മാറുന്നത്. അതുകൊണ്ട് ആദ്യം group ശരിയായി കണ്ടെത്തണം.</p>
+ <div class="tw"><table>
+  <tr><th class="n">Group</th><th>പേര്</th><th>ഉദാഹരണങ്ങൾ</th></tr>
+  <tr><td class="n">A1</td><td>Residential</td><td>വീട്, flats / apartments (ചെറിയ home office ഉൾപ്പെടെ)</td></tr>
+  <tr><td class="n">A2</td><td>Lodging / Special residential</td><td>Hotel, lodge, hostel, dormitory, old age home, orphanage</td></tr>
+  <tr><td class="n">B</td><td>Educational</td><td>School (Higher Secondary വരെ), college, മറ്റ് സ്ഥാപനങ്ങൾ</td></tr>
+  <tr><td class="n">C</td><td>Medical / Hospital</td><td>Hospital, clinic</td></tr>
+  <tr><td class="n">D</td><td>Assembly (200 m²-നു മുകളിൽ)</td><td>Auditorium, wedding hall, cinema, ആരാധനാലയം, stadium</td></tr>
+  <tr><td class="n">D1</td><td>Recreational</td><td>Turf, game court, swimming pool, viewing platform (gallery ഇല്ലാതെ, commercial)</td></tr>
+  <tr><td class="n">E</td><td>Office (200 m²-നു മുകളിൽ)</td><td>സർക്കാർ / സ്വകാര്യ office, IT building</td></tr>
+  <tr><td class="n">F</td><td>Mercantile / Commercial</td><td>കട, shopping complex</td></tr>
+  <tr><td class="n">G1</td><td>Industrial-I</td><td>Workshop, bakery, food processing, ചെറുകിട വ്യവസായം</td></tr>
+  <tr><td class="n">G2</td><td>Industrial-II</td><td>കൂടുതൽ അപകടസാധ്യതയുള്ള വ്യവസായം (distillery, refinery തുടങ്ങിയവ)</td></tr>
+  <tr><td class="n">G3</td><td>Livestock</td><td>മൃഗങ്ങൾക്ക് 250 m²-നു മുകളിൽ, പക്ഷികൾക്ക് 100 m²-നു മുകളിൽ ഉള്ള farm</td></tr>
+  <tr><td class="n">H</td><td>Storage</td><td>Warehouse, godown</td></tr>
+  <tr><td class="n">I</td><td>Hazardous</td><td>അപകടകരമായ വസ്തുക്കളുടെ നിർമ്മാണം / സംഭരണം</td></tr>
+  <tr><td class="n">J</td><td>Multiplex complex</td><td>ഒന്നിലധികം cinema screen ഉള്ള shopping mall (12,000 m² BUA എങ്കിലും)</td></tr>
+ </table></div>
+ <div class="box warn"><span class="v">പരിശോധിക്കുക</span> ഈ table ഒരു ചുരുക്കം മാത്രമാണ്. ഓരോ group-ന്റെയും പൂർണ്ണ നിർവചനവും പരിധികളും Rule 25(2)-ൽ gazette-ൽ നോക്കുക.</div>
+ <h3>Multiple occupancy</h3>
+ <ul>
+  <li>ഒരു കെട്ടിടത്തിൽ ഒന്നിലധികം ഉപയോഗം ഉണ്ടെങ്കിൽ (ഉദാ: വീട് + കട) അത് low risk അല്ല <span class="ref">2(1)(bna)</span>.</li>
+  <li>Parking ഓരോ occupancy-ക്കും വെവ്വേറെ കണക്കാക്കി കൂട്ടണം. Fraction എല്ലാം കൂട്ടിയ ശേഷം round up <span class="ref">Rule 29</span>.</li>
+  <li>Fee: slab മൊത്തം BUA വെച്ച്; fee ഓരോ occupancy-യുടെയും area-ക്ക് വെവ്വേറെ കണക്കാക്കി കൂട്ടണം <span class="ref">Sch II, note 5</span>.</li>
+ </ul>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section id="c5">
+ <h2><span class="no">5</span>Permit തരങ്ങൾ</h2>
+ <span class="ref">Rules 2(1)(bna), 2(1)(boa), 4(2), 9, 15, 16</span>
+ <h3>രണ്ട് വഴികൾ</h3>
+ <div class="tw"><table>
+  <tr><th></th><th>Regular permit</th><th>Self-certified permit</th></tr>
+  <tr><td>ആർക്ക്</td><td>എല്ലാ കെട്ടിടങ്ങൾക്കും</td><td>Low risk buildings, medium risk industrial buildings മാത്രം</td></tr>
+  <tr><td>എങ്ങനെ</td><td>Secretary പരിശോധിച്ച് permit നൽകുന്നു</td><td>Owner-ഉം licensee-യും ചേർന്ന് rules പാലിക്കുന്നു എന്ന് സാക്ഷ്യപ്പെടുത്തുന്നു; Secretary Acknowledgement Certificate നൽകുന്നു</td></tr>
+  <tr><td>Permit</td><td>Building permit</td><td>Acknowledgement Certificate = permit (deemed)</td></tr>
+ </table></div>
+ <h3>Low risk buildings <span class="ref">2(1)(bna)</span></h3>
+ <div class="tw"><table>
+  <tr><th class="n">Group</th><th>പരിധി (BUA)</th></tr>
+  <tr><td class="n">A1</td><td>300 m²-ൽ താഴെ, 2 നില വരെ (basement ഒഴികെ)</td></tr>
+  <tr><td class="n">A2</td><td>Hostel, orphanage, dormitory, old age home, seminary: 200 m²-ൽ താഴെ</td></tr>
+  <tr><td class="n">B</td><td>200 m²-ൽ താഴെ</td></tr>
+  <tr><td class="n">D</td><td>മതപരവും ദേശഭക്തിപരവുമായ ഒത്തുചേരലുകൾക്കുള്ളവ: 200 m²-ൽ താഴെ</td></tr>
+  <tr><td class="n">F</td><td>250 m²-ൽ താഴെ, 2 നില വരെ (basement ഉൾപ്പെടെ)</td></tr>
+  <tr><td class="n">G1</td><td>KSPCB white category, nuisance ഇല്ലാത്ത, അപകടമില്ലാത്ത: 200 m²-ൽ താഴെ</td></tr>
+ </table></div>
+ <p><b>Medium risk industrial</b> <span class="ref">2(1)(boa)</span>: KSPCB green category G1, 200 m² വരെ.</p>
+ <div class="box chk">Multiple occupancy ഉള്ള കെട്ടിടം low risk അല്ല. പരിധി കടന്നാലും regular permit വേണം.</div>
+ <h3>Site inspection <span class="ref">Rule 9</span></h3>
+ <p>Ownership-ഉം plan-ഉം electronic ആയി verify ചെയ്താൽ permit-നു മുമ്പ് physical site verification വേണ്ട. അത് plinth level inspection സമയത്ത് നടത്തും.</p>
+ <h3>Validity <span class="ref">Rule 15</span></h3>
+ <ul>
+  <li>Permit: നൽകിയ തീയതി മുതൽ <b>5 വർഷം</b>.</li>
+  <li>Secretary-ക്ക് ഒരു തവണ 5 വർഷം കൂടി extension നൽകാം. Extension fee = permit fee-യുടെ <b>10%</b>.</li>
+  <li>10 വർഷത്തിനു ശേഷമുള്ള extension District Level Committee വഴി. ആകെ validity original permit തീയതി മുതൽ <b>15 വർഷം</b> കവിയരുത്.</li>
+  <li>Renewal: 5 വർഷത്തേക്ക്. Renewal fee = permit fee-യുടെ <b>50%</b>.</li>
+ </ul>
+ <h3>Suspension / Revocation <span class="ref">Rule 16</span></h3>
+ <p>Act, rules, permit conditions എന്നിവ ലംഘിച്ചാൽ, approved plan-ൽ നിന്ന് മാറി പണിതാൽ, തെറ്റായ വിവരം നൽകിയാൽ, ജീവനോ സ്വത്തിനോ ഭീഷണിയായാൽ Secretary-ക്ക് permit suspend / revoke ചെയ്യാം. Revoke ചെയ്യുന്നതിനു മുമ്പ് owner-ന് പറയാനുള്ളത് കേൾക്കണം.</p>
+ <div class="box warn">Self-certification-ൽ ഉത്തരവാദിത്തം owner-നും licensee-ക്കുമാണ്. Plan, yards, FSI എല്ലാം ഈ Handbook-ലെ tables വെച്ച് സ്വയം പരിശോധിക്കുക.</div>
+</section>
+
+<section id="c6">
+ <h2><span class="no">6</span>NOC</h2>
+ <span class="ref">Rule 5(4), Table A (2025-ൽ substituted; KPBR, KMBR ഒരുപോലെ)</span>
+ <p>താഴെയുള്ള സാഹചര്യങ്ങളിൽ ബന്ധപ്പെട്ട authority-യുടെ NOC / clearance വേണം. Authority 15 ദിവസത്തിനുള്ളിൽ മറുപടി നൽകണം.</p>
+ <div class="tw"><table>
+  <tr><th class="n">#</th><th>സാഹചര്യം</th><th>Authority</th></tr>
+  <tr><td class="n">1</td><td>Defence സ്ഥാപനങ്ങൾക്കടുത്ത് (notification പ്രകാരം)</td><td>Defence</td></tr>
+  <tr><td class="n">2</td><td>Railway boundary-യിൽ നിന്ന് 30 m; railway towers-ൽ നിന്ന് 100 m</td><td>Railway</td></tr>
+  <tr><td class="n">3</td><td>Art &amp; Heritage zone</td><td>Art &amp; Heritage Commission</td></tr>
+  <tr><td class="n">4</td><td>Security Zone</td><td>District Collector</td></tr>
+  <tr><td class="n">5</td><td>ആരാധനാലയങ്ങൾ</td><td>LSGI</td></tr>
+  <tr><td class="n">6</td><td>Fuel / petroleum</td><td>District Collector</td></tr>
+  <tr><td class="n">7</td><td>Crematoria</td><td>District Collector</td></tr>
+  <tr><td class="n">8</td><td>CRZ</td><td>KCZMA</td></tr>
+  <tr><td class="n">9</td><td>Environmental clearance (S.O. 1533(E))</td><td>SEIAA / MoEF</td></tr>
+  <tr><td class="n">10</td><td>Pollution control</td><td>KSPCB</td></tr>
+  <tr><td class="n">11</td><td>Traffic terminals</td><td>Chief Town Planner</td></tr>
+  <tr><td class="n">12</td><td>A1, A2, B, C, E, F, G1, G2, H: 1000 m²-നു മുകളിൽ അല്ലെങ്കിൽ 15 m-നു മുകളിൽ ഉയരം; <b>എല്ലാ</b> D, I, J</td><td>Fire &amp; Rescue</td></tr>
+  <tr><td class="n">13</td><td>300 മുതൽ 1000 m²-ൽ താഴെ, 15 m വരെ</td><td>Appendix L self-declaration + architect / engineer certificate; copy fire station-ലേക്ക്</td></tr>
+  <tr><td class="n">14</td><td>Airport Reference Point-ൽ നിന്ന് 20 km / colour zoning map / 150 m-നു മുകളിൽ elevation</td><td>AAI (NOCAS)</td></tr>
+  <tr><td class="n">15</td><td>Table 2 clearance ഇല്ലാതെ line-നു താഴെ ഒറ്റനില; transformers</td><td>Chief Electrical Inspector</td></tr>
+  <tr><td class="n">16</td><td>ASI protected monument-ൽ നിന്ന് 300 m</td><td>ASI</td></tr>
+  <tr><td class="n">17</td><td>State protected monuments</td><td>State Archaeology</td></tr>
+  <tr><td class="n">18</td><td>Table 11 പരിധി കടക്കുന്ന കെട്ടിടങ്ങൾ (സർക്കാർ / LSGI plot ഒഴികെ)</td><td>DTP / CTP</td></tr>
+  <tr><td class="n">19</td><td>Town Planning scheme ഉള്ളിടത്ത്</td><td>ബന്ധപ്പെട്ട authority</td></tr>
+  <tr><td class="n">20</td><td>National Highway</td><td>NHAI</td></tr>
+  <tr><td class="n">21</td><td>Energy conservation code ബാധകമായവ</td><td>KECSBC energy experts</td></tr>
+  <tr><td class="n">22</td><td>നിയമപ്രകാരം ആവശ്യമായ മറ്റേതും</td><td>ബന്ധപ്പെട്ട authority</td></tr>
+ </table></div>
+ <h3>Table 11: DTP layout approval <span class="ref">Rule 30</span></h3>
+ <p>ഈ പരിധി കടന്നാൽ plot ഉപയോഗവും layout-ഉം District Town Planner അംഗീകരിക്കണം.</p>
+ <div class="tw"><table>
+  <tr><th>Group</th><th>പരിധി</th></tr>
+  <tr><td>A1 apartments</td><td>100 dwelling units-നു മുകളിൽ</td></tr>
+  <tr><td>A2, B, F, H</td><td>8,000 m² BUA-നു മുകളിൽ</td></tr>
+  <tr><td>C, E</td><td>6,000 m²-നു മുകളിൽ</td></tr>
+  <tr><td>D, G1, G2, G3</td><td>3,000 m²-നു മുകളിൽ</td></tr>
+ </table></div>
+ <p class="en" style="font-size:.85rem">AAI NOCAS: nocas2.aai.aero · KCZMA: keralaczma.gov.in</p>
+</section>
+
+<section id="c7">
+ <h2><span class="no">7</span>Fees</h2>
+ <span class="ref">Schedule I (application fee), Schedule II (permit fee) · 2025-ൽ substituted</span>
+ <h3>KPBR: Schedule I, Application fee (Rs)</h3>
+ <div class="tw"><table>
+  <tr><th>ഇനം</th><th class="n">Rs</th></tr>
+  <tr><td>Building, ആകെ BUA 100 m² വരെ</td><td class="n">150</td></tr>
+  <tr><td>100 മുതൽ 300 m² വരെ</td><td class="n">500</td></tr>
+  <tr><td>300 m²-നു മുകളിൽ</td><td class="n">2,000</td></tr>
+  <tr><td>Plot subdivision</td><td class="n">30</td></tr>
+  <tr><td>Hut / Well / Compound wall</td><td class="n">10 / 10 / 10</td></tr>
+  <tr><td>Shutter / door conversion; Roof conversion</td><td class="n">15 / 15</td></tr>
+ </table></div>
+ <p>Slab നോക്കുന്നത് plot-ലെ എല്ലാ കെട്ടിടങ്ങളുടെയും ആകെ BUA വെച്ചാണ്.</p>
+ <h3>KPBR: Schedule II, Permit fee (Rs per m² BUA, pucca)</h3>
+ <div class="tw"><table>
+  <tr><th>Group</th><th class="n">≤80</th><th class="n">80-150</th><th class="n">150-300</th><th class="n">&gt;300</th></tr>
+  <tr><td>A1</td><td class="n">3.5</td><td class="n">25</td><td class="n">50</td><td class="n">100</td></tr>
+  <tr><td>G1, G2, G3</td><td class="n">10</td><td class="n">30</td><td class="n">50</td><td class="n">100</td></tr>
+  <tr><td>F, J</td><td class="n">10</td><td class="n">40</td><td class="n">70</td><td class="n">120</td></tr>
+  <tr><td>A2, B, C, D, E, H, I</td><td class="n">10</td><td class="n">30</td><td class="n">60</td><td class="n">90</td></tr>
+  <tr><td>D1</td><td class="n">5</td><td class="n">20</td><td class="n">35</td><td class="n">50</td></tr>
+ </table></div>
+ <p>മറ്റുള്ളവ: subdivision Rs 750 / Are; shed Rs 50 / unit; EWS സർക്കാർ പദ്ധതി NIL; well Rs 20; compound wall Rs 3 / m; shutter / door Rs 300 / unit; roof conversion Rs 3 / m². Schedule III (layout scrutiny) Rs / m²: A1 4, G 4, F &amp; J 5, മറ്റുള്ളവ 4.</p>
+ <div class="box"><b>Note 6 (KPBR):</b> Category-II panchayat-ൽ single / dual family A1 വീട്, plot-ലെ ആകെ BUA (നിലവിലുള്ളതും പുതിയതും) 100 m² വരെ, 2 നില വരെ: <b>permit fee-ഉം application fee-ഉം ഇല്ല</b>.</div>
+ <h3>KMBR: Schedule I (Corporation / Municipality, Rs)</h3>
+ <div class="tw"><table>
+  <tr><th>ഇനം</th><th class="n">Corp</th><th class="n">Muni</th></tr>
+  <tr><td>Building ≤100 m²</td><td class="n">150</td><td class="n">150</td></tr>
+  <tr><td>100-300 m²</td><td class="n">500</td><td class="n">500</td></tr>
+  <tr><td>&gt;300 m²</td><td class="n">4,000</td><td class="n">3,000</td></tr>
+  <tr><td>Subdivision</td><td class="n">50</td><td class="n">30</td></tr>
+  <tr><td>Hut / Well / Compound wall</td><td class="n">10 / 15 / 15</td><td class="n">10 / 10 / 10</td></tr>
+  <tr><td>Shutter / door; Roof conversion</td><td class="n">20 / 20</td><td class="n">15 / 15</td></tr>
+ </table></div>
+ <h3>KMBR: Schedule II (Rs per m², Corporation | Municipality)</h3>
+ <div class="tw"><table>
+  <tr><th>Group</th><th class="n">≤80</th><th class="n">80-150</th><th class="n">150-300</th><th class="n">&gt;300</th></tr>
+  <tr><td>A1</td><td class="n">5 | 3.5</td><td class="n">20 | 17.5</td><td class="n">70 | 60</td><td class="n">150 | 150</td></tr>
+  <tr><td>G1-G3</td><td class="n">15 | 10</td><td class="n">50 | 40</td><td class="n">70 | 60</td><td class="n">120 | 100</td></tr>
+  <tr><td>F, J</td><td class="n">15 | 10</td><td class="n">60 | 50</td><td class="n">100 | 80</td><td class="n">150 | 150</td></tr>
+  <tr><td>A2, B, C, D, E, H, I</td><td class="n">15 | 10</td><td class="n">50 | 40</td><td class="n">80 | 70</td><td class="n">120 | 100</td></tr>
+  <tr><td>D1</td><td class="n">7.5 | 5</td><td class="n">25 | 20</td><td class="n">40 | 35</td><td class="n">60 | 50</td></tr>
+ </table></div>
+ <h3>Notes (KPBR, KMBR)</h3>
+ <ul>
+  <li>Accessory building (car shed, toilet, watch cabin) main building-നോട് ചേർത്ത് കണക്കാക്കും.</li>
+  <li>Tourist resorts: pucca rate.</li>
+  <li>ഒരു plot-ൽ പല കെട്ടിടങ്ങൾ: ഓരോന്നിനും സ്വന്തം slab.</li>
+  <li>Addition / extension: slab ആകെ BUA (നിലവിലുള്ളത് + പുതിയത് + regularisation) വെച്ച്; fee പുതിയ ഭാഗത്തിന് മാത്രം.</li>
+  <li>Multiple occupancy: slab ആകെ BUA വെച്ച്; fee ഓരോ occupancy-യുടെ area-ക്കും വെവ്വേറെ.</li>
+ </ul>
+ <h3>Additional FSI fee <span class="ref">Rule 27, Table 6</span></h3>
+ <p>Table 6-ലെ സാധാരണ FSI കഴിഞ്ഞ്, "with fee" FSI വരെ പോകാൻ അധിക floor area-ക്ക് Rs 5,000 / m². KMBR-ൽ രണ്ടാമത്തെ tier Rs 7,500 / m² (Chapter 11 കാണുക).</p>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section id="c8">
+ <h2><span class="no">8</span>Electric line clearance</h2>
+ <span class="ref">Rule 22(5), Table 2 (2025-ൽ substituted; KPBR, KMBR ഒരുപോലെ)</span>
+ <p>Overhead electric line-ൽ നിന്ന് കെട്ടിടത്തിലേക്കുള്ള <b>horizontal</b> അകലം:</p>
+ <div class="tw"><table>
+  <tr><th>Line</th><th class="n">കുറഞ്ഞ horizontal അകലം</th></tr>
+  <tr><td>Low / Medium voltage, 11 kV വരെ (11 kV ഉൾപ്പെടെ)</td><td class="n">1.20 m</td></tr>
+  <tr><td>High voltage, 11 kV-നു മുകളിൽ 33 kV വരെ</td><td class="n">2.00 m</td></tr>
+  <tr><td>Extra high voltage, 33 kV-നു മുകളിൽ</td><td class="n">2.00 m + ഓരോ അധിക 33 kV-നും (അല്ലെങ്കിൽ ഭാഗത്തിനും) 0.30 m</td></tr>
+ </table></div>
+ <div class="calc">ഉദാ: 110 kV line
+അധികം = 110 − 33 = 77 kV → 77 ÷ 33 = 2.33 → 3 ഭാഗം
+അകലം = 2.00 + 3 × 0.30 = 2.90 m</div>
+ <p>ഈ clearance ഇല്ലാതെ line-നു താഴെ ഒറ്റനില കെട്ടിടം Chief Electrical Inspector-ന്റെ NOC-ഓടെ അനുവദിക്കാം (Table A, row 15).</p>
+</section>
+
+<section id="c9">
+ <h2><span class="no">9</span>Street distance, Street width &amp; Height</h2>
+ <span class="ref">Rule 23, Table 3 · Rule 24</span>
+ <h3>Street-ൽ നിന്നുള്ള അകലം <span class="ref">Rule 23, Table 3</span></h3>
+ <div class="tw"><table>
+  <tr><th>Street</th><th class="n">Plot boundary-യിൽ നിന്ന് കെട്ടിടത്തിലേക്ക്</th></tr>
+  <tr><td>National / State Highway, district roads, notified roads, 6 m-ഓ അതിൽ കൂടുതലോ വീതിയുള്ള un-notified roads</td><td class="n">3.0 m</td></tr>
+  <tr><td>6 m-ൽ താഴെ വീതിയുള്ള un-notified roads</td><td class="n">2.0 m</td></tr>
+ </table></div>
+ <p><b>ഇളവുകൾ (provisos), 8 m വരെ ഉയരമുള്ള കെട്ടിടങ്ങൾക്ക്:</b></p>
+ <ul>
+  <li>250 m വരെ നീളമുള്ള cul-de-sac, pedestrian lane, residential internal road: 2.0 m</li>
+  <li>75 m വരെ നീളമുള്ള, 5-ൽ കൂടുതൽ plots-ലേക്കുള്ള lane: 1.5 m</li>
+  <li>75 m വരെ നീളമുള്ള, 5 വരെ plots-ലേക്കുള്ള lane: 1.0 m (അയൽ ഉടമകളുടെ രേഖാമൂലമുള്ള സമ്മതത്തോടെ)</li>
+  <li>81 m² വരെയുള്ള plot-ൽ 100 m² വരെയുള്ള ചെറിയ വീട്, ഇടുങ്ങിയ un-notified road, ഉടമയ്ക്ക് മറ്റ് ഭൂമി ഇല്ലെങ്കിൽ: 1.0 m</li>
+ </ul>
+ <p>3 m strip-ൽ അനുവദിക്കുന്നവ: compound wall, fence, roof ഇല്ലാത്ത ramp / steps on grade; ground level വ്യത്യാസം ഉള്ളിടത്ത് 5.0 m വരെ വീതിയുള്ള access ramp / bridge / steps; 75 cm വരെ cornice / weather shade; 1.20 m വരെ open to sky steps / ramp.</p>
+ <p>5 cent-ൽ താഴെയുള്ള plot: underground septic tank, pit, well, rainwater structure road boundary-യിൽ നിന്ന് 1.2 m വരെ അടുപ്പിക്കാം (സുരക്ഷാ ക്രമീകരണത്തോടെ).</p>
+ <div class="box warn"><span class="v">പരിശോധിക്കുക</span> Street distance-ഉം Table 4 front yard-ഉം രണ്ടും പാലിക്കണം; രണ്ടിലും വലുത് ഏതോ അത് നിയന്ത്രിക്കും എന്നാണ് സാധാരണ വായന.</div>
+ <h3>Height-ഉം street width-ഉം <span class="ref">Rule 24</span></h3>
+ <div class="calc">പരമാവധി ഉയരം ≤ 2 × street width + 2 × (കെട്ടിടത്തിൽ നിന്ന് street വരെയുള്ള yard)</div>
+ <ul>
+  <li>8.0 m വരെ ഉയരമുള്ള single / dual unit residential-ന് ബാധകമല്ല.</li>
+  <li>രണ്ടോ അതിലധികമോ streets-ൽ plot: വീതി കൂടിയ street വെച്ച് കണക്കാക്കാം, അത് വീതി കുറഞ്ഞ street-ലേക്കും തുടരാം.</li>
+  <li>Building line-ൽ നിന്ന് <b>9 m</b> ഉള്ളിലുള്ള കെട്ടിടഭാഗത്തിന് മാത്രം നിർബന്ധം (മുമ്പ് 12 m).</li>
+  <li>Podium ഉണ്ടെങ്കിൽ podium-ന്റെ മുകളിലെ yard എടുക്കും.</li>
+  <li>Airport പരിസരം <span class="ref">24(2)</span>, Security zone <span class="ref">24(3)</span>: പ്രത്യേക പരിധികൾ.</li>
+ </ul>
+</section>
+
+<section id="c10">
+ <h2><span class="no">10</span>Setbacks / Yards</h2>
+ <span class="ref">Rule 26, Table 4 (2025-ൽ substituted)</span>
+ <p>ഓരോ yard-നും <b>average</b>-ഉം <b>minimum</b>-ഉം ഉണ്ട്. ഏത് ഭാഗത്തും minimum-ൽ കുറയരുത്; yard മുഴുവനുമുള്ള ശരാശരി average-ൽ കുറയരുത്. (m-ൽ; Avg / Min)</p>
+ <div class="tw"><table>
+  <tr><th class="n">#</th><th>Occupancy</th><th class="n">Front</th><th class="n">Rear</th><th class="n">Side</th></tr>
+  <tr><td class="n">1</td><td>A1, A2 (ഏത് BUA-യും); F ≤200 m²; G1 white &lt;200; H ≤300</td><td class="n">3 / 1.8</td><td class="n">1.5 / 1</td><td class="n">1 / 1</td></tr>
+  <tr><td class="n">2</td><td>ചെറിയ plot: A1, F (BUA ≤200, plot ≤125 m²)</td><td class="n">1.8 / 1.2</td><td class="n">1 / 0.5</td><td class="n">0.6 / 0.6</td></tr>
+  <tr><td class="n">3</td><td>B, C, E: 200-500 m²</td><td class="n">5 / 3</td><td class="n">2 / 1.5</td><td class="n">2 / 1.5</td></tr>
+  <tr><td class="n">4</td><td>B, C, E: &gt;500 m²</td><td class="n">6 / 4.5</td><td class="n">3 / 1.5</td><td class="n">2 / 1.5</td></tr>
+  <tr><td class="n">5</td><td>D: 200-500 m²</td><td class="n">6 / 4.5</td><td class="n">2 / 1.5</td><td class="n">2 / 1.5</td></tr>
+  <tr><td class="n">6</td><td>D: 500-800 m²</td><td class="n">7.5 / 5</td><td class="n">3 / 1.5</td><td class="n">4 / 1.5</td></tr>
+  <tr><td class="n">7</td><td>D: &gt;800 m²</td><td class="n">10.5 / 6</td><td class="n">3 / 1.5</td><td class="n">5 / 1.5</td></tr>
+  <tr><td class="n">8</td><td>D1</td><td class="n">3 / 3</td><td class="n">1.5 / 1.5</td><td class="n">1.5 / 1.5</td></tr>
+  <tr><td class="n">9</td><td>F &gt;200 m²</td><td class="n">3 / 3</td><td class="n">1.5 / 1.5</td><td class="n">1 / 1</td></tr>
+  <tr><td class="n">10</td><td>G1 ≤200 m²</td><td class="n">3 / 3</td><td class="n">2 / 2</td><td class="n">2 / 2</td></tr>
+  <tr><td class="n">11</td><td>G1 &gt;200 m²</td><td class="n">3 / 3</td><td class="n">3 / 3</td><td class="n">3 / 3</td></tr>
+  <tr><td class="n">12</td><td>G2</td><td class="n">5 / 5</td><td class="n">5 / 5</td><td class="n">3 / 3</td></tr>
+  <tr><td class="n">13</td><td>G3 പക്ഷികൾ 100-750 m²</td><td class="n">3 / 3</td><td class="n">2 / 2</td><td class="n">2 / 2</td></tr>
+  <tr><td class="n">14</td><td>G3 പക്ഷികൾ &gt;750 m²</td><td class="n">5 / 5</td><td class="n">5 / 5</td><td class="n">3 / 3</td></tr>
+  <tr><td class="n">15</td><td>G3 മൃഗങ്ങൾ 250-750 m²</td><td class="n">3 / 3</td><td class="n">2 / 2</td><td class="n">2 / 2</td></tr>
+  <tr><td class="n">16</td><td>G3 മൃഗങ്ങൾ &gt;750 m²</td><td class="n">5 / 5</td><td class="n">5 / 5</td><td class="n">3 / 3</td></tr>
+  <tr><td class="n">17</td><td>H &gt;300 m²</td><td class="n">6 / 4.5</td><td class="n">3 / 1.5</td><td class="n">2 / 1.5</td></tr>
+  <tr><td class="n">18</td><td>I</td><td class="n">7.5 / 7.5</td><td class="n">7.5 / 7.5</td><td class="n">7.5 / 7.5</td></tr>
+  <tr><td class="n">19</td><td>J</td><td class="n">10.5 / 10.5</td><td class="n">5 / 5</td><td class="n">5 / 5</td></tr>
+ </table></div>
+ <div class="box warn"><span class="v">പരിശോധിക്കുക</span> B, C, E, D എന്നിവ 200 m² വരെയുള്ളതിന് Table 4-ൽ പ്രത്യേക വരി ഇല്ല. LSGI-യോട് ഉറപ്പാക്കുക.</div>
+ <h3>ഇളവുകൾ (Provisos)</h3>
+ <ul>
+  <li>Row 1, 2: 10 m വരെ ഉയരം, ആ വശത്ത് opening (ജനൽ / വാതിൽ) ഇല്ലെങ്കിൽ ഒരു side / rear yard-ന്റെ min-ഉം avg-ഉം <b>50 cm</b> ആയി കുറയ്ക്കാം.</li>
+  <li>A1, A2, F: BUA ≤200 m², ഉയരം ≤8 m: അയൽക്കാരന്റെ രേഖാമൂലമുള്ള സമ്മതത്തോടെ ഒരു side / rear 50 cm-ൽ താഴെയാക്കാം, അല്ലെങ്കിൽ ചേർത്ത് പണിയാം (opening ഇല്ലാതെ).</li>
+  <li>Plan-ലെ exclusively commercial zone-ൽ F-ന് (high-rise അല്ലാത്ത) സമ്മതത്തോടെ side yard ഇല്ലാതെ പണിയാം.</li>
+  <li>Parking-നുള്ള appurtenant building: street വശം 3 m, മറ്റുള്ളവ 1 m (10 m വരെ; പിന്നെ ഓരോ 3 m-നും +0.5 m).</li>
+  <li>Podium: രണ്ട് level-ൽ yards; ground level-ൽ min 3.0 m; podium-നു മുകളിലെ നില podium covered area-യുടെ 75% വരെ.</li>
+ </ul>
+ <h3>10 m-നു മുകളിൽ ഉയരം <span class="ref">26(6)</span></h3>
+ <p>10 m-നു മുകളിലുള്ള ഓരോ 3 m-നും (അല്ലെങ്കിൽ ഭാഗത്തിനും) minimum-ഉം average-ഉം yards (interior open space-ഉം) <b>0.5 m</b> വീതം കൂട്ടണം, ഓരോ yard-ന്റെയും minimum 16 m ആകുന്നതു വരെ.</p>
+ <div class="calc">ഉദാ: 16 m ഉയരം, A1
+10 m-നു മുകളിൽ 6 m → 6 ÷ 3 = 2 → +1.0 m
+Front 4 / 2.8 · Rear 2.5 / 2 · Side 2 / 2</div>
+ <h3>മറ്റുള്ളവ</h3>
+ <ul>
+  <li>Plot-ൽ പല കെട്ടിടങ്ങൾ <span class="ref">26(5)</span>: ഇടയിൽ 2 m (10 m വരെ ഉയരം), 3 m (10 m-നു മുകളിൽ); 8 m വരെയുള്ള single / dual unit വീടുകൾക്ക് 1.5 m.</li>
+  <li>Interior open space <span class="ref">26(7)</span>: 2.4 m (10 m വരെ).</li>
+  <li>നിർബന്ധിത open space-ന്റെ 50% unpaved / permeable ആയിരിക്കണം <span class="ref">26(8)</span>.</li>
+  <li>Ground level-നു താഴെയുള്ള നിലകൾ: 10 m ഉയരമുള്ള കെട്ടിടത്തിന്റെ yards <span class="ref">26(11)</span>.</li>
+  <li>പൂർണ്ണമായും underground ആയ RWH / water tank: road വശം ഒഴികെ boundary-യിൽ നിന്ന് 0.50 m <span class="ref">26(12)</span>.</li>
+  <li>8 November 2019-നു മുമ്പ് OC ലഭിച്ച കെട്ടിടത്തിന്റെ addition: പുതിയ ഭാഗത്തിൽ നിന്ന് മാത്രം അകലം.</li>
+ </ul>
+ <h3>Projections into yards <span class="ref">26(10), Table 5</span></h3>
+ <div class="tw"><table>
+  <tr><th>Yard width</th><th class="n">അനുവദനീയമായ projection</th></tr>
+  <tr><td>0.60 m-ൽ താഴെ</td><td class="n">ഇല്ല</td></tr>
+  <tr><td>0.60 മുതൽ 1.0 m-ൽ താഴെ</td><td class="n">0.30 m</td></tr>
+  <tr><td>1.0 മുതൽ 1.5 m-ൽ താഴെ</td><td class="n">0.60 m</td></tr>
+  <tr><td>1.5 m-ഓ അതിൽ കൂടുതലോ</td><td class="n">0.75 m</td></tr>
+ </table></div>
+ <p>അധികം yard വിട്ടാൽ അതനുസരിച്ച് projection കൂട്ടാം, പരമാവധി 1.20 m. Open to sky steps / ramp: വീതി പരമാവധി 5 m അല്ലെങ്കിൽ access width; boundary-യിൽ നിന്ന് 0.50 m.</p>
+</section>
+
+<section id="c11">
+ <h2><span class="no">11</span>FSI &amp; Coverage</h2>
+ <span class="ref">Rule 27, Table 6 (2025-ൽ substituted)</span>
+ <div class="calc">Coverage = Covered area ÷ Plot area × 100
+FSI = Total floor area (എല്ലാ നിലകളും) ÷ Plot area</div>
+ <p>Panchayat Category-I ആണോ II ആണോ എന്നത് Government notify ചെയ്യുന്നു <span class="ref">2(1)(q), 3(6)</span>. <span class="v">പരിശോധിക്കുക</span> നിങ്ങളുടെ പഞ്ചായത്തിന്റെ category LSGI-യിൽ ഉറപ്പാക്കുക.</p>
+ <h3>KPBR Table 6</h3>
+ <div class="tw"><table>
+  <tr><th rowspan="2">Group</th><th class="n" colspan="2">Coverage %</th><th class="n" colspan="2">Cat-I FSI</th><th class="n" colspan="2">Cat-II FSI</th></tr>
+  <tr><th class="n">Cat-I</th><th class="n">Cat-II</th><th class="n">സാധാരണ</th><th class="n">fee-യോടെ</th><th class="n">സാധാരണ</th><th class="n">fee-യോടെ</th></tr>
+  <tr><td>A1</td><td class="n">65</td><td class="n">60</td><td class="n">3</td><td class="n">4</td><td class="n">2.5</td><td class="n">–</td></tr>
+  <tr><td>A2</td><td class="n">65</td><td class="n">55</td><td class="n">2.5</td><td class="n">4</td><td class="n">1.5</td><td class="n">2.25</td></tr>
+  <tr><td>B (HSS വരെ)</td><td class="n">35</td><td class="n">35</td><td class="n">2.5</td><td class="n">3</td><td class="n">1.5</td><td class="n">1.75</td></tr>
+  <tr><td>B (മറ്റുള്ളവ)</td><td class="n">50</td><td class="n">45</td><td class="n">2.5</td><td class="n">3</td><td class="n">1.5</td><td class="n">1.75</td></tr>
+  <tr><td>C</td><td class="n">50</td><td class="n">45</td><td class="n">2.5</td><td class="n">3.5</td><td class="n">2.5</td><td class="n">–</td></tr>
+  <tr><td>D</td><td class="n">40</td><td class="n">35</td><td class="n">1.5</td><td class="n">2.5</td><td class="n">0.7</td><td class="n">1.25</td></tr>
+  <tr><td>D1</td><td class="n">70</td><td class="n">70</td><td class="n">1.5</td><td class="n">–</td><td class="n">1.5</td><td class="n">–</td></tr>
+  <tr><td>E</td><td class="n">60</td><td class="n">50</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">–</td></tr>
+  <tr><td>F</td><td class="n">65</td><td class="n">60</td><td class="n">3</td><td class="n">4</td><td class="n">2.75</td><td class="n">3.5</td></tr>
+  <tr><td>G1</td><td class="n">65</td><td class="n">55</td><td class="n">3.5</td><td class="n">–</td><td class="n">2.75</td><td class="n">–</td></tr>
+  <tr><td>G2</td><td class="n">65</td><td class="n">50</td><td class="n">3</td><td class="n">–</td><td class="n">2.5</td><td class="n">–</td></tr>
+  <tr><td>G3</td><td class="n">75</td><td class="n">75</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+  <tr><td>H</td><td class="n">70</td><td class="n">65</td><td class="n">3</td><td class="n">4</td><td class="n">2.75</td><td class="n">3.75</td></tr>
+  <tr><td>I</td><td class="n">45</td><td class="n">40</td><td class="n">2</td><td class="n">–</td><td class="n">2</td><td class="n">–</td></tr>
+  <tr><td>J</td><td class="n">65</td><td class="n">60</td><td class="n">3</td><td class="n">3.5</td><td class="n">2.75</td><td class="n">3</td></tr>
+ </table></div>
+ <p>"fee-യോടെ" FSI: സാധാരണ FSI-ക്കു മുകളിലുള്ള ഓരോ m² floor area-ക്കും Rs 5,000.</p>
+ <h3>KMBR Table 6 (ഒറ്റ coverage, category ഇല്ല)</h3>
+ <div class="tw"><table>
+  <tr><th>Group</th><th class="n">Coverage %</th><th class="n">FSI (fee ഇല്ലാതെ)</th><th class="n">+Rs 5,000</th><th class="n">+Rs 7,500</th></tr>
+  <tr><td>A1</td><td class="n">65</td><td class="n">3</td><td class="n">4</td><td class="n">6</td></tr>
+  <tr><td>A2</td><td class="n">65</td><td class="n">2.5</td><td class="n">4</td><td class="n">–</td></tr>
+  <tr><td>B (HSS വരെ)</td><td class="n">40</td><td class="n">2.5</td><td class="n">3</td><td class="n">–</td></tr>
+  <tr><td>B (മറ്റുള്ളവ)</td><td class="n">50</td><td class="n">2.5</td><td class="n">3</td><td class="n">–</td></tr>
+  <tr><td>C</td><td class="n">50</td><td class="n">2.5</td><td class="n">3.5</td><td class="n">–</td></tr>
+  <tr><td>D</td><td class="n">40</td><td class="n">1.5</td><td class="n">2.5</td><td class="n">–</td></tr>
+  <tr><td>D1</td><td class="n">70</td><td class="n">1.5</td><td class="n">1.5</td><td class="n">–</td></tr>
+  <tr><td>E</td><td class="n">60</td><td class="n">3</td><td class="n">4</td><td class="n">–</td></tr>
+  <tr><td>F</td><td class="n">65</td><td class="n">3</td><td class="n">4</td><td class="n">6</td></tr>
+  <tr><td>G1</td><td class="n">65</td><td class="n">3.5</td><td class="n">4.5</td><td class="n">5</td></tr>
+  <tr><td>G2</td><td class="n">65</td><td class="n">2.5</td><td class="n">4</td><td class="n">5</td></tr>
+  <tr><td>G3</td><td class="n">75</td><td class="n">2.5</td><td class="n">–</td><td class="n">–</td></tr>
+  <tr><td>H</td><td class="n">70</td><td class="n">3</td><td class="n">4</td><td class="n">–</td></tr>
+  <tr><td>I</td><td class="n">45</td><td class="n">1.2</td><td class="n">–</td><td class="n">–</td></tr>
+  <tr><td>J</td><td class="n">65</td><td class="n">3</td><td class="n">4</td><td class="n">–</td></tr>
+ </table></div>
+ <h3>പ്രത്യേക FSI <span class="ref">27(2)</span></h3>
+ <ul>
+  <li>IT parks (E): FSI 7, coverage 70%; സർക്കാർ / സർക്കാർ അംഗീകൃതമായവയ്ക്ക് fee ഇല്ല.</li>
+  <li>Scheme FSI ഇല്ലാത്ത commercial / TOD / CBD zones-ലെ commercial: coverage 70%, FSI 7.</li>
+ </ul>
+ <div class="box">പലപ്പോഴും FSI-ക്ക് മുമ്പ് yards-ഉം (Ch. 10) height limit-ഉം (Ch. 9) ആണ് പരിധി നിശ്ചയിക്കുക. മൂന്നും ഒരുമിച്ച് പരിശോധിക്കുക.</div>
+</section>
+
+<section id="c12">
+ <h2><span class="no">12</span>Parking</h2>
+ <span class="ref">Rule 29, Tables 9, 10, 10A (2025-ൽ substituted; KPBR, KMBR ഒരുപോലെ)</span>
+ <h3>Parking space size <span class="ref">29(1)</span></h3>
+ <ul>
+  <li>Car: 5.5 m × 2.7 m · Parallel parking: 6.0 m × 2.7 m</li>
+  <li>Two-wheeler: 3 m², കുറഞ്ഞ വശം 1.5 m</li>
+ </ul>
+ <p>Parking കണക്കാക്കുന്നത് <b>total floor area</b> വെച്ചാണ് <span class="ref">29(3)</span>. Fraction വന്നാൽ അടുത്ത പൂർണ്ണസംഖ്യയിലേക്ക് round up.</p>
+ <h3>Table 9: A1 apartments / flats</h3>
+ <div class="tw"><table>
+  <tr><th>ഓരോ dwelling unit-ന്റെയും floor area</th><th class="n">Car spaces</th></tr>
+  <tr><td>75 m² വരെ</td><td class="n">2 DU-ന് 1</td></tr>
+  <tr><td>75 മുതൽ 185 m² വരെ</td><td class="n">1 / DU</td></tr>
+  <tr><td>185 മുതൽ 300 m² വരെ</td><td class="n">1.5 / DU</td></tr>
+  <tr><td>300 m²-നു മുകളിൽ</td><td class="n">2 / DU</td></tr>
+ </table></div>
+ <p>Flats-ന് Table 9 സംഖ്യയുടെ <b>15%</b> visitor parking അധികം <span class="ref">29(6)</span>.</p>
+ <h3>Table 10: മറ്റ് occupancies (1 car space / x m² floor area)</h3>
+ <div class="tw"><table>
+  <tr><th>Occupancy</th><th>1 car space per</th></tr>
+  <tr><td>A2 lodging</td><td>90 m² (1170 m² വരെ), പിന്നെ 60 m². Hostels: ഈ സംഖ്യയുടെ 50%. Educational campus-ലെ hostel, old age home, retirement / senior community, seminary, convent, orphanage: 25%</td></tr>
+  <tr><td>B (i) Schools</td><td>300 m²</td></tr>
+  <tr><td>B (ii) Higher education</td><td>120 m²</td></tr>
+  <tr><td>C Medical</td><td>90 m²</td></tr>
+  <tr><td>D Wedding / community / exhibition / convention hall, auditorium</td><td>15 m² (main hall അല്ലെങ്കിൽ dining hall, ഇവയിൽ വലുത് മാത്രം; common lobby, passage ഒഴികെ)</td></tr>
+  <tr><td>D മറ്റുള്ളവ</td><td>20 m²</td></tr>
+  <tr><td>D1 Recreational</td><td>250 m²</td></tr>
+  <tr><td>E Office</td><td>90 m² (1170 വരെ), പിന്നെ 60 m². Library: stacking area ഒഴികെ. IT / BT parks: 100 m²</td></tr>
+  <tr><td>F Commercial (90 m²-നു മുകളിൽ)</td><td>90 m² (1170 വരെ), പിന്നെ 60 m²</td></tr>
+  <tr><td>G1, G2, H</td><td>240 m²</td></tr>
+  <tr><td>J Multiplex</td><td>60 m²</td></tr>
+ </table></div>
+ <h3>Two-wheeler <span class="ref">29(5)</span></h3>
+ <p>നിർബന്ധിത car parking area-യുടെ <b>25%</b> two-wheeler-ന് (3 m² units ആയി, round up). Two-wheeler driveway 1.2 m.</p>
+ <h3>Table 10A: Loading / unloading <span class="ref">29(7)</span></h3>
+ <div class="tw"><table>
+  <tr><th>Group</th><th>30 m² loading space</th></tr>
+  <tr><td>F</td><td>ആദ്യ 700 m² ഒഴികെ, ഓരോ 1000 m²-നും (അല്ലെങ്കിൽ ഭാഗത്തിനും)</td></tr>
+  <tr><td>G1, G2</td><td>ആദ്യ 500 m² ഒഴികെ, ഓരോ 800 m²-നും</td></tr>
+  <tr><td>H</td><td>ആദ്യ 300 m² ഒഴികെ, ഓരോ 700 m²-നും</td></tr>
+ </table></div>
+ <p>കുറഞ്ഞത് ഒരു space 3.0 × 6.0 m.</p>
+ <h3>Driveway, ramp, aisle <span class="ref">29(4)</span></h3>
+ <ul>
+  <li>Driveway 3 m; A1, 8 units വരെ: 2.4 m.</li>
+  <li>Ramp: one-way 3.5 m, two-way 5.5 m; curves-ൽ 4 / 6 m; slope 1:7-ൽ കൂടരുത്. A1-ൽ 75 cars വരെ / മറ്റുള്ളവയിൽ 25 cars വരെ two-way ramp വേണ്ട.</li>
+  <li>Aisle 4.0 m. Headroom 2.2 m.</li>
+ </ul>
+ <h3>മറ്റ് വ്യവസ്ഥകൾ</h3>
+ <ul>
+  <li>ഓരോ mandatory yard-ന്റെയും 50% എങ്കിലും ഒഴിച്ചിടണം; ബാക്കി parking-ന് ഉപയോഗിക്കാം <span class="ref">29(8)</span>.</li>
+  <li>Mechanised parking: പരമാവധി 50% <span class="ref">29(10)</span>.</li>
+  <li>A1 അല്ലാത്തവയ്ക്ക്: parking-ന്റെ 75% വരെ (disabled parking ഒഴികെ) 200 m ഉള്ളിലുള്ള, അതേ ഉടമയുടെ parking plot-ൽ. Parking plot-ൽ പരമാവധി 70% mechanical.</li>
+  <li>Mixed occupancy: ഓരോന്നിനും വെവ്വേറെ കണക്കാക്കി കൂട്ടിയ ശേഷം round up.</li>
+  <li>EV charging സൗകര്യം <span class="ref">29(12)</span>.</li>
+ </ul>
+ <h3>Disabled parking <span class="ref">Rule 42(5)</span></h3>
+ <p>ആവശ്യമായ car parking-ന്റെ <b>3%</b>, കുറഞ്ഞത് 1. Entrance-നടുത്ത്, പരമാവധി 30 m യാത്ര; bay width 3.6 m എങ്കിലും. 2025 മുതൽ ഇത് ആവശ്യമായ parking-ന് <b>ഉള്ളിൽ</b> ആണ്, അധികമല്ല. A2, B, C, D, E, F, G1, G2, J (പൊതുജന പ്രവേശനമുള്ളവ), A1 apartments എന്നിവയ്ക്ക് ബാധകം.</p>
+ <div class="box warn"><span class="v">പരിശോധിക്കുക</span> Two-wheeler 25%-ൽ visitor parking ഉൾപ്പെടുത്തണോ എന്ന് rule വ്യക്തമല്ല. Calculator-ൽ ഉൾപ്പെടുത്തിയാണ് കണക്കാക്കുന്നത്.</div>
+</section>
+
+<section id="c13">
+ <h2><span class="no">13</span>Sanitation</h2>
+ <span class="ref">Rule 34, Tables 13, 14, 15, 15A (2025-ൽ substituted; KPBR, KMBR ഒരുപോലെ)</span>
+ <h3>കുറഞ്ഞ അളവുകൾ <span class="ref">34(1)</span></h3>
+ <div class="tw"><table>
+  <tr><th></th><th class="n">Area</th><th class="n">കുറഞ്ഞ വശം</th></tr>
+  <tr><td>Bathroom</td><td class="n">1.5 m²</td><td class="n">1.1 m</td></tr>
+  <tr><td>Latrine (WC)</td><td class="n">1.1 m²</td><td class="n">1.0 m</td></tr>
+  <tr><td>Combined</td><td class="n">2.2 m²</td><td class="n">1.1 m</td></tr>
+  <tr><td>Urinal</td><td class="n" colspan="2">0.60 × 0.70 m</td></tr>
+ </table></div>
+ <p>Height 2.10 m.</p>
+ <h3>എപ്പോൾ Tables ബാധകം <span class="ref">34(2)(i)</span></h3>
+ <p>A1 ഒഴികെ, 50 m²-നു മുകളിൽ floor area ഉള്ള കെട്ടിടങ്ങൾക്ക് (stand-alone toilet / kitchen blocks ഒഴികെ). കെട്ടിടത്തിനുള്ളിലെ sanitation area floor area-യിൽ നിന്ന് കുറയ്ക്കാം.</p>
+ <p>Tables-ലെ സംഖ്യ: "ഓരോ x m² floor area-ക്കും (അല്ലെങ്കിൽ ഭാഗത്തിനും) 1" എന്ന് വായിക്കുക.</p>
+ <h3>Table 13: A2, B</h3>
+ <div class="tw"><table>
+  <tr><th>Occupancy</th><th class="n">WC M</th><th class="n">WC F</th><th class="n">Urinal M</th><th class="n">Sp. urinal / addl WC F</th><th class="n">WB M</th><th class="n">WB F</th><th class="n">Bath M / F</th></tr>
+  <tr><td>A2 hotel, resort, lodging</td><td class="n">1200</td><td class="n">1200</td><td class="n">300</td><td class="n">900</td><td class="n">300</td><td class="n">300</td><td class="n">–</td></tr>
+  <tr><td>A2 hostel, dormitory, old age home</td><td class="n">125</td><td class="n">125</td><td class="n">300</td><td class="n">300</td><td class="n">125</td><td class="n">125</td><td class="n">125</td></tr>
+  <tr><td>B Educational</td><td class="n">475</td><td class="n">300</td><td class="n">600</td><td class="n">600</td><td class="n">475</td><td class="n">475</td><td class="n">–</td></tr>
+ </table></div>
+ <h3>Table 14: C Hospitals</h3>
+ <div class="tw"><table>
+  <tr><th></th><th class="n">WC M / F</th><th class="n">Urinal M</th><th class="n">Sp. F</th><th class="n">WB M / F</th><th class="n">Bath</th><th>മറ്റുള്ളവ</th></tr>
+  <tr><td>In-patient wards</td><td class="n">8 beds</td><td class="n">–</td><td class="n">–</td><td class="n">30 beds</td><td class="n">8 beds</td><td>Bedpan, cleaner sink, kitchen sink: 1 / ward; tap 1 / 50 beds</td></tr>
+  <tr><td>Out-patient</td><td class="n">1200</td><td class="n">600</td><td class="n">600</td><td class="n">1200</td><td class="n">–</td><td>Cleaner sink 1 / floor; tap 1 / 300 m²</td></tr>
+  <tr><td>Admin</td><td class="n">300 / 175</td><td class="n">175</td><td class="n">175</td><td class="n">300</td><td class="n">1 / floor</td><td>Cleaner sink 1 / floor; tap 1 / 300 m²</td></tr>
+ </table></div>
+ <h3>Table 15: മറ്റ് occupancies (പ്രധാനപ്പെട്ടവ)</h3>
+ <div class="tw"><table>
+  <tr><th>Occupancy</th><th class="n">WC M</th><th class="n">WC F</th><th>Common WC</th><th class="n">Urinal M</th><th class="n">Sp. F</th><th class="n">WB M / F</th></tr>
+  <tr><td>E Office</td><td class="n">250</td><td class="n">250</td><td>floor area 500 m²-നു മുകളിൽ: 1 / 900</td><td class="n">300</td><td class="n">900</td><td class="n">400</td></tr>
+  <tr><td>F 100 m² വരെ</td><td class="n">–</td><td class="n">–</td><td>കുറഞ്ഞത് 1</td><td class="n">min 1</td><td class="n">–</td><td class="n">–</td></tr>
+  <tr><td>F 100 m²-നു മുകളിൽ</td><td class="n">300</td><td class="n">300</td><td>floor area 1000 m²-നു മുകളിൽ: 1 / 900</td><td class="n">300</td><td class="n">900</td><td class="n">300</td></tr>
+  <tr><td>G1, G2</td><td class="n">1200</td><td class="n">1200</td><td>–</td><td class="n">1500</td><td class="n">4500</td><td class="n">–</td></tr>
+  <tr><td>G3</td><td class="n">–</td><td class="n">–</td><td>BUA 750 വരെ 1; മുകളിൽ 2</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+  <tr><td>H Storage</td><td class="n">2250</td><td class="n">2250</td><td>–</td><td class="n">6000</td><td class="n">6000</td><td class="n">–</td></tr>
+  <tr><td>I Hazardous</td><td class="n" colspan="2">ആദ്യ 3000-ന് 1, പിന്നെ 1 / 4200</td><td>–</td><td class="n">6000</td><td class="n">6000</td><td class="n">–</td></tr>
+ </table></div>
+ <p>D (bus terminal, airport / railway, മറ്റുള്ളവ), D1 എന്നിവയ്ക്ക് tiered നിരക്കുകളാണ്; Calculator-ലെ Sanitation tab ഉപയോഗിക്കുക. I-ൽ drinking fountain 1 / 3000 m². 5 വരെ തൊഴിലാളികളുള്ള hazardous: കുറഞ്ഞത് 1 WC.</p>
+ <h3>Table 15A: വലിയ കെട്ടിടങ്ങൾക്ക് കുറവ്</h3>
+ <div class="tw"><table>
+  <tr><th>Floor area (m²)</th><th class="n">≤2000</th><th class="n">2000-5000</th><th class="n">5000-8000</th><th class="n">8000-12000</th><th class="n">12000-18000</th><th class="n">&gt;18000</th></tr>
+  <tr><td>എടുക്കേണ്ട %</td><td class="n">100</td><td class="n">90</td><td class="n">80</td><td class="n">70</td><td class="n">60</td><td class="n">50</td></tr>
+ </table></div>
+ <h3>Notes</h3>
+ <ul>
+  <li>ഓരോ WC-ക്കും flushing / ablution സൗകര്യം.</li>
+  <li>ഒരു gender മാത്രം ഉപയോഗിക്കുന്ന കെട്ടിടം: മുഴുവൻ ആ gender-ന്.</li>
+  <li>6 വയസ്സു വരെയുള്ള കുട്ടികൾ ഉള്ളിടത്ത്: 1 child-friendly toilet.</li>
+  <li>IT parks: office നിരക്കിന്റെ 75%.</li>
+  <li>Civil station, LSGI / taluk / village offices, സർക്കാർ offices, 1000 m²-നു മുകളിലുള്ള hospitals, bus / rail / air / water terminals, fuel stations: സന്ദർശകർക്ക് പ്രത്യേക sanitation <span class="ref">34(3)</span>.</li>
+ </ul>
+</section>
+
+<section id="c14">
+ <h2><span class="no">14</span>Exits &amp; Stairs</h2>
+ <span class="ref">Rules 35 മുതൽ 39A വരെ, Tables 16, 17</span>
+ <h3>Staircase <span class="ref">35(1)</span></h3>
+ <ul>
+  <li>Width 120 cm (min), tread 30 cm (min), riser 15 cm (max), handrail 90 cm. Headroom 2.2 m.</li>
+  <li>Basement ഉൾപ്പെടെ 3-ൽ കൂടുതൽ നിലകൾ (stair cabin ഒഴികെ): <b>2 staircases</b>; ഒന്ന് fire escape ആകാം <span class="ref">35(1)(5)</span>.</li>
+  <li>Escalator staircase-ന് പുറമെ മാത്രം; വീതി 1 m എങ്കിലും.</li>
+ </ul>
+ <h3>Fire escape <span class="ref">35(2)</span></h3>
+ <ul>
+  <li>എപ്പോൾ: residential, ഏറ്റവും താഴ്ന്ന നിലയ്ക്കു മുകളിൽ 3-ൽ കൂടുതൽ നിലകൾ; non-residential, 2-ൽ കൂടുതൽ നിലകൾ (basement, stair cabin ഒഴികെ).</li>
+  <li>Width 1 m (min), tread 25 cm (min), riser 19 cm (max), ഒരു flight-ൽ 16 risers വരെ, handrail 100-120 cm, baluster gap 15 cm-ൽ താഴെ.</li>
+  <li>Spiral: 10 m വരെ ഉയരത്തിന് മാത്രം, diameter 150 cm എങ്കിലും. Ramp slope 1:10.</li>
+ </ul>
+ <h3>Exit width <span class="ref">Rule 37, Tables 16, 17</span></h3>
+ <p>Unit exit width = 50 cm. 25 cm അധികം = അര unit; 25 cm-ൽ താഴെ കണക്കാക്കില്ല. ആളുകളുടെ എണ്ണം = യഥാർത്ഥ എണ്ണം, പക്ഷേ Table 17-ൽ കുറയരുത്.</p>
+ <div class="tw"><table>
+  <tr><th>Group</th><th class="n">Table 17: m² / person</th><th class="n">Table 16: Stair (per unit)</th><th class="n">Table 16: Door (per unit)</th></tr>
+  <tr><td>A1</td><td class="n">12.5</td><td class="n">25</td><td class="n">75</td></tr>
+  <tr><td>A2</td><td class="n">4</td><td class="n">50</td><td class="n">75</td></tr>
+  <tr><td>B</td><td class="n">4</td><td class="n">25</td><td class="n">75</td></tr>
+  <tr><td>C</td><td class="n">15</td><td class="n">25</td><td class="n">75</td></tr>
+  <tr><td>D</td><td class="n">1.5</td><td class="n">60</td><td class="n">90</td></tr>
+  <tr><td>E</td><td class="n">10</td><td class="n">50</td><td class="n">75</td></tr>
+  <tr><td>F</td><td class="n">4.5</td><td class="n">50</td><td class="n">75</td></tr>
+  <tr><td>G1, G2</td><td class="n">10</td><td class="n">50</td><td class="n">75</td></tr>
+  <tr><td>H</td><td class="n">30</td><td class="n">50</td><td class="n">75</td></tr>
+  <tr><td>I</td><td class="n">10</td><td class="n">25</td><td class="n">40</td></tr>
+  <tr><td>J</td><td class="n">4.5</td><td class="n">50</td><td class="n">75</td></tr>
+ </table></div>
+ <div class="calc">ഉദാ: F കട, ഒരു നില 450 m²
+ആളുകൾ = 450 ÷ 4.5 = 100
+Stair units = 100 ÷ 50 = 2 → 2 × 50 = 100 cm
+പക്ഷേ stair width min 120 cm → 120 cm</div>
+ <p>Staircase-ന്റെ exit width = flight width <span class="ref">37(6)</span>.</p>
+ <h3>മറ്റുള്ളവ</h3>
+ <ul>
+  <li>Travel distance: fully sprinklered 45 m, മറ്റുള്ളവ 30 m <span class="ref">36(2)</span>.</li>
+  <li>Exit door: residential 75 cm, മറ്റുള്ളവ 1.2 m <span class="ref">38(2)</span>.</li>
+  <li>Corridor: 1.2 m (2025-ൽ 1.0-ൽ നിന്ന്) <span class="ref">39</span>.</li>
+  <li>Parapet 120 cm; വിടവുകൾ 10 cm-ൽ താഴെ <span class="ref">39A</span>.</li>
+ </ul>
+</section>
+
+<section id="c15">
+ <h2><span class="no">15</span>Lifts &amp; ramps</h2>
+ <span class="ref">Rule 40 · Rule 42</span>
+ <h3>Lift എപ്പോൾ <span class="ref">Rule 40</span></h3>
+ <ul>
+  <li>C (hospital): 3 നിലയിൽ കൂടുതൽ; മറ്റുള്ളവ: 4 നിലയിൽ കൂടുതൽ.</li>
+  <li>ആദ്യ 4000 m²-നു ശേഷം ഓരോ 2500 m²-നും (അല്ലെങ്കിൽ ഭാഗത്തിനും) ഒരു lift കൂടി (internal parking ഒഴികെയുള്ള BUA). അല്ലെങ്കിൽ NBC പ്രകാരമുള്ള കണക്ക് certificate-ഓടെ.</li>
+  <li>ഒന്നിലധികം lift ഉണ്ടെങ്കിൽ ഒന്ന് stretcher lift. 16-ൽ കൂടുതൽ DU ഉള്ള high-rise apartment: ഒരു stretcher lift.</li>
+  <li>Design: NBC 2016, Part 8, Volume 2, Section 5.</li>
+ </ul>
+ <h3>ഭിന്നശേഷി സൗകര്യം <span class="ref">Rule 42 (2025)</span></h3>
+ <p>A2, B, C, D, E, F, G1, G2, J, A1 apartments എന്നിവയിൽ: single / dual unit residential ഒഴികെ 1000 m²-നു മുകളിലുള്ള കെട്ടിടങ്ങൾ, 2500 m²-നു മുകളിലുള്ള residential flats (ഒന്നിലധികം നില): ഓരോ നിലയിലേക്കും <b>lift അല്ലെങ്കിൽ ramp</b>. Disabled parking: Chapter 12 കാണുക.</p>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section id="c16">
+ <h2><span class="no">16</span>Worked examples</h2>
+ <p>എല്ലാം KPBR, Category-I panchayat. സംഖ്യകൾ ഉദാഹരണത്തിന് മാത്രം. 1 cent = 40.47 m².</p>
+
+ <h3>ഉദാ. 1: വീട് (A1), 5 cent</h3>
+ <div class="calc">Plot = 5 × 40.47 = 202.35 m²
+Ground floor 100 m² + First floor 80 m² = BUA 180 m², 2 നില
+Open sit-out 10 m² (ഉൾപ്പെടെ)
+
+Low risk?  A1, 180 &lt; 300, 2 നില → അതെ → Self-certified permit
+Coverage   100 ÷ 202.35 = 49%     ≤ 65% ✓
+Floor area 180 − (10 × 50%) = 175 m²
+FSI        175 ÷ 202.35 = 0.86    ≤ 3 ✓
+Yards      Table 4, row 1: Front 3 / 1.8 · Rear 1.5 / 1 · Side 1 / 1
+Street     4 m un-notified road → 2.0 m (Table 3)
+Fees       Sch I: 100-300 m² → Rs 500
+           Sch II: A1, 150-300 slab → 180 × 50 = Rs 9,000</div>
+
+ <h3>ഉദാ. 2: കട (F), 200 m², ഒറ്റനില</h3>
+ <div class="calc">Low risk?  F, 200 &lt; 250, 1 നില → അതെ
+Yards      F ≤200 → Table 4 row 1: 3 / 1.8 · 1.5 / 1 · 1 / 1
+Parking    Table 10: 200 ÷ 90 = 2.22 → 3 cars
+           2W: 3 × (5.5 × 2.7) = 44.55 m² × 25% = 11.14 ÷ 3 = 3.7 → 4
+           Disabled: 3% of 3 → min 1 (3-ൽ ഉൾപ്പെടെ)
+Loading    Table 10A: 700 m² വരെ ഇല്ല
+Sanitation Table 15 (F &gt;100): WC M 1, WC F 1, Urinal 1,
+           Sp. F 1, WB M 1, WB F 1 (200 ÷ 300 → 1 വീതം)
+Fees       Sch I: Rs 500 · Sch II: F, 150-300 → 200 × 70 = Rs 14,000</div>
+
+ <h3>ഉദാ. 3: Apartment (A1), 12 flats, G+3, ഉയരം 13 m</h3>
+ <div class="calc">ഓരോ flat-ഉം 100 m² floor area; ആകെ BUA 1,500 m²; street 6 m
+Low risk?  ഇല്ല (300 m²-നു മുകളിൽ) → Regular permit
+Parking    Table 9: 75-185 → 1 / DU → 12
+           Visitors 15%: 1.8 → 2 → ആകെ 14 cars
+           2W: 14 × 14.85 = 207.9 × 25% = 51.98 ÷ 3 = 17.3 → 18
+           Disabled: 3% of 14 = 0.42 → 1 (14-ൽ ഉൾപ്പെടെ)
+Yards      Row 1 + 26(6): 13 − 10 = 3 m → +0.5 m
+           Front 3.5 / 2.3 · Rear 2 / 1.5 · Side 1.5 / 1.5
+Height     2 × 6 + 2 × 3.5 = 19 m ≥ 13 ✓ (Rule 24)
+Stairs     4 നില (&gt;3) → 2 staircases (35(1)(5))
+Fire esc.  താഴത്തെ നിലയ്ക്കു മുകളിൽ 3 നില → വേണ്ട (&gt;3 ആയാൽ മാത്രം)
+Lift       Rule 40: 4 നില → നിർബന്ധമില്ല (&gt;4 ആയാൽ)
+Fire NOC   A1 &gt;1000 m² → വേണം (Table A row 12)
+Fees       Sch I: Rs 2,000 · Sch II: A1 &gt;300 → 1500 × 100 = Rs 1,50,000</div>
+
+ <h3>ഉദാ. 4: Auditorium (D), BUA 900 m²</h3>
+ <div class="calc">Main hall 400 m², Dining hall 300 m²
+Parking    Table 10: വലുത് = 400 ÷ 15 = 26.7 → 27 cars
+           2W: 27 × 14.85 = 400.95 × 25% = 100.2 ÷ 3 = 33.4 → 34
+           Disabled: 3% of 27 = 0.81 → 1
+Yards      D &gt;800 → Table 4 row 7: 10.5 / 6 · 3 / 1.5 · 5 / 1.5
+Coverage   40% · FSI 1.5 (fee-യോടെ 2.5)
+Fire NOC   എല്ലാ D-ക്കും വേണം
+Fees       Sch I: Rs 2,000 · Sch II: D &gt;300 → 900 × 90 = Rs 81,000</div>
+ <div class="box warn">ഇവ പഠനത്തിനുള്ള ലളിതമായ ഉദാഹരണങ്ങളാണ്. യഥാർത്ഥ plan-ൽ access width, NOC, site conditions എല്ലാം പരിശോധിക്കണം.</div>
+</section>
+
+<section id="c17">
+ <h2><span class="no">17</span>K-SMART submission checklist</h2>
+ <span class="ref">K-SMART: ksmart.lsgkerala.gov.in</span>
+ <div class="box warn"><span class="v">പരിശോധിക്കുക</span> ഇതൊരു പ്രായോഗിക checklist ആണ്. K-SMART-ൽ ആവശ്യപ്പെടുന്ന രേഖകളുടെ കൃത്യമായ ലിസ്റ്റ് portal-ൽ നോക്കി ഉറപ്പാക്കുക.</div>
+ <h3>Submit ചെയ്യുന്നതിനു മുമ്പ്</h3>
+ <ul style="list-style:'☐  '">
+  <li>Panchayat / Municipality, Category-I / II ഏത് എന്ന് ഉറപ്പാക്കി</li>
+  <li>Occupancy group ശരിയാണോ; multiple occupancy ഉണ്ടോ (Ch. 4)</li>
+  <li>Low risk / medium risk ആണോ: self-certified permit സാധ്യമാണോ (Ch. 5)</li>
+  <li>Plot area: revenue രേഖയും അളവും, കുറവ് എടുത്തു (2(1)(cg))</li>
+  <li>BUA, total floor area വെവ്വേറെ കണക്കാക്കി (Ch. 3)</li>
+  <li>Coverage, FSI Table 6 ഉള്ളിൽ (Ch. 11)</li>
+  <li>Street distance (Table 3), yards (Table 4), 10 m-നു മുകളിൽ +0.5 m (Ch. 9, 10)</li>
+  <li>Height ≤ 2 × street width + 2 × yard (Rule 24)</li>
+  <li>Electric line clearance (Table 2)</li>
+  <li>Parking, 2W, loading, disabled parking (Ch. 12)</li>
+  <li>Sanitation fitments (Ch. 13)</li>
+  <li>Stairs, exits, corridor, fire escape (Ch. 14)</li>
+  <li>Lift / ramp (Ch. 15)</li>
+  <li>ആവശ്യമായ NOCs (Table A) (Ch. 6)</li>
+ </ul>
+ <h3>സാധാരണ ആവശ്യമായ രേഖകൾ</h3>
+ <ul style="list-style:'☐  '">
+  <li>ആധാരം / ownership രേഖ</li>
+  <li>Land tax receipt (കരം രസീത്) / possession certificate</li>
+  <li>Site plan, building plan, sections, elevations (licensee ഒപ്പിട്ടത്)</li>
+  <li>Self-certified permit-ന്: owner-ന്റെയും licensee-യുടെയും സാക്ഷ്യപത്രം</li>
+  <li>Area statement (plot, BUA, floor area, coverage, FSI, parking)</li>
+  <li>ബാധകമായ NOCs; fire self-declaration (Appendix L, 300-1000 m²)</li>
+  <li>Application fee, permit fee അടച്ച രസീത്</li>
+ </ul>
+ <h3>Permit-നു ശേഷം</h3>
+ <ul style="list-style:'☐  '">
+  <li>Plinth level inspection (Rule 9)</li>
+  <li>Validity 5 വർഷം; കാലാവധി കഴിയും മുമ്പ് extension (Rule 15)</li>
+  <li>പണി കഴിഞ്ഞാൽ completion, Occupancy Certificate</li>
+ </ul>
+</section>
+
+<section id="c18">
+ <h2><span class="no">18</span>Quick reference</h2>
+ <span class="ref">KPBR 2019, 2025 amendment</span>
+ <div class="tw"><table>
+  <tr><th>ഇനം</th><th>സംഖ്യ</th><th class="n">Rule</th></tr>
+  <tr><td>Low risk A1</td><td>&lt;300 m², 2 നില</td><td class="n">2(1)(bna)</td></tr>
+  <tr><td>Low risk F</td><td>&lt;250 m², 2 നില (basement ഉൾപ്പെടെ)</td><td class="n">2(1)(bna)</td></tr>
+  <tr><td>Low risk A2 / B / D / G1</td><td>&lt;200 m²</td><td class="n">2(1)(bna)</td></tr>
+  <tr><td>Permit validity</td><td>5 വർഷം, പരമാവധി 15</td><td class="n">15</td></tr>
+  <tr><td>Street distance</td><td>3.0 m (≥6 m / notified) · 2.0 m (&lt;6 m)</td><td class="n">23, T3</td></tr>
+  <tr><td>A1 yards (Avg / Min)</td><td>Front 3 / 1.8 · Rear 1.5 / 1 · Side 1 / 1</td><td class="n">26, T4</td></tr>
+  <tr><td>Small plot (≤125 m²)</td><td>1.8 / 1.2 · 1 / 0.5 · 0.6 / 0.6</td><td class="n">26, T4</td></tr>
+  <tr><td>No opening, ≤10 m</td><td>ഒരു side / rear 50 cm</td><td class="n">26</td></tr>
+  <tr><td>Above 10 m</td><td>+0.5 m / 3 m</td><td class="n">26(6)</td></tr>
+  <tr><td>Height limit</td><td>2 × street + 2 × yard</td><td class="n">24</td></tr>
+  <tr><td>A1 Coverage / FSI</td><td>Cat-I 65% / 3 (4) · Cat-II 60% / 2.5</td><td class="n">27, T6</td></tr>
+  <tr><td>Electric line</td><td>≤11 kV 1.2 m · ≤33 kV 2.0 m · +0.3 / 33 kV</td><td class="n">22(5), T2</td></tr>
+  <tr><td>Car space</td><td>5.5 × 2.7 m (parallel 6.0 × 2.7)</td><td class="n">29(1)</td></tr>
+  <tr><td>Two-wheeler</td><td>3 m²; car area-യുടെ 25%</td><td class="n">29(1), (5)</td></tr>
+  <tr><td>Flats visitors</td><td>+15%</td><td class="n">29(6)</td></tr>
+  <tr><td>Disabled parking</td><td>3%, min 1 (ഉള്ളിൽ)</td><td class="n">42(5)</td></tr>
+  <tr><td>Driveway / aisle</td><td>3 m (A1 ≤8 units 2.4 m) / 4 m</td><td class="n">29(4)</td></tr>
+  <tr><td>WC / Bath / Combined</td><td>1.1 / 1.5 / 2.2 m²; height 2.10 m</td><td class="n">34(1)</td></tr>
+  <tr><td>Stair</td><td>120 cm, tread 30, riser 15</td><td class="n">35(1)</td></tr>
+  <tr><td>Corridor</td><td>1.2 m</td><td class="n">39</td></tr>
+  <tr><td>Travel distance</td><td>30 m (45 m sprinklered)</td><td class="n">36(2)</td></tr>
+  <tr><td>Fire NOC</td><td>&gt;1000 m² അല്ലെങ്കിൽ &gt;15 m; എല്ലാ D, I, J</td><td class="n">5(4), TA</td></tr>
+  <tr><td>Lift</td><td>&gt;4 നില (C: &gt;3)</td><td class="n">40</td></tr>
+  <tr><td>Application fee</td><td>Rs 150 / 500 / 2,000</td><td class="n">Sch I</td></tr>
+  <tr><td>A1 permit fee</td><td>Rs 3.5 / 25 / 50 / 100 per m²</td><td class="n">Sch II</td></tr>
+ </table></div>
+ <p style="text-align:center;margin-top:1.2rem"><img src="logo.png" alt="" style="width:70px"><br><b class="en">Building Rule Sub Committee</b><br><span class="tag">Building Rule</span></p>
+</section>
+
+</main>
+<footer>LENSFED · Building Rule Sub Committee · <a href="./">Calculator</a></footer>
+</body>
+</html>
