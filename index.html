@@ -105,6 +105,7 @@ svg{width:100%;height:auto;display:block}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 details{margin-top:14px}
+table.reft{font-size:13px}table.reft td,table.reft th{vertical-align:top}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:22px;font-size:14px}
 footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
@@ -171,6 +172,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">Fractions from each occupancy are added and then rounded up to the next whole number (Rule 29, note). On-street parking does not count.</p>
   </div>
  </div>
+ <div id="ref-parking"></div>
 </section>
 
 <!-- ELECTRIC -->
@@ -197,6 +199,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">No building, addition or alteration may be made in the space between the building and the line inside this distance. The 2025 Table 2 gives horizontal clearances only; vertical clearance follows the electricity safety regulations the rule refers to.</p>
   </div>
  </div>
+ <div id="ref-electric"></div>
 </section>
 
 <!-- SANITATION -->
@@ -238,6 +241,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">Every WC needs its flushing system and ablution tap. A building for one gender only provides everything for that gender. A building only for children up to 6 years needs at least one child-friendly toilet.</p>
   </div>
  </div>
+ <div id="ref-sanitation"></div>
 </section>
 
 <!-- FSI -->
@@ -274,6 +278,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">FSI = total floor area of all floors ÷ plot area. Coverage = built-up area at ground level ÷ plot area. Commercial buildings in commercial, TOD and CBD zones of town planning schemes that set no FSI or coverage get coverage 70% and FSI 7, with fees as the scheme decides (Rule 27(2)(viii)). Yards and other rules often limit the building before FSI does.</p>
   </div>
  </div>
+ <div id="ref-fsi"></div>
 </section>
 
 <!-- FEES -->
@@ -310,6 +315,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <ul class="list" id="fo-list" style="margin-top:10px"></ul>
   </div>
  </div>
+ <div id="ref-fee"></div>
 </section>
 
 <!-- EXITS -->
@@ -342,6 +348,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">Exit width is counted in units of 50 cm; an extra 25 cm counts as half a unit and less than 25 cm is not counted (Rule 37(1)). Occupants are the actual number, but never fewer than Table 17 gives (Rule 37(3)). For a staircase the exit width is the width of the flight (Rule 37(6)). Lifts and escalators are not exits. Tables 16 and 17 have no rows for D1 and G3.</p>
   </div>
  </div>
+ <div id="ref-exit"></div>
 </section>
 
 <!-- HEIGHT & LIFT -->
@@ -383,6 +390,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">Stair and door widths from the number of occupants are on the Exits tab. Lifts and escalators are planned to the National Building Code 2016, Part 8, Volume 2, Section 5 (Rule 40(2)). Height near airports and in security zones has further limits (Rule 24(2), (3)).</p>
   </div>
  </div>
+ <div id="ref-height"></div>
 </section>
 
 <!-- SEARCH -->
@@ -932,7 +940,62 @@ function calcN(){
 }
 calcN();
 
-recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN);
+/* ---------- REFERENCE TABLES ---------- */
+const tbl=(head,rows)=>`<div class="scroll"><table class="reft"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const box=(id,title,html)=>{const e=$('ref-'+id);if(e)e.innerHTML=`<details class="panel" style="margin-top:22px"><summary>${title}</summary>${html}</details>`};
+function drawRefs(){
+ const R=RB.toUpperCase(),n=x=>x==null?'–':x;
+ box('parking',`${R} reference tables: Rule 29, Tables 9, 10 and 10A`,
+  '<h3>Table 9 – Residential flats (A1)</h3>'+tbl(['Floor area of each dwelling unit','Car spaces per unit'],BANDS.map(b=>[b[0],b[1]]))+
+  '<p class="note">Visitor parking: 15% extra for flats (Rule 29(6)). Two-wheeler parking area: 25% of car parking area (Rule 29(5)).</p>'+
+  '<h3>Table 10 – Other occupancies</h3>'+tbl(['Occupancy','One car space for every'],POCC.filter(o=>o.r).map(o=>[o.n,o.r]))+
+  '<h3>Table 10A – Loading and unloading</h3>'+tbl(['Occupancy','Free up to','Then 30 m² for every'],POCC.filter(o=>o.ld).map(o=>[o.n,o.ld[0]+' m²',o.ld[1]+' m² or part']))+
+  '<p class="note">Differently-abled: 3% of the required car spaces, at least one, bay 3.6 m wide, within 30 m of the entrance (Rule 42(5)).</p>');
+ box('electric',`${R} reference table: Rule 22(5), Table 2`,tbl(['Type of line','Minimum horizontal clearance'],[
+  ['Low and medium voltage lines and service lines, up to and including 11,000 V','1.20 m'],
+  ['High voltage lines above 11,000 V up to and including 33,000 V','2.00 m'],
+  ['Extra high voltage lines above 33,000 V','2.00 m plus 0.30 m for every additional 33,000 V or part']])+
+  '<p class="note">Single-storied buildings may be allowed inside the clearance with a no-objection certificate from the Chief Electrical Inspector or an authorised officer (proviso).</p>');
+ const S=[
+  ['13','A2 – Hotel, resort, lodging, tourist home','1 per 1200 m²','1 per 1200 m²','1 per 300 m²','1 per 300 m² each','Special urinal / extra WC 1 per 900 m²'],
+  ['13','A2 – Hostel, dormitory, seminary, convent, orphanage, old age home','1 per 125 m²','1 per 125 m²','1 per 300 m²','1 per 125 m² each','Bath 1 per 125 m² each; special 1 per 300 m²'],
+  ['13','B – Educational','1 per 475 m²','1 per 300 m²','1 per 600 m²','1 per 475 m² each','Special 1 per 600 m²'],
+  ['14','C – Hospital, in-patient','1 per 8 beds','1 per 8 beds','–','1 per 30 beds each','Bath 1 per 8 beds; bed-pan, cleaner, kitchen sink 1 per ward; tap 1 per 50 beds'],
+  ['14','C – Hospital, out-patient','1 per 1200 m²','1 per 1200 m²','1 per 600 m²','1 per 1200 m² each','Special 1 per 600 m²; cleaner 1 per floor; tap 1 per 300 m²'],
+  ['14','C – Hospital administration','1 per 300 m²','1 per 175 m²','1 per 175 m²','1 per 300 m² each','Special 1 per 175 m²; bath, cleaner 1 per floor; tap 1 per 300 m²'],
+  ['15','D – Bus and transport terminal','1 per 900 m² up to 3600 m², then 1 per 1800 m²','same as male','1 per 600 m² up to 1800 m², then 1 per 1800 m²','half the WCs','Common WC 1 per 900 m² above 1800 m²; special 1 per 1800 m²'],
+  ['15','D – Airport, railway station','1 per 725 m² up to 3600 m², then 1 per 1800 m²','same as male','1 per 600 m² up to 1800 m², then 1 per 1800 m²','half the WCs','Common WC 1 per 900 m² above 1800 m²; special 1 per 1800 m²'],
+  ['15','D – Assembly, other','1 per 725 m² up to 1000 m², then 1 per 1500 m²','same as male','1 per 180 m² up to 1000 m², then 1 per 360 m²','1 per 720 m² up to 1000 m², then 1 per 1440 m²','Common WC 1 per 900 m² above 1000 m²; special 1 per 550 / 1100 m²'],
+  ['15','D1 – Recreational','–','–','1 per 500 m²','1 per 1000 m² each','Common WC 2 per 1000 m²; special 1 per 1000 m²'],
+  ['15','E – Office','1 per 250 m²','1 per 250 m²','1 per 300 m²','1 per 400 m² each','Common WC 1 per 900 m² above 500 m²; special 1 per 900 m²'],
+  ['15','F – Commercial','1 per 300 m²','1 per 300 m²','1 per 300 m²','1 per 300 m² each','Up to 100 m²: 1 common WC + 1 urinal. Common WC 1 per 900 m² above 1000 m²; special 1 per 900 m²'],
+  ['15','G1, G2 – Industrial','1 per 1200 m²','1 per 1200 m²','1 per 1500 m²','–','Special 1 per 4500 m²'],
+  ['15','G3','–','–','–','–','Common WC: 1 up to 750 m², 2 above'],
+  ['15','H – Storage','1 per 2250 m²','1 per 2250 m²','1 per 6000 m²','–','Special 1 per 6000 m²'],
+  ['15','I – Hazardous','1, plus 1 per 4200 m² above 3000 m²','same as male','1 per 6000 m²','–','Special 1 per 6000 m²; drinking fountain 1 per 3000 m²']];
+ box('sanitation',`${R} reference tables: Rule 34, Tables 13, 14, 15 and 15A`,
+  tbl(['Table','Occupancy','Male WC','Female WC','Urinal','Wash basin','Other'],S)+
+  '<p class="note">Rates are per m² of floor area “and part thereof” (rounded up), except hospital in-patient, which is per bed.</p>'+
+  '<h3>Table 15A – Reduction for large buildings</h3>'+tbl(['Floor area','Take this % of the table numbers'],[['up to 2000 m²','100%'],['2000 to 5000 m²','90%'],['5000 to 8000 m²','80%'],['8000 to 12000 m²','70%'],['12000 to 18000 m²','60%'],['above 18000 m²','50%']])+
+  '<p class="note">Government or approved IT parks: 75% of the numbers. Segregated visitor block where required: 10% of the numbers, Rule 34(3).</p>');
+ box('fsi',`${R} reference table: Rule 27, Table 6`,RB==='kmbr'?
+  tbl(['Occupancy','Coverage %','FSI','FSI with ₹5,000/m²','FSI with ₹7,500/m²'],T6.map((r,i)=>[r[0],M6[i][0],n(M6[i][1]),n(M6[i][2]),n(M6[i][3])])):
+  tbl(['Occupancy','Coverage Cat 1','Coverage Cat 2','FSI Cat 1','Cat 1 with ₹5,000/m²','FSI Cat 2','Cat 2 with ₹5,000/m²'],T6.map(r=>[r[0],r[1]+'%',r[2]+'%',n(r[3]),n(r[4]),n(r[5]),n(r[6])])));
+ const bodies=RB==='kmbr'?[['corp','Corporation'],['council','Council']]:[['kpbr','Grama Panchayat']];
+ box('fee',`${R} reference tables: Schedules I and II`,
+  bodies.map(([k,l])=>`<h3>Schedule II – Permit fee, ${l} (₹ per m² of built-up area)</h3>`+tbl(['Occupancy','up to 80 m²','80–150 m²','150–300 m²','above 300 m²'],
+   [['A1','A1'],['A2, B, C, D, E, H, I','O'],['F, J','FJ'],['G1, G2, G3','G'],['D1','D1']].map(([n2,g])=>[n2,...SCH2[k][g]]))+
+   `<h3>Schedule I – Application fee, ${l}</h3>`+tbl(['Building, all buildings in plot','Fee'],[['up to 100 m²','₹'+SCH1[k][0]],['100–300 m²','₹'+SCH1[k][1]],['above 300 m²','₹'+SCH1[k][2]]])+
+   `<h3>Other works, ${l}</h3>`+tbl(['Work','Permit fee','Application fee'],OTH.map(o=>[o[0],'₹'+o[3][k]+' '+o[2],o[4]?'₹'+o[4][k]:'–']))).join(''));
+ box('exit',`${R} reference tables: Tables 16 and 17`,tbl(['Occupancy','Occupant load, m² per person (Table 17)','Persons per 50 cm unit: stairs (Table 16)','Persons per unit: doors (Table 16)'],XT.map(r=>[r[1],r[2],r[3],r[4]])));
+ box('height',`${R} reference table: Rule 26, Table 4 (2025), minimum and average yards in m`,
+  tbl(['Row','Applies to','Front avg','Front min','Rear avg','Rear min','Side avg','Side min'],[
+   [1,'A1, A2 any area; F up to 200 m²; G1 white category below 200 m²; H up to 300 m²'],[2,'Small plots: A1 and F, built-up up to 200 m² and plot up to 125 m²'],[3,'B, C, E above 200 up to 500 m²'],[4,'B, C, E above 500 m²'],[5,'D above 200 up to 500 m²'],[6,'D above 500 up to 800 m²'],[7,'D above 800 m²'],[8,'D1'],[9,'F above 200 m²'],[10,'G1 up to 200 m²'],[11,'G1 above 200 m²'],[12,'G2'],[13,'G3 birds above 100 up to 750 m²'],[14,'G3 birds above 750 m²'],[15,'G3 animals above 250 up to 750 m²'],[16,'G3 animals above 750 m²'],[17,'H above 300 m²'],[18,'I'],[19,'J']].map(([k,t])=>[k,t,...T4[k].slice(1)]))+
+  '<p class="note">Above 10 m height: add 0.5 m to every yard for each 3 m or part above 10 m, until the minimum reaches 16 m (Rule 26(6)).</p>');
+}
+drawRefs();
+
+recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN,drawRefs);
 setRB(RB);
 }
 </script>
