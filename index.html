@@ -105,7 +105,9 @@ svg{width:100%;height:auto;display:block}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 details{margin-top:14px}
-table.reft{font-size:13px}table.reft td,table.reft th{vertical-align:top}
+table.reft{font-size:13px}
+.cl{margin:0;padding:0;list-style:none}.cl li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cl input{width:22px;height:22px;margin-top:2px;flex:none}.cl label{flex:1;font-weight:600;margin:0}.cl small{display:block;color:var(--mut);font-size:13px;font-weight:400}.cl small.v{color:var(--ink);font-size:14px;font-weight:500}.cl a{font-size:13px;white-space:nowrap;margin-top:2px}.cl li.done label{opacity:.6}
+@media print{header nav,.seg,#v-check>.grid>.panel:first-child,.cl a,footer{display:none!important}}table.reft td,table.reft th{vertical-align:top}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:22px;font-size:14px}
 footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
@@ -143,6 +145,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <a href="#height" id="t-height">Height</a>
    <a href="#noc" id="t-noc">NOC</a>
    <a href="#search" id="t-search">Search</a>
+   <a href="#check" id="t-check">Checklist</a>
    <a href="handbook.html">Handbook</a>
   </nav>
  </div>
@@ -431,6 +434,32 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
  </div>
 </section>
 
+<section id="v-check" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Occupancy checklist</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · what to check for each occupancy, with rule numbers (2025 amendments included)</p>
+   <label for="c-occ">Occupancy</label>
+   <select id="c-occ"></select>
+   <label for="c-bua">Total built-up area (m²)</label>
+   <input id="c-bua" type="number" inputmode="decimal" min="0" step="any" value="300">
+   <label for="c-plot">Plot area (m²)</label>
+   <input id="c-plot" type="number" inputmode="decimal" min="0" step="any" value="400">
+   <label class="chk" id="c-white-box" hidden><input type="checkbox" id="c-white"> White category under the Pollution Control Board</label>
+   <label for="c-fl">Number of storeys above ground, ground floor included</label>
+   <input id="c-fl" type="number" inputmode="numeric" min="1" step="1" value="2">
+   <label for="c-ht">Height of building (m)</label>
+   <input id="c-ht" type="number" inputmode="decimal" min="0" step="any" value="7">
+   <p class="note">The list follows the occupancy and sizes. Tick items as you check the drawings; ticks stay on this phone. “Open” takes you to the calculator for that item.</p>
+   <div class="presets"><button type="button" id="c-clear">Clear ticks</button><button type="button" id="c-print">Print / PDF</button></div>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis"><div class="kpi main"><span>Checked</span><b id="c-count">0</b></div></div>
+   <div id="c-out"></div>
+  </div>
+ </div>
+</section>
+
 </div></main>
 
 <div id="reg" hidden role="dialog" aria-modal="true" aria-labelledby="reg-h">
@@ -486,7 +515,7 @@ function setRB(v){RB=v;store.rb=v;save();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
 
 /* ---------- tabs ---------- */
-const views=['parking','electric','sanitation','fsi','fee','exit','height','noc','search'];
+const views=['parking','electric','sanitation','fsi','fee','exit','height','noc','search','check'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
  views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
 addEventListener('hashchange',route);route();
@@ -943,20 +972,7 @@ calcN();
 /* ---------- REFERENCE TABLES ---------- */
 const tbl=(head,rows)=>`<div class="scroll"><table class="reft"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const box=(id,title,html)=>{const e=$('ref-'+id);if(e)e.innerHTML=`<details class="panel" style="margin-top:22px"><summary>${title}</summary>${html}</details>`};
-function drawRefs(){
- const R=RB.toUpperCase(),n=x=>x==null?'–':x;
- box('parking',`${R} reference tables: Rule 29, Tables 9, 10 and 10A`,
-  '<h3>Table 9 – Residential flats (A1)</h3>'+tbl(['Floor area of each dwelling unit','Car spaces per unit'],BANDS.map(b=>[b[0],b[1]]))+
-  '<p class="note">Visitor parking: 15% extra for flats (Rule 29(6)). Two-wheeler parking area: 25% of car parking area (Rule 29(5)).</p>'+
-  '<h3>Table 10 – Other occupancies</h3>'+tbl(['Occupancy','One car space for every'],POCC.filter(o=>o.r).map(o=>[o.n,o.r]))+
-  '<h3>Table 10A – Loading and unloading</h3>'+tbl(['Occupancy','Free up to','Then 30 m² for every'],POCC.filter(o=>o.ld).map(o=>[o.n,o.ld[0]+' m²',o.ld[1]+' m² or part']))+
-  '<p class="note">Differently-abled: 3% of the required car spaces, at least one, bay 3.6 m wide, within 30 m of the entrance (Rule 42(5)).</p>');
- box('electric',`${R} reference table: Rule 22(5), Table 2`,tbl(['Type of line','Minimum horizontal clearance'],[
-  ['Low and medium voltage lines and service lines, up to and including 11,000 V','1.20 m'],
-  ['High voltage lines above 11,000 V up to and including 33,000 V','2.00 m'],
-  ['Extra high voltage lines above 33,000 V','2.00 m plus 0.30 m for every additional 33,000 V or part']])+
-  '<p class="note">Single-storied buildings may be allowed inside the clearance with a no-objection certificate from the Chief Electrical Inspector or an authorised officer (proviso).</p>');
- const S=[
+const SREF=[
   ['13','A2 – Hotel, resort, lodging, tourist home','1 per 1200 m²','1 per 1200 m²','1 per 300 m²','1 per 300 m² each','Special urinal / extra WC 1 per 900 m²'],
   ['13','A2 – Hostel, dormitory, seminary, convent, orphanage, old age home','1 per 125 m²','1 per 125 m²','1 per 300 m²','1 per 125 m² each','Bath 1 per 125 m² each; special 1 per 300 m²'],
   ['13','B – Educational','1 per 475 m²','1 per 300 m²','1 per 600 m²','1 per 475 m² each','Special 1 per 600 m²'],
@@ -973,6 +989,20 @@ function drawRefs(){
   ['15','G3','–','–','–','–','Common WC: 1 up to 750 m², 2 above'],
   ['15','H – Storage','1 per 2250 m²','1 per 2250 m²','1 per 6000 m²','–','Special 1 per 6000 m²'],
   ['15','I – Hazardous','1, plus 1 per 4200 m² above 3000 m²','same as male','1 per 6000 m²','–','Special 1 per 6000 m²; drinking fountain 1 per 3000 m²']];
+function drawRefs(){
+ const R=RB.toUpperCase(),n=x=>x==null?'–':x;
+ box('parking',`${R} reference tables: Rule 29, Tables 9, 10 and 10A`,
+  '<h3>Table 9 – Residential flats (A1)</h3>'+tbl(['Floor area of each dwelling unit','Car spaces per unit'],BANDS.map(b=>[b[0],b[1]]))+
+  '<p class="note">Visitor parking: 15% extra for flats (Rule 29(6)). Two-wheeler parking area: 25% of car parking area (Rule 29(5)).</p>'+
+  '<h3>Table 10 – Other occupancies</h3>'+tbl(['Occupancy','One car space for every'],POCC.filter(o=>o.r).map(o=>[o.n,o.r]))+
+  '<h3>Table 10A – Loading and unloading</h3>'+tbl(['Occupancy','Free up to','Then 30 m² for every'],POCC.filter(o=>o.ld).map(o=>[o.n,o.ld[0]+' m²',o.ld[1]+' m² or part']))+
+  '<p class="note">Differently-abled: 3% of the required car spaces, at least one, bay 3.6 m wide, within 30 m of the entrance (Rule 42(5)).</p>');
+ box('electric',`${R} reference table: Rule 22(5), Table 2`,tbl(['Type of line','Minimum horizontal clearance'],[
+  ['Low and medium voltage lines and service lines, up to and including 11,000 V','1.20 m'],
+  ['High voltage lines above 11,000 V up to and including 33,000 V','2.00 m'],
+  ['Extra high voltage lines above 33,000 V','2.00 m plus 0.30 m for every additional 33,000 V or part']])+
+  '<p class="note">Single-storied buildings may be allowed inside the clearance with a no-objection certificate from the Chief Electrical Inspector or an authorised officer (proviso).</p>');
+ const S=SREF;
  box('sanitation',`${R} reference tables: Rule 34, Tables 13, 14, 15 and 15A`,
   tbl(['Table','Occupancy','Male WC','Female WC','Urinal','Wash basin','Other'],S)+
   '<p class="note">Rates are per m² of floor area “and part thereof” (rounded up), except hospital in-patient, which is per bed.</p>'+
@@ -995,7 +1025,96 @@ function drawRefs(){
 }
 drawRefs();
 
-recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN,drawRefs);
+/* ---------- CHECKLIST ---------- */
+const T6I={A1s:[0],A1:[0],A2:[1],B:[2,3],C:[4],D:[5],D1:[6],E:[7],F:[8],G1:[9],G2:[10],G3b:[11],G3a:[11],H:[12],I:[13],J:[14]};
+const PK={A2:['a2','a2h','a2s'],B:['b1','b2'],C:['c'],D:['dw','do'],D1:['d1'],E:['e','eit'],F:['f'],G1:['g1'],G2:['g2'],H:['h'],J:['j']};
+const SK={A2:[0,1],B:[2],C:[3,4,5],D:[6,7,8],D1:[9],E:[10],F:[11],G1:[12],G2:[12],G3b:[13],G3a:[13],H:[14],I:[15]};
+const cgrp=k=>k==='A1s'?'A1':k.startsWith('G3')?'G3':k;
+$('c-occ').innerHTML=HOCC.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+const cs=store.c||{o:'A1s',b:300,p:400,w:false,fl:2,ht:7,t:{}};cs.t=cs.t||{};
+$('c-occ').value=cs.o;$('c-bua').value=cs.b;$('c-plot').value=cs.p;$('c-white').checked=!!cs.w;$('c-fl').value=cs.fl;$('c-ht').value=cs.ht;
+['c-occ','c-bua','c-plot','c-white','c-fl','c-ht'].forEach(id=>$(id).addEventListener('input',calcC));
+$('c-out').addEventListener('change',e=>{const i=e.target;if(!i.dataset.c)return;if(i.checked)cs.t[i.dataset.c]=1;else delete cs.t[i.dataset.c];
+ i.closest('li').classList.toggle('done',i.checked);store.c.t=cs.t;save();cnt()});
+$('c-clear').addEventListener('click',()=>{const k=$('c-occ').value;Object.keys(cs.t).forEach(x=>{if(x.startsWith(k+':'))delete cs.t[x]});calcC()});
+$('c-print').addEventListener('click',()=>print());
+function cnt(){const a=document.querySelectorAll('#c-out input'),d=[...a].filter(i=>i.checked).length;$('c-count').textContent=`${d} / ${a.length}`}
+function calcC(){
+ const k=$('c-occ').value,g=cgrp(k),b=num($('c-bua').value),p=num($('c-plot').value),white=$('c-white').checked,fl=Math.floor(num($('c-fl').value))||1,ht=num($('c-ht').value);
+ store.c={o:k,b:$('c-bua').value,p:$('c-plot').value,w:white,fl:$('c-fl').value,ht:$('c-ht').value,t:cs.t};save();
+ $('c-white-box').hidden=k!=='G1';
+ const km=RB==='kmbr',lsg=km?'municipality':'panchayat',n=x=>x==null?'–':x,secs=[];
+ const it=(id,t,v,d,r,h)=>({id,t,v,d,r,h});
+ // 1. plot, coverage, FSI, yards, height
+ const A=[];
+ T6I[k].forEach(i=>{const r=T6[i],lab=T6I[k].length>1?' – '+r[0].split('– ')[1]:'';
+  if(km){const m=M6[i];A.push(it('fsi'+i,'Coverage and FSI'+lab,`Coverage ${m[0]}% · FSI ${n(m[1])}`,m[2]?`FSI up to ${m[2]} with ₹5,000/m² additional fee${m[3]?`, up to ${m[3]} with ₹7,500/m²`:''}`:'No higher FSI on additional fee','Rule 27, Table 6','fsi'))}
+  else A.push(it('fsi'+i,'Coverage and FSI'+lab,`Category I: coverage ${r[1]}%, FSI ${n(r[3])} · Category II: coverage ${r[2]}%, FSI ${n(r[5])}`,`With ₹5,000/m² additional fee: Category I ${n(r[4])}, Category II ${n(r[6])}`,'Rule 27, Table 6','fsi'))});
+ if(g==='E')A.push(it('fsiit','IT park or IT building','Government / approved IT parks: coverage 70%, FSI 7','No additional fee for government or government-approved parks','Rule 27(2)(iv)','fsi'));
+ const r4=t4row(k,b,p,white);
+ if(r4==null)A.push(it('yard','Yards',`<span class="bad">Table 4 has no row for this occupancy at ${fmt(b)} m²</span>`,`Check with the ${lsg} before fixing the yards`,'Rule 26, Table 4','height'));
+ else{const t=T4[r4];A.push(it('yard','Yards (minimum / average)',`Front ${t[2]} / ${t[1]} m · Rear ${t[4]} / ${t[3]} m · Side ${t[6]} / ${t[5]} m`,`Table 4, ${t[0]}`+(ht>10?`. Height above 10 m: add 0.5 m to each yard for every 3 m or part above 10 m (Rule 26(6))`:'')+'. Parking may use up to half of each mandatory yard (Rule 29(8))','Rule 26, Table 4','height'))}
+ A.push(k==='A1s'&&ht<=8?it('r24','Height and street width','Not limited (single / dual unit house up to 8 m)','','Rule 24(1)','height'):
+  it('r24','Height and street width','Height ≤ 2 × (street width + front yard)','For the part within 9 m of the building line; the wider street decides on a corner plot','Rule 24(1)','height'));
+ A.push(it('elec','Overhead electric line clearance','Horizontal 1.20 m up to 11 kV · 2.00 m up to 33 kV · 2.00 m + 0.30 m per extra 33 kV','Single-storey building closer than this only with the Chief Electrical Inspector\'s NOC','Rule 22(5), Table 2','electric'));
+ secs.push(['Plot, coverage and yards',A]);
+ // 2. parking
+ const P=[];
+ if(k==='A1s')P.push(it('park','Car parking','No fixed number','Table 9 lists apartments / flats only; Table 10 has no row for a single or dual unit house','Rule 29, Table 9','parking'));
+ else if(k==='A1'){P.push(it('park','Car parking (per dwelling unit)',BANDS.map(x=>`${x[0]}: ${x[1]}`).join(' · '),'Size of each unit decides the rate; fractions are rounded up','Rule 29, Table 9','parking'));
+  P.push(it('vis','Visitor parking','15% more than Table 9','','Rule 29(6)','parking'))}
+ else if(PK[k])PK[k].forEach(x=>{const o=POCC.find(y=>y.k===x);P.push(it('park'+x,'Car parking'+(PK[k].length>1?' – '+o.n.split('– ')[1]:''),(/^1 per /.test(o.r)?'1 car space per '+o.r.slice(6):/^\d/.test(o.r)?'1 car space per '+o.r:/^over 90/.test(o.r)?'Above 90 m² only: 1 car space per '+o.r.split(': ')[1]:o.r),'On total floor area; fractions rounded up','Rule 29, Table 10','parking'))});
+ else P.push(it('park','Car parking','No row in Tables 9 and 10','','Rule 29','parking'));
+ if(k!=='A1s'&&(k==='A1'||PK[k])){
+  P.push(it('2w','Two-wheeler parking','25% of the car parking area','3 m² per space, smallest side 1.5 m','Rule 29(5)','parking'));
+  P.push(it('drive','Driveway and aisle',k==='A1'?'Driveway 3 m (2.4 m for up to 8 units) · aisle 4 m':'Driveway 3 m · aisle 4 m','Ramp 3.5 m one way / 5.5 m two way, slope up to 1:7; headroom 2.2 m','Rule 29(4)','parking'))}
+ const ld=PK[k]&&PK[k].map(x=>POCC.find(y=>y.k===x)).find(o=>o.ld);
+ if(ld)P.push(it('load','Loading / unloading space',`30 m² for every ${ld.ld[1]} m² or part above the first ${ld.ld[0]} m²`,b>ld.ld[0]?`At least one space 3.0 × 6.0 m`:`Not needed up to ${ld.ld[0]} m²`,'Rule 29(7), Table 10A','parking'));
+ if(['A1','A2','B','C','D','E','F','G1','G2','J'].includes(k))P.push(it('dis','Parking for the differently-abled','3% of the required car spaces, at least 1','Bay 3.6 m wide, within 30 m of the entrance; counted within the required spaces','Rule 42(5)','parking'));
+ secs.push(['Parking',P]);
+ // 3. sanitation
+ const S=[];
+ const sizes='Bath 1.5 m² (side 1.1 m) · WC 1.1 m² (side 1.0 m) · combined 2.2 m² (side 1.1 m) · height 2.10 m';
+ if(g==='A1')S.push(it('san','Toilets','Tables 13–15 do not apply to A1','Rule 34(2)(i)','Rule 34(2)','sanitation'));
+ else if(b<=50)S.push(it('san','Toilets','Tables 13–15 apply only above 50 m² floor area','','Rule 34(2)(i)','sanitation'));
+ else if(!SK[k])S.push(it('san','Toilets','No separate row for this occupancy in Tables 13–15',`Check with the ${lsg}`,'Rule 34','sanitation'));
+ else SK[k].forEach(i=>{const s=SREF[i];S.push(it('san'+i,'Toilets – '+s[1].split('– ').slice(1).join('– '),`Male WC ${s[2]} · Female WC ${s[3]} · Urinal ${s[4]} · Wash basin ${s[5]}`,s[6],'Rule 34, Table '+s[0],'sanitation'))});
+ if(g!=='A1'&&b>2000&&SK[k])S.push(it('15a','Reduction for large buildings',`${Math.round(pct15A(b)*100)}% of the table numbers at ${fmt(b)} m²`,'','Rule 34, Table 15A','sanitation'));
+ if(['C','D','E'].includes(g))S.push(it('visb','Segregated visitor toilets','10% of the table numbers, with minimums','Only for buildings listed in Rule 34(3)(a): civil stations, government offices, hospitals over 1000 m², bus / rail / air / water terminals, fuel stations','Rule 34(3)','sanitation'));
+ S.push(it('size','Room sizes',sizes,'Urinal 0.60 × 0.70 m','Rule 34(1)','sanitation'));
+ secs.push(['Sanitation',S]);
+ // 4. exits, stairs, lift
+ const X=[],xr=XT.find(r=>r[0]===g),res=g.startsWith('A');
+ if(xr)X.push(it('occ','Occupant load and exit width',`${xr[2]} m² per person · stairs ${xr[3]} persons, doors ${xr[4]} persons per 50 cm unit`,'Busiest floor decides','Tables 16 and 17','exit'));
+ X.push(it('stair','Staircases',fl>3?'At least two (one may be the fire escape stair)':fl>1?'At least one':'Not needed for one floor','Basements count as floors. Width 1.20 m, tread 30 cm, riser up to 15 cm, handrail 90 cm, headroom 2.20 m','Rule 35(1)','exit'));
+ const fe=res?fl-1>3:fl-1>2;
+ X.push(it('fe','Fire escape stair',fe?'Required':'Not required at this height',`${res?'Residential: above 3':'Other occupancies: above 2'} storeys over the lowest floor. Width 1.00 m`,'Rule 35(2)','exit'));
+ X.push(it('door','Exit doors and corridors',`Door ${res?'75 cm (residential)':'1.20 m'} · corridor 1.20 m`,'Travel distance to an exit 30 m (45 m if fully sprinklered)','Rules 36(2), 38(2), 39','exit'));
+ X.push(it('para','Parapet / guard rail','At least 120 cm high, gaps under 10 cm','On accessible terraces and open balconies','Rule 39A','exit'));
+ const lift=k==='C'?fl>3:fl>4;
+ X.push(it('lift','Lift',lift?`Required: ${1+Math.max(0,C((b-4000)/2500-1e-9))} lift(s) at ${fmt(b)} m²`:'Not required at this number of storeys',`Needed above ${k==='C'?3:4} storeys; one more for every 2500 m² or part above 4000 m²; with more than one lift, one is a stretcher lift`,'Rule 40','height'));
+ const ramp=fl>1&&((k==='A1'&&b>2500)||(!['A1','A1s','D1','G3b','G3a','H','I'].includes(k)&&b>1000));
+ if(['A1','A2','B','C','D','E','F','G1','G2','J'].includes(k))X.push(it('acc','Access for the differently-abled',ramp?'Lift or ramp to every floor':'Lift / ramp not triggered by size',`${k==='A1'?'Flats over 2500 m²':'Over 1000 m²'} with more than one floor needs a lift or ramp to each floor`,'Rule 42','height'));
+ secs.push(['Exits, stairs and lift',X]);
+ // 5. NOCs and fees
+ const N=[];
+ if(['D','I','J'].includes(g))N.push(it('fire','Fire NOC','Required for all '+g+' buildings','Director of Fire and Rescue Services','Rule 5(4), Table A row 12','noc'));
+ else if(['A1','A2','B','C','E','F','G1','G2','H'].includes(g))N.push(it('fire','Fire NOC',b>1000||ht>15?'Required (over 1000 m² or over 15 m)':b>300?'Self-declaration in Appendix L (300–1000 m², up to 15 m)':'Not required at this size','Fire NOC above 1000 m² or 15 m; self-declaration with architect / engineer certificate from 300 m²',b>1000||ht>15?'Table A row 12':'Table A rows 12, 13','noc'));
+ if(g==='D')N.push(it('rel','Religious building or place of worship','Permission needed',`From the ${lsg}`,'Table A row 5','noc'));
+ if(['G1','G2','G3','I'].includes(g))N.push(it('pcb','Pollution Control Board','Consent as per KSPCB rules','','Table A row 10','noc'));
+ N.push(it('site','Site NOCs','Airport, CRZ, railway, ASI / State Archaeology, defence, security zone, National Highway','Tick what applies on the NOC tab','Rule 5(4), Table A','noc'));
+ const fg={A1:'A1',G1:'G',G2:'G',G3:'G',F:'FJ',J:'FJ',D1:'D1'}[g]||'O',bodies=km?[['corp','Corporation'],['council','Council']]:[['kpbr','Grama Panchayat']];
+ N.push(it('fee','Permit fee (₹ per m²)',bodies.map(([x,l])=>`${l}: ${SCH2[x][fg].join(' / ')}`).join(' · '),'Slabs: up to 80, 80–150, 150–300, above 300 m²'+(!km&&k==='A1s'?'. No fee for a house up to 100 m² and 2 storeys in a Category II panchayat (note 6)':''),'Schedule II','fee'));
+ const low=(g==='A1'&&b<300&&fl<=2)||(k==='A2'&&b<200)||(g==='B'&&b<200)||(g==='D'&&b<200)||(g==='F'&&b<250&&fl<=2)||(g==='G1'&&white&&b<200);
+ if(low)N.push(it('low','Low risk building',`May be low risk: self-certified permit possible`,g==='A2'?'Only hostel, orphanage, dormitory, old age home, seminary':g==='D'?'Only religious and patriotic gatherings':g==='F'?'Up to 2 storeys including basement':'Not if it has more than one occupancy','Rule 2(1)(bna), (csa)','search'));
+ secs.push(['NOC, fees and permit',N]);
+ $('c-out').innerHTML=secs.map(([h,L])=>`<h3>${h}</h3><ul class="cl">${L.map(x=>{const id=k+':'+x.id,on=!!cs.t[id];
+  return `<li class="${on?'done':''}"><input type="checkbox" id="ck-${x.id}" data-c="${id}"${on?' checked':''}><label for="ck-${x.id}">${x.t}<small class="v">${x.v}</small>${x.d?`<small>${x.d}</small>`:''}<small>${RB.toUpperCase()} · ${x.r}</small></label><a href="#${x.h}">Open</a></li>`}).join('')}</ul>`).join('')+
+  `<p class="note">Values are from the 2025 amended rules, the same ones the calculators use. Check special cases in the gazette.</p>`;
+ cnt();
+}
+calcC();
+recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN,drawRefs,calcC);
 setRB(RB);
 }
 </script>
