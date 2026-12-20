@@ -211,15 +211,9 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   <div class="panel">
    <h2>Sanitation facilities</h2>
    <p class="ref"><span class="rb">KPBR</span> 2019 · Rule 34, Tables 13, 14, 15 &amp; 15A (as substituted in 2025)</p>
-   <label for="s-occ">Occupancy</label>
-   <select id="s-occ"></select>
-   <label for="s-area">Floor area (m²)</label>
-   <input id="s-area" type="number" inputmode="decimal" min="0" step="any" value="1200">
-   <p class="note" style="margin-top:4px">The area of sanitation facilities inside the building can be deducted (Rule 34(2)(i)).</p>
-   <div id="s-beds-box" hidden>
-    <label for="s-beds">Number of beds</label>
-    <input id="s-beds" type="number" inputmode="numeric" min="0" step="1" value="50">
-   </div>
+   <p class="note" style="margin-top:0">Add one line per occupancy in the building. Enter the floor area of each, and the area of toilets and baths inside it, which is deducted (Rule 34(2)(i)).</p>
+   <div id="srows"></div>
+   <button class="ghost" id="sadd" type="button" style="margin-top:12px">Add occupancy</button>
    <label class="chk" id="s-it-box" hidden><input type="checkbox" id="s-it"> IT / technology park (75% of office)</label>
    <label class="chk" id="s-vis-box"><input type="checkbox" id="s-vis"> Needs a segregated visitor block (Rule 34(3))</label>
    <details>
@@ -279,6 +273,24 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <div id="f-chk"></div>
    <p class="note" id="f-fee-note"></p>
    <p class="note">FSI = total floor area of all floors ÷ plot area. Coverage = built-up area at ground level ÷ plot area. Commercial buildings in commercial, TOD and CBD zones of town planning schemes that set no FSI or coverage get coverage 70% and FSI 7, with fees as the scheme decides (Rule 27(2)(viii)). Yards and other rules often limit the building before FSI does.</p>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:22px">
+  <div class="panel">
+   <h2>Multiple occupancy and group of buildings</h2>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rule 27(2)(v), (vi), (vii): coverage and weighted FSI</p>
+   <p class="note" style="margin-top:0">Uses the plot area<span id="m-catnote"> and panchayat category</span> entered above. Add one line for each occupancy on each floor. Give the building number when there are several buildings in the plot. Leave out storeys fully below ground for coverage.</p>
+   <div id="mrows"></div>
+   <button class="ghost" id="madd" type="button" style="margin-top:12px">Add line</button>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis">
+    <div class="kpi main"><span>Weighted FSI</span><b id="m-wf">–</b></div>
+    <div class="kpi"><span>Proposed FSI</span><b id="m-pf">–</b></div>
+    <div class="kpi"><span>Coverage</span><b id="m-cov">–</b></div>
+   </div>
+   <div id="m-out"></div>
+   <p class="note">Other rules for multiple occupancy: the most restrictive rule applies, rule by rule (Rule 25(1), Note (ii)); incidental uses count with the main occupancy and may not exceed 20% of the total floor area (Note (v)); yards are those of the most restrictive occupancy (Rule 26(2)). Parking is worked out for each occupancy and earmarked on the same plot, fractions added then rounded up (Rule 29): use the <a href="#parking">Parking</a> tab with one line per occupancy. Toilets: <a href="#sanitation">Sanitation</a> tab, one line per occupancy.</p>
   </div>
  </div>
  <div id="ref-fsi"></div>
@@ -574,6 +586,7 @@ function calcP(){
  $('p-cars').textContent=totalCars;$('p-tw').textContent=tw;$('p-load').textContent=load+' m²';
  const li=lines.map(([n,s,v])=>`<li><span>${n}<small>${s}</small></span><b>${typeof v==='number'?fmt(v):v}</b></li>`);
  li.push(`<li><span>Mandatory car spaces<small>sum of the lines above, rounded up</small></span><b>${cars}</b></li>`);
+ if(prows.length>1)li.push(`<li><span>Multiple occupancy<small>fractions of each occupancy added, then rounded up; parking on the same plot with spaces earmarked for each occupancy (Rule 29, note and proviso)</small></span><b></b></li>`);
  if(vis)li.push(`<li><span>Visitor parking for flats<small>15% of the Table 9 number · Rule 29(6)</small></span><b>+${vis}</b></li>`);
  li.push(`<li><span>Two-wheeler spaces<small>area = 25% of car parking area (${totalCars} × 5.5 × 2.7 m), in 3 m² units · Rule 29(5)</small></span><b>${tw}</b></li>`);
  const r42=prows.some(r=>!['d1','h'].includes(r.k)&&(r.k==='a1'?((r.u||[]).map(num).reduce((t,v)=>t+v,0)>0):num(r.a)>0));
@@ -653,33 +666,58 @@ const SOCC=[
  {k:'g3',t:15,n:'G3',f:a=>({cwc:a<=750?1:2})},
  {k:'h',t:15,n:'H – Storage',f:a=>({mwc:per(a,2250),fwc:per(a,2250),ur:per(a,6000),sp:per(a,6000)})},
  {k:'i',t:15,n:'I – Hazardous',f:a=>{const m=1+per(Math.max(0,a-3000),4200);return{mwc:m,fwc:m,ur:per(a,6000),sp:per(a,6000),ftn:per(a,3000)}}}];
-$('s-occ').innerHTML=SOCC.map(o=>`<option value="${o.k}">${o.n}</option>`).join('');
-if(store.s){$('s-occ').value=store.s.k||'e';$('s-area').value=store.s.a??1200;$('s-beds').value=store.s.b??50;$('s-it').checked=!!store.s.it;$('s-vis').checked=!!store.s.v}else $('s-occ').value='e';
-['s-occ','s-area','s-beds','s-it','s-vis'].forEach(id=>$(id).addEventListener('input',calcS));
+let srows=store.srows||(store.s?[{k:store.s.k||'e',a:store.s.a??1200,b:store.s.b??50,d:''}]:[{k:'e',a:1200,d:''}]);
+if(store.s){$('s-it').checked=!!store.s.it;$('s-vis').checked=!!store.s.v}
+function srow(r,i){
+ const o=SOCC.find(x=>x.k===r.k)||SOCC[0];
+ return `<div class="row" data-i="${i}">
+  <div><label for="so${i}">Occupancy</label><select id="so${i}" data-f="k">${SOCC.map(x=>`<option value="${x.k}"${x.k===o.k?' selected':''}>${x.n}</option>`).join('')}</select></div>
+  <div><label for="sa${i}">Floor area (m²)</label><input id="sa${i}" data-f="a" type="number" inputmode="decimal" min="0" step="any" value="${r.a??''}"></div>
+  <button type="button" class="x" data-del="${i}" aria-label="Remove line">✕</button>
+  <div class="a1" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><label for="sd${i}">Sanitation area inside, deducted (m²)</label><input id="sd${i}" data-f="d" type="number" inputmode="decimal" min="0" step="any" value="${r.d??''}" placeholder="0"></div>
+  ${o.beds?`<div><label for="sb${i}">Number of beds</label><input id="sb${i}" data-f="b" type="number" inputmode="numeric" min="0" step="1" value="${r.b??''}"></div>`:''}</div>
+ </div>`}
+function drawS(){$('srows').innerHTML=srows.map(srow).join('');calcS()}
+$('srows').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row)return;const r=srows[+row.dataset.i],f=e.target.dataset.f;if(!f)return;
+ r[f]=e.target.value;if(f==='k'){if(SOCC.find(x=>x.k===r.k).beds&&r.b==null)r.b=50;drawS();return}calcS()});
+$('srows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;srows.splice(+d.dataset.del,1);if(!srows.length)srows.push({k:'e',a:'',d:''});drawS()});
+$('sadd').addEventListener('click',()=>{srows.push({k:'f',a:'',d:''});drawS()});
+['s-it','s-vis'].forEach(id=>$(id).addEventListener('input',calcS));
 const pct15A=a=>a<=2000?1:a<=5000?.9:a<=8000?.8:a<=12000?.7:a<=18000?.6:.5;
 function calcS(){
- const o=SOCC.find(x=>x.k===$('s-occ').value)||SOCC[0];const a=num($('s-area').value),b=num($('s-beds').value),it=$('s-it').checked&&o.it,vis=$('s-vis').checked;
- store.s={k:o.k,a:$('s-area').value,b:$('s-beds').value,it:$('s-it').checked,v:vis};save();
- $('s-beds-box').hidden=!o.beds;$('s-it-box').hidden=!o.it;$('s-vis-box').hidden=o.t===13;
+ const it=$('s-it').checked,vis=$('s-vis').checked;
+ store.srows=srows;store.s={it,v:vis};save();
+ const rows=srows.map(r=>{const o=SOCC.find(x=>x.k===r.k)||SOCC[0];const gross=num(r.a),ded=Math.min(num(r.d),gross);return{o,gross,ded,a:gross-ded,b:num(r.b)}});
+ const multi=rows.length>1,tot=rows.reduce((t,r)=>t+r.a,0);
+ $('s-it-box').hidden=!rows.some(r=>r.o.it);$('s-vis-box').hidden=rows.every(r=>r.o.t===13);
  const warn=[];
- if(a<=50&&!o.beds){$('s-list').innerHTML='';$('s-wc').textContent='–';$('s-pct').textContent='–';$('s-visout').innerHTML='';
-  $('s-warn').innerHTML='<div class="warn">Tables 13–15 apply to buildings with floor area above 50 m² (other than A1 residential, toilet blocks and kitchen blocks) under Rule 34(2)(i). Enter a larger floor area.</div>';return}
- const p=pct15A(a)*(it?.75:1);const base=o.f(a,b);const out={};
- for(const k in base){const v=base[k];out[k]=typeof v==='number'?(v>0?C(v*p-1e-9):0):v}
+ if(tot<=50&&!rows.some(r=>r.o.beds)){$('s-list').innerHTML='';$('s-wc').textContent='–';$('s-pct').textContent='–';$('s-visout').innerHTML='';
+  $('s-warn').innerHTML='<div class="warn">Tables 13–15 apply to buildings with floor area above 50 m² (other than A1 residential and stand-alone toilet blocks) under Rule 34(2)(i). Enter a larger floor area.</div>';return}
+ const p=pct15A(tot);
+ // base numbers per occupancy ("and part thereof" on the floor area of each occupancy), IT parks at 75%
+ const sum={},txt={},src=[];
+ rows.forEach(r=>{const base=r.o.f(r.a,r.b),f=it&&r.o.it?.75:1;
+  for(const k in base){const v=base[k];if(typeof v==='number'){sum[k]=(sum[k]||0)+v*f}else{txt[k]=txt[k]||new Set();txt[k].add(v)}}
+  src.push(`${r.o.n.split(' – ')[0]}${r.o.n.includes('– ')?' '+r.o.n.split('– ')[1].split(',')[0].toLowerCase():''}: ${r.o.beds?fmt(r.b)+' beds, ':''}${fmt(r.a)} m²${r.ded?` (${fmt(r.gross)} − ${fmt(r.ded)} sanitation)`:''} · Table ${r.o.t}${f<1?' at 75% (IT park)':''}`)});
+ const out={};for(const k in sum)out[k]=sum[k]>0?C(sum[k]*p-1e-9):0;for(const k in txt)out[k]=[...txt[k]].join(', ');
  const wc=['mwc','fwc','cwc'].reduce((t,k)=>t+(typeof out[k]==='number'?out[k]:0),0);
  $('s-wc').textContent=wc;$('s-pct').textContent=Math.round(p*100)+'%';
- $('s-list').innerHTML=Object.keys(out).filter(k=>out[k]!==0).map(k=>{const v=out[k],bv=base[k];
-  return `<li><span>${F[k]}${typeof v==='number'&&v!==bv?`<small>${bv} before reduction</small>`:''}</span><b>${v}</b></li>`}).join('')+
-  `<li><span>Source<small>Table ${o.t}${o.t!==14||o.k!=='cip'?', rates per m² of floor area “and part thereof”':', rates per bed'}${p<1?`; reduced to ${Math.round(p*100)}%${it?' (IT park 75% × Table 15A)':' by Table 15A'}`:''}</small></span><b></b></li>`;
- if(o.k==='i')warn.push('Where the total number of workers does not exceed 5, at least one water closet is enough (Rule 34(2), proviso).');
- if(o.k==='f'&&a<=100)warn.push('Commercial buildings up to 100 m² need a minimum of one common WC and one urinal.');
+ const order=Object.keys(F).filter(k=>k in out&&out[k]!==0);
+ $('s-list').innerHTML=order.map(k=>{const v=out[k],bv=sum[k];
+  return `<li><span>${F[k]}${typeof v==='number'&&p<1?`<small>${fmt(Math.round(bv*100)/100)} before Table 15A</small>`:''}</span><b>${v}</b></li>`}).join('')+
+  `<li><span>Worked out from<small>${src.join('<br>')}</small><small>${multi?`Each occupancy on its own floor area; numbers added, then `:''}${p<1?`reduced to ${Math.round(p*100)}% for a building of ${fmt(tot)} m² (Table 15A)`:`Table 15A: 100% for a building up to 2000 m² (${fmt(tot)} m²)`}; fractions rounded up</small></span><b></b></li>`;
+ if(rows.some(r=>r.o.k==='i'))warn.push('Hazardous: where the total number of workers does not exceed 5, at least one water closet is enough (Rule 34(2), proviso).');
+ if(rows.some(r=>r.o.k==='f'&&r.a<=100))warn.push('Commercial up to 100 m²: a minimum of one common WC and one urinal (Table 15).');
+ if(multi)warn.push('Tables 13–15 count fitments “based on floor area of respective occupancies”. Table 15A uses the floor area of the whole building. Sanitation area inside the building is deducted first (Rule 34(2)(i)).');
+ if(it&&!rows.some(r=>r.o.it))warn.push('The IT park 75% applies only to office (E) lines.');
  $('s-warn').innerHTML=warn.map(w=>`<div class="warn">${w}</div>`).join('');
- if(vis&&o.t!==13){const t=x=>typeof out[x]==='number'?out[x]:0;
+ if(vis&&!rows.every(r=>r.o.t===13)){const t=x=>typeof out[x]==='number'?out[x]:0;
   const v=[['Male WC',Math.max(1,C(.1*t('mwc')-1e-9))],['Urinal',Math.max(1,C(.1*t('ur')-1e-9))],['Wash basin, male',Math.max(1,C(.1*t('wbm')-1e-9))],['Female WC',Math.max(1,C(.1*t('fwc')-1e-9))],['Wash basin, female',Math.max(1,C(.1*t('wbf')-1e-9))],['WC for disabled persons',1],['Wash basin for disabled persons',1]];
   $('s-visout').innerHTML=`<h3>Segregated visitor block</h3><ul class="list">${v.map(([n,c])=>`<li><span>${n}</span><b>${c}</b></li>`).join('')}</ul><p class="note">10% of the Table 14/15 numbers, with the minimums in Rule 34(3)(b), entered from a common area and open to the public in working hours. Required for the new buildings listed in Rule 34(3)(a), such as civil stations, ${RB==="kmbr"?"municipal":"panchayat"}, taluk and village offices, hospitals over 1000 m² built-up area, bus and railway stations, airports, water transport terminals and fuel stations. Disabled-access sizes follow Rule 42.</p>`}
  else $('s-visout').innerHTML='';
 }
-calcS();
+drawS();
+
 
 /* ---------- FSI ---------- */
 // KPBR Table 6: [name, cov c1, cov c2, fsi c1, c1 with Rs5000, fsi c2, c2 with Rs5000, flag]
@@ -737,7 +775,59 @@ function calcF(){
   else if(a1!=null&&t<=a1+1e-9)out.push(`<p><span class="good">Allowed with fee:</span> FSI ${f.toFixed(2)}. Extra area ${fmt(t-a0)} m², fee <b>${rs(feeFor(t))}</b>.</p>`);
   else out.push(`<p><span class="bad">FSI exceeded:</span> ${f.toFixed(2)} against a maximum of ${top??f0}. Reduce by ${fmt(t-(a1??a0))} m².</p>`)}
  $('f-chk').innerHTML=out.join('');
+ if(window.mReady)calcM();$('m-catnote').hidden=km;
 }
+
+/* ---------- MULTIPLE OCCUPANCY: Rule 27(2)(v)-(vii) ---------- */
+let mrows=store.mrows||[{b:1,fl:'G',o:8,a:200,fa:''},{b:1,fl:'1',o:8,a:100,fa:''},{b:1,fl:'1',o:0,a:100,fa:''}];
+function mrow(r,i){return `<div class="row mrow" data-i="${i}">
+  <div><label for="mo${i}">Occupancy</label><select id="mo${i}" data-f="o">${T6.map((t,j)=>`<option value="${j}"${j==r.o?' selected':''}>${t[0]}</option>`).join('')}</select></div>
+  <div><label for="ma${i}">Built-up area (m²)</label><input id="ma${i}" data-f="a" type="number" inputmode="decimal" min="0" step="any" value="${r.a??''}"></div>
+  <button type="button" class="x" data-del="${i}" aria-label="Remove line">✕</button>
+  <div class="a1"><div><label for="mb${i}">Building no.</label><input id="mb${i}" data-f="b" type="number" inputmode="numeric" min="1" step="1" value="${r.b??1}"></div>
+  <div><label for="mf${i}">Floor</label><input id="mf${i}" data-f="fl" type="text" value="${r.fl??''}" placeholder="G, 1, 2"></div>
+  <div style="grid-column:span 2"><label for="mfa${i}">Floor area, if less (m²)</label><input id="mfa${i}" data-f="fa" type="number" inputmode="decimal" min="0" step="any" value="${r.fa??''}" placeholder="same as built-up"></div></div>
+ </div>`}
+function drawM(){$('mrows').innerHTML=mrows.map(mrow).join('');calcM()}
+$('mrows').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row)return;const r=mrows[+row.dataset.i],f=e.target.dataset.f;if(!f)return;r[f]=e.target.value;calcM()});
+$('mrows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;mrows.splice(+d.dataset.del,1);if(!mrows.length)mrows.push({b:1,fl:'G',o:0,a:''});drawM()});
+$('madd').addEventListener('click',()=>{const l=mrows[mrows.length-1]||{b:1,fl:'G'};mrows.push({b:l.b,fl:l.fl,o:0,a:'',fa:''});drawM()});
+function calcM(){
+ store.mrows=mrows;save();
+ const km=RB==='kmbr',c=+$('f-cat').value,u=$('f-unit').value,pv=num($('f-plot').value),plot=u==='c'?pv*CENT:pv;
+ const val=i=>{if(km){const m=M6[i];return{cov:m[0],f:m[1],top:m[3]??m[2]??m[1]}}const r=T6[i];return{cov:c?r[2]:r[1],f:c?r[5]:r[3],top:(c?r[6]:r[4])??(c?r[5]:r[3])}};
+ const rows=mrows.map(r=>({b:String(Math.floor(num(r.b))||1),fl:String(r.fl||'').trim()||'G',o:+r.o,a:num(r.a),fa:r.fa===''||r.fa==null?num(r.a):num(r.fa)})).filter(r=>r.a>0||r.fa>0);
+ const out=[],warn=[];
+ if(!rows.length||!plot){$('m-out').innerHTML='<p class="note">Enter the plot area above and at least one line.</p>';return}
+ // coverage: per floor, sum of (area / permissible coverage); max per building; sum of buildings
+ const bl={};rows.forEach(r=>{const v=val(r.o);(bl[r.b]=bl[r.b]||{})[r.fl]=((bl[r.b]||{})[r.fl]||0)+r.a/(v.cov/100)});
+ let need=0;const cl=[];
+ Object.keys(bl).sort().forEach(b=>{const fl=bl[b];const top=Object.keys(fl).reduce((m,k)=>fl[k]>fl[m]?k:m);need+=fl[top];
+  cl.push([`Building ${b}`,`Floors: ${Object.keys(fl).map(k=>`${k} → ${fmt(Math.round(fl[k]*100)/100)} m²`).join(' · ')}. Largest: floor ${top}`,fmt(Math.round(fl[top]*100)/100)+' m²'])});
+ const covOK=need<=plot+1e-9;
+ // weighted FSI
+ const A=rows.reduce((t,r)=>t+r.fa,0),ex=rows.filter(r=>[10,13,14].includes(r.o)),nul=rows.filter(r=>val(r.o).f==null);
+ const byO={};rows.forEach(r=>byO[r.o]=(byO[r.o]||0)+r.fa);
+ let wf=null,wt=null;
+ if(!ex.length&&!nul.length&&A>0){wf=Object.keys(byO).reduce((t,o)=>t+val(+o).f*byO[o],0)/A;wt=Object.keys(byO).reduce((t,o)=>t+val(+o).top*byO[o],0)/A}
+ const pf=A/plot;
+ $('m-wf').textContent=wf==null?'–':wf.toFixed(2);$('m-pf').textContent=pf.toFixed(2);$('m-cov').textContent=covOK?'OK':'Over';$('m-cov').className=covOK?'good':'bad';
+ const fl=Object.keys(byO).map(o=>[T6[o][0],`floor area ${fmt(byO[o])} m² × FSI ${n2(val(+o).f)}`,val(+o).f==null?'–':fmt(Math.round(val(+o).f*byO[o]*100)/100)]);
+ let h='<h3>Weighted FSI · Rule 27(2)(vii)</h3><ul class="list">'+fl.map(([a,b,v])=>`<li><span>${a}<small>${b}</small></span><b>${v}</b></li>`).join('');
+ if(wf!=null){h+=`<li><span>Weighted FSI<small>(f1 × A1 + f2 × A2 + …) ÷ A, A = ${fmt(A)} m² total floor area</small></span><b>${wf.toFixed(2)}</b></li>
+  <li><span>Floor area allowed<small>weighted FSI × plot ${fmt(plot)} m²</small></span><b>${fmt(Math.floor(wf*plot))} m²</b></li>
+  <li><span>Proposed FSI<small>${fmt(A)} ÷ ${fmt(plot)}</small></span><b class="${pf<=wf+1e-9?'good':'bad'}">${pf.toFixed(2)}</b></li>`;
+  if(wt>wf+1e-9)h+=`<li><span>Weighted FSI with additional fee<small>same formula using the highest Table 6 FSI each occupancy can reach with fee (the rule gives the formula for the permissible FSI; using it for the fee FSI is the app's reading, confirm with the ${km?'municipality':'panchayat'})</small></span><b>${wt.toFixed(2)}</b></li>`}
+ h+='</ul>';
+ if(ex.length)warn.push('Rule 27(2)(vii) leaves out Groups G2, I and J, and a multiple occupancy building does not include them (Rule 2(1)(bq)). Work those out on their own in the single-occupancy calculator above.');
+ if(nul.length)warn.push('Table 6 gives no FSI for '+[...new Set(nul.map(r=>T6[r.o][0]))].join(', ')+' here, so the weighted FSI cannot be worked out.');
+ h+='<h3>Coverage · Rule 27(2)(v), (vi)</h3><ul class="list">'+cl.map(([a,b,v])=>`<li><span>${a} needs plot area<small>${b}</small></span><b>${v}</b></li>`).join('')+
+  `<li><span>Plot area needed${Object.keys(bl).length>1?' (buildings added)':''}<small>each floor: area of each occupancy ÷ its permissible coverage, added; the largest floor counts</small></span><b class="${covOK?'good':'bad'}">${fmt(Math.round(need*100)/100)} m²</b></li>
+  <li><span>Actual plot area<small>${covOK?'Coverage satisfied':'Coverage not satisfied: reduce the covered area'}</small></span><b>${fmt(plot)} m²</b></li></ul>`;
+ $('m-out').innerHTML=h+warn.map(w=>`<div class="warn">${w}</div>`).join('');
+}
+const n2=x=>x==null?'–':x;
+var mReady=true;drawM();
 
 /* ---------- FEES ---------- */
 // Schedule II pucca rates, Rs per m² for slabs <=80, 80-150, 150-300, >300
