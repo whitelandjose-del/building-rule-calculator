@@ -483,21 +483,16 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 </section>
 
 <section id="v-updates" hidden>
- <div class="grid">
-  <div class="panel">
-   <h2>Updates</h2>
-   <p class="ref"><span class="rb">KPBR</span> · amendments, circulars, orders and court judgments</p>
-   <div class="presets" id="u-type"><button type="button" data-t="All">All</button><button type="button" data-t="Amendment">Amendment</button><button type="button" data-t="Circular">Circular</button><button type="button" data-t="Order">Order</button><button type="button" data-t="Judgment">Judgment</button></div>
-   <label for="u-top">Topic</label>
-   <select id="u-top"></select>
-   <label for="u-q">Search</label>
-   <input id="u-q" type="search" placeholder="number, rule, word">
-   <p class="note">Every entry is checked against the official document before it is added. Open “Source” to read the original. The list follows the KPBR / KMBR switch.</p>
+ <div class="panel res" aria-live="polite">
+  <h2>Updates</h2>
+  <p class="ref"><span class="rb">KPBR</span> · amendments, circulars, orders and court judgments · <b id="u-count">0</b> entries</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px">
+   <select id="u-type" aria-label="Type"><option value="All">All types</option><option>Amendment</option><option>Circular</option><option>Order</option><option>Judgment</option></select>
+   <select id="u-top" aria-label="Topic"></select>
+   <input id="u-q" type="search" placeholder="Search number, rule, word" aria-label="Search" style="grid-column:1/-1">
   </div>
-  <div class="panel res" aria-live="polite">
-   <div class="kpis"><div class="kpi main"><span>Entries</span><b id="u-count">0</b></div></div>
-   <ul class="list" id="u-out"></ul>
-  </div>
+  <ul class="list" id="u-out" style="margin-top:12px"></ul>
+  <p class="note">Every entry is checked against the official document before it is added. Open “Source” to read the original. The list follows the KPBR / KMBR switch.</p>
  </div>
 </section>
 
@@ -1292,13 +1287,12 @@ const uesc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function loadUpd(){if(!UPD_CSV)return;try{const t=await (await fetch(UPD_CSV,{cache:'no-store'})).text();const rows=csvParse(t);const h=rows.shift().map(x=>x.trim().toLowerCase());
  const got=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()]))).filter(e=>e.verified_by&&e.date&&e.title);
  const seen=new Set(got.map(e=>e.number));UPD=got.concat(USEED.filter(e=>!seen.has(e.number)));calcU();drawUNotes()}catch(e){}}
-$('u-type').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;uType=b.dataset.t;calcU()});
-['u-top','u-q'].forEach(id=>$(id).addEventListener('input',calcU));
+['u-type','u-top','u-q'].forEach(id=>$(id).addEventListener('input',calcU));
 $('u-top').innerHTML='<option value="">All topics</option>'+Object.entries(UTOP).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 const udate=d=>{const x=new Date(d+'T00:00');return isNaN(x)?uesc(d):x.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})};
 const ufor=e=>{const a=(e.applies||'Both').toUpperCase();return a.includes('BOTH')||a.includes(RB.toUpperCase())};
 function calcU(){
- document.querySelectorAll('#u-type [data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===uType)));
+ uType=$('u-type').value;
  const tp=$('u-top').value,q=$('u-q').value.trim().toLowerCase();
  const L=UPD.filter(e=>ufor(e)&&(uType==='All'||e.type===uType)&&(!tp||(e.topics||'').split(',').map(s=>s.trim()).includes(tp))&&(!q||Object.values(e).join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
