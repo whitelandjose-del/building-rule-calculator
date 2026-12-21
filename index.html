@@ -1240,6 +1240,21 @@ calcC();
 const UPD_CSV='';
 const UTOP={parking:'Parking',electric:'Electric lines',sanitation:'Sanitation',fsi:'FSI / coverage',fee:'Fees',exit:'Exits / stairs',height:'Height / yards / lift',noc:'NOC',general:'General'};
 const USEED=[
+ {date:'2026-11-06',type:'Circular',number:'LSGD-DB2/561/2026-LSGD',title:'Notified roads: each local body to publish the list',
+  summary:'LESF (LENSFED) സംസ്ഥാന കമ്മിറ്റിയുടെ നിവേദനത്തെ തുടർന്ന്. പ്ലോട്ടിനു മുന്നിലെ റോഡ് notified road ആണോ എന്ന അവ്യക്തത മൂലം setback-ൽ ആശയക്കുഴപ്പം ഉണ്ടാകുന്നു. അതിനാൽ ഓരോ ഗ്രാമപഞ്ചായത്ത് / മുനിസിപ്പാലിറ്റി / കോർപ്പറേഷനും തങ്ങളുടെ പരിധിയിലെ notified roads-ന്റെ സമഗ്ര പട്ടിക തയ്യാറാക്കി 2 മാസത്തിനകം പ്രസിദ്ധീകരിക്കണം.',
+  rules:'Notified road, front yard / setback',topics:'height,general',applies:'Both',link:'https://go.lsgkerala.gov.in/files/cr20261106_42079.pdf',status:'In force',verified_by:'LSGD circular PDF'},
+ {date:'2026-01-28',type:'Order',number:'G.O.(Rt) No. 226/2026/LSGD',title:'Refund of excess application and permit fees paid at the 10.04.2023 rates',
+  summary:'10.04.2023 മുതലുള്ള ഉയർന്ന നിരക്കിൽ application fee / permit fee അടച്ചവർക്ക് (01.08.2024 മുതൽ നിരക്ക് കുറച്ചിരുന്നു) അധികം അടച്ച തുക തിരികെ കിട്ടാൻ അപേക്ഷിക്കാനുള്ള സമയം 15.02.2026 വരെ നീട്ടി. അർഹമായ refund 28.02.2026-നകം നൽകാൻ സെക്രട്ടറിമാർക്ക് നിർദ്ദേശം.',
+  rules:'Schedules I, II (fees)',topics:'fee',applies:'Both',link:'https://go.lsgkerala.gov.in/files/go20260128_40551.pdf',status:'Deadline over',verified_by:'LSGD order PDF'},
+ {date:'2025-08-03',type:'Circular',number:'LSGD-IB1/64/2025-LSGD',title:'Share building permits of RERA projects with K-RERA',
+  summary:'K-RERA-യിൽ രജിസ്റ്റർ ചെയ്യേണ്ട പദ്ധതികളുടെ (apartments, commercial മുതലായവ) building permit, development permit എന്നിവയുടെ പകർപ്പും 01.05.2017-നു ശേഷം നൽകിയ Occupancy / Development Certificate വിവരങ്ങളും local bodies K-RERA-ക്ക് നൽകണം.',
+  rules:'Permit, occupancy certificate',topics:'general',applies:'Both',link:'https://go.lsgkerala.gov.in/files/cr20250803_39172.pdf',status:'In force',verified_by:'LSGD circular PDF'},
+ {date:'2024-10-19',type:'Circular',number:'ആർഎ1/473/2024-തസ്വഭവ',title:'Pending 2018 regularisation applications go to the 2024 committee',
+  summary:'2018-ലെ അനധികൃത നിർമ്മാണ ക്രമവൽക്കരണ ചട്ടങ്ങൾ പ്രകാരം നൽകി തീർപ്പാകാത്ത അപേക്ഷകൾ, 2018 ചട്ടങ്ങളിലെ വ്യവസ്ഥകൾ പ്രകാരം തന്നെ തീർപ്പാക്കാൻ 2024-ലെ ക്രമവൽക്കരണ ചട്ടങ്ങൾ പ്രകാരമുള്ള കമ്മിറ്റിക്ക് ചുമതല നൽകി.',
+  rules:'Regularisation Rules 2018 / 2024',topics:'general',applies:'KPBR',link:'https://go.lsgkerala.gov.in/files/cr20241019_41190.pdf',status:'In force',verified_by:'LSGD circular PDF'},
+ {date:'2024-10-12',type:'Circular',number:'ആർഎ1/427/2024-തസ്വഭവ',title:'Houses along NH service roads: NHAI access permit not needed for building permit',
+  summary:'ദേശീയപാതയുടെ service road-ന്റെ വശത്ത് താമസാവശ്യത്തിനുള്ള വീടുകൾക്ക് building permit നൽകാൻ NHAI access permit നിർബന്ധമല്ല. കെട്ടിട നിർമ്മാണ ചട്ടങ്ങളിലെയും (ബാധകമായിടത്ത്) നഗരാസൂത്രണ പദ്ധതികളിലെയും വ്യവസ്ഥകൾ പാലിക്കുന്നെങ്കിൽ സമയപരിധിക്കുള്ളിൽ permit നൽകണം.',
+  rules:'Table A row 20 (National Highway)',topics:'noc',applies:'Both',link:'https://go.lsgkerala.gov.in/files/cr20241012_41189.pdf',status:'In force',verified_by:'LSGD circular PDF'},
  {date:'2025-10-29',type:'Amendment',number:'G.O.(P) No. 54/2025/LSGD · S.R.O. No. 1241/2025',title:'Kerala Panchayat Building (Amendment) Rules, 2025',
   summary:'KPBR 2019-ൽ വലിയ മാറ്റങ്ങൾ. Table 6 (Coverage/FSI), Rule 29 (Parking, Tables 9, 10, 10A), Rule 34 (Sanitation, Tables 13–15A), Rule 22(5) Table 2, Rule 26 Table 4 (Yards), Rule 24, Table 17, Rule 42, Rule 5(4) Table A (NOC), Schedules I, II (Fees) എന്നിവ മാറ്റി. 19.03.2025-ലെ G.O.(P) 15/2025 ഇത് supersede ചെയ്യുന്നു. ആപ്പിലെ കണക്കുകൾ ഈ amendment അനുസരിച്ചാണ്.',
   rules:'Rules 5, 22, 24, 26, 27, 29, 34–37, 39, 39A, 42, Schedules I–II',topics:'parking,electric,sanitation,fsi,fee,exit,height,noc,general',applies:'KPBR',link:'https://buildingpermit.lsgkerala.gov.in/Content/Rules/KBR2025.pdf',status:'In force',verified_by:'Gazette'},
@@ -1270,13 +1285,13 @@ function calcU(){
  const L=UPD.filter(e=>ufor(e)&&(uType==='All'||e.type===uType)&&(!tp||(e.topics||'').split(',').map(s=>s.trim()).includes(tp))&&(!q||Object.values(e).join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  $('u-count').textContent=L.length;
- $('u-out').innerHTML=L.length?L.map(e=>`<li class="ucard${/supersed|withdrawn|stayed/i.test(e.status||'')?' old':''}"><span><small>${udate(e.date)} · ${uesc(e.type)} · ${uesc(e.applies||'KPBR & KMBR')}${e.status?` · <b class="${/force|active/i.test(e.status)?'good':'bad'}">${uesc(e.status)}</b>`:''}</small>
+ $('u-out').innerHTML=L.length?L.map(e=>`<li class="ucard${/supersed|withdrawn|stayed|over/i.test(e.status||'')?' old':''}"><span><small>${udate(e.date)} · ${uesc(e.type)} · ${uesc(e.applies||'KPBR & KMBR')}${e.status?` · <b class="${/force|active/i.test(e.status)?'good':'bad'}">${uesc(e.status)}</b>`:''}</small>
   <strong>${uesc(e.title)}</strong><small>${uesc(e.number)}</small><span class="usum">${uesc(e.summary)}</span>
   ${e.rules?`<small>Affects: ${uesc(e.rules)}</small>`:''}<small>${(e.topics||'').split(',').map(s=>s.trim()).filter(s=>UTOP[s]&&s!=='general').map(s=>`<a href="#${s}">${UTOP[s]}</a>`).join(' · ')}${e.link?` · <a href="${uesc(e.link)}" target="_blank" rel="noopener">Source</a>`:''}</small></span></li>`).join(''):'<li><span>Nothing for this filter yet.</span></li>';
 }
 function drawUNotes(){
  Object.keys(UTOP).forEach(t=>{const box=$('un-'+t);if(!box)return;
-  const e=UPD.filter(x=>ufor(x)&&!/supersed|withdrawn/i.test(x.status||'')&&(x.topics||'').split(',').map(s=>s.trim()).includes(t)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  const e=UPD.filter(x=>ufor(x)&&!/supersed|withdrawn|over/i.test(x.status||'')&&(x.topics||'').split(',').map(s=>s.trim()).includes(t)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
   box.innerHTML=e?`<p class="unote">Latest: <b>${uesc(e.type)}</b> ${udate(e.date)} · ${uesc(e.number.split(' · ')[0])} · <a href="#updates">Updates</a></p>`:''})}
 calcU();drawUNotes();loadUpd();
 
