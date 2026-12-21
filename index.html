@@ -106,6 +106,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 details{margin-top:14px}
 table.reft{font-size:13px}
+.ucard>span{display:flex;flex-direction:column;gap:3px}.ucard strong{font-size:16px}.ucard .usum{font-size:15px;line-height:1.5}.ucard.old{opacity:.65}.unote{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0d58a;font-size:14px}
 .cl{margin:0;padding:0;list-style:none}.cl li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cl input{width:22px;height:22px;margin-top:2px;flex:none}.cl label{flex:1;font-weight:600;margin:0}.cl small{display:block;color:var(--mut);font-size:13px;font-weight:400}.cl small.v{color:var(--ink);font-size:14px;font-weight:500}.cl a{font-size:13px;white-space:nowrap;margin-top:2px}.cl li.done label{opacity:.6}
 @media print{header nav,.seg,#v-check>.grid>.panel:first-child,.cl a,footer{display:none!important}}table.reft td,table.reft th{vertical-align:top}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -146,6 +147,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <a href="#noc" id="t-noc">NOC</a>
    <a href="#search" id="t-search">Search</a>
    <a href="#check" id="t-check">Checklist</a>
+   <a href="#updates" id="t-updates">Updates</a>
    <a href="handbook.html">Handbook</a>
   </nav>
  </div>
@@ -155,6 +157,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- PARKING -->
 <section id="v-parking">
+ <div id="un-parking"></div>
  <div class="grid">
   <div class="panel">
    <h2>Off-street parking</h2>
@@ -180,6 +183,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- ELECTRIC -->
 <section id="v-electric" hidden>
+ <div id="un-electric"></div>
  <div class="grid">
   <div class="panel">
    <h2>Clearance from overhead electric lines</h2>
@@ -207,6 +211,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- SANITATION -->
 <section id="v-sanitation" hidden>
+ <div id="un-sanitation"></div>
  <div class="grid">
   <div class="panel">
    <h2>Sanitation facilities</h2>
@@ -243,6 +248,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- FSI -->
 <section id="v-fsi" hidden>
+ <div id="un-fsi"></div>
  <div class="grid">
   <div class="panel">
    <h2>Coverage and FSI</h2>
@@ -298,6 +304,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- FEES -->
 <section id="v-fee" hidden>
+ <div id="un-fee"></div>
  <div class="grid">
   <div class="panel">
    <h2>Permit fee</h2>
@@ -335,6 +342,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- EXITS -->
 <section id="v-exit" hidden>
+ <div id="un-exit"></div>
  <div class="grid">
   <div class="panel">
    <h2>Exits, doors and stairs</h2>
@@ -368,6 +376,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- HEIGHT & LIFT -->
 <section id="v-height" hidden>
+ <div id="un-height"></div>
  <div class="grid">
   <div class="panel">
    <h2>Height, yards and lift</h2>
@@ -423,6 +432,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <!-- NOC -->
 <section id="v-noc" hidden>
+ <div id="un-noc"></div>
  <div class="grid">
   <div class="panel">
    <h2>NOC check</h2>
@@ -468,6 +478,25 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   <div class="panel res" aria-live="polite">
    <div class="kpis"><div class="kpi main"><span>Checked</span><b id="c-count">0</b></div></div>
    <div id="c-out"></div>
+  </div>
+ </div>
+</section>
+
+<section id="v-updates" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Updates</h2>
+   <p class="ref"><span class="rb">KPBR</span> · amendments, circulars, orders and court judgments</p>
+   <div class="presets" id="u-type"><button type="button" data-t="All">All</button><button type="button" data-t="Amendment">Amendment</button><button type="button" data-t="Circular">Circular</button><button type="button" data-t="Order">Order</button><button type="button" data-t="Judgment">Judgment</button></div>
+   <label for="u-top">Topic</label>
+   <select id="u-top"></select>
+   <label for="u-q">Search</label>
+   <input id="u-q" type="search" placeholder="number, rule, word">
+   <p class="note">Every entry is checked against the official document before it is added. Open “Source” to read the original. The list follows the KPBR / KMBR switch.</p>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kpis"><div class="kpi main"><span>Entries</span><b id="u-count">0</b></div></div>
+   <ul class="list" id="u-out"></ul>
   </div>
  </div>
 </section>
@@ -527,7 +556,7 @@ function setRB(v){RB=v;store.rb=v;save();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
 
 /* ---------- tabs ---------- */
-const views=['parking','electric','sanitation','fsi','fee','exit','height','noc','search','check'];
+const views=['parking','electric','sanitation','fsi','fee','exit','height','noc','search','check','updates'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
  views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
 addEventListener('hashchange',route);route();
@@ -1204,7 +1233,54 @@ function calcC(){
  cnt();
 }
 calcC();
-recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN,drawRefs,calcC);
+/* ---------- UPDATES: circulars, judgments, amendments ---------- */
+// Entries also load from a Google Sheet published as CSV (File > Share > Publish to web > CSV).
+// Columns: date, type, number, title, summary, rules, topics, applies, link, status, verified_by
+// Only rows with verified_by filled in are shown.
+const UPD_CSV='';
+const UTOP={parking:'Parking',electric:'Electric lines',sanitation:'Sanitation',fsi:'FSI / coverage',fee:'Fees',exit:'Exits / stairs',height:'Height / yards / lift',noc:'NOC',general:'General'};
+const USEED=[
+ {date:'2025-10-29',type:'Amendment',number:'G.O.(P) No. 54/2025/LSGD · S.R.O. No. 1241/2025',title:'Kerala Panchayat Building (Amendment) Rules, 2025',
+  summary:'KPBR 2019-ൽ വലിയ മാറ്റങ്ങൾ. Table 6 (Coverage/FSI), Rule 29 (Parking, Tables 9, 10, 10A), Rule 34 (Sanitation, Tables 13–15A), Rule 22(5) Table 2, Rule 26 Table 4 (Yards), Rule 24, Table 17, Rule 42, Rule 5(4) Table A (NOC), Schedules I, II (Fees) എന്നിവ മാറ്റി. 19.03.2025-ലെ G.O.(P) 15/2025 ഇത് supersede ചെയ്യുന്നു. ആപ്പിലെ കണക്കുകൾ ഈ amendment അനുസരിച്ചാണ്.',
+  rules:'Rules 5, 22, 24, 26, 27, 29, 34–37, 39, 39A, 42, Schedules I–II',topics:'parking,electric,sanitation,fsi,fee,exit,height,noc,general',applies:'KPBR',link:'https://buildingpermit.lsgkerala.gov.in/Content/Rules/KBR2025.pdf',status:'In force',verified_by:'Gazette'},
+ {date:'2025-10-29',type:'Amendment',number:'G.O.(P) No. 53/2025/LSGD · S.R.O. No. 1240/2025',title:'Kerala Municipality Building (Amendment) Rules, 2025',
+  summary:'KMBR 2019-ൽ KPBR-ന് സമാനമായ മാറ്റങ്ങൾ. Table 6-ൽ ₹5,000, ₹7,500 additional fee FSI, Parking, Sanitation, Yards, NOC Table A, Fees എന്നിവ മാറ്റി. EODB / SSASCI 2025-26 പ്രകാരം industrial, commercial കെട്ടിടങ്ങൾക്ക് കൂടുതൽ സൗകര്യം. 19.03.2025-ലെ G.O.(P) 16/2025 ഇത് supersede ചെയ്യുന്നു.',
+  rules:'Rules 5, 22, 24, 26, 27, 29, 34–37, 39, 39A, 42, Schedules I–II',topics:'parking,electric,sanitation,fsi,fee,exit,height,noc,general',applies:'KMBR',link:'https://buildingpermit.lsgkerala.gov.in/Content/Rules/KBR2025.pdf',status:'In force',verified_by:'Gazette'},
+ {date:'2025-03-19',type:'Amendment',number:'G.O.(P) No. 15/2025/LSGD · S.R.O. No. 298/2025',title:'Kerala Panchayat Building (Amendment) Rules, 2025 (March)',
+  summary:'29.10.2025-ലെ G.O.(P) 54/2025 വഴി supersede ചെയ്തു. ഇപ്പോൾ ബാധകമല്ല.',rules:'',topics:'general',applies:'KPBR',link:'',status:'Superseded',verified_by:'Gazette'},
+ {date:'2025-03-19',type:'Amendment',number:'G.O.(P) No. 16/2025/LSGD · S.R.O. No. 297/2025',title:'Kerala Municipality Building (Amendment) Rules, 2025 (March)',
+  summary:'29.10.2025-ലെ G.O.(P) 53/2025 വഴി supersede ചെയ്തു. ഇപ്പോൾ ബാധകമല്ല.',rules:'',topics:'general',applies:'KMBR',link:'',status:'Superseded',verified_by:'Gazette'}];
+let UPD=USEED.slice(),uType='All';
+function csvParse(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}return rows}
+const uesc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadUpd(){if(!UPD_CSV)return;try{const t=await (await fetch(UPD_CSV,{cache:'no-store'})).text();const rows=csvParse(t);const h=rows.shift().map(x=>x.trim().toLowerCase());
+ const got=rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()]))).filter(e=>e.verified_by&&e.date&&e.title);
+ const seen=new Set(got.map(e=>e.number));UPD=got.concat(USEED.filter(e=>!seen.has(e.number)));calcU();drawUNotes()}catch(e){}}
+$('u-type').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;uType=b.dataset.t;calcU()});
+['u-top','u-q'].forEach(id=>$(id).addEventListener('input',calcU));
+$('u-top').innerHTML='<option value="">All topics</option>'+Object.entries(UTOP).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const udate=d=>{const x=new Date(d+'T00:00');return isNaN(x)?uesc(d):x.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})};
+const ufor=e=>{const a=(e.applies||'Both').toUpperCase();return a.includes('BOTH')||a.includes(RB.toUpperCase())};
+function calcU(){
+ document.querySelectorAll('#u-type [data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===uType)));
+ const tp=$('u-top').value,q=$('u-q').value.trim().toLowerCase();
+ const L=UPD.filter(e=>ufor(e)&&(uType==='All'||e.type===uType)&&(!tp||(e.topics||'').split(',').map(s=>s.trim()).includes(tp))&&(!q||Object.values(e).join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $('u-count').textContent=L.length;
+ $('u-out').innerHTML=L.length?L.map(e=>`<li class="ucard${/supersed|withdrawn|stayed/i.test(e.status||'')?' old':''}"><span><small>${udate(e.date)} · ${uesc(e.type)} · ${uesc(e.applies||'KPBR & KMBR')}${e.status?` · <b class="${/force|active/i.test(e.status)?'good':'bad'}">${uesc(e.status)}</b>`:''}</small>
+  <strong>${uesc(e.title)}</strong><small>${uesc(e.number)}</small><span class="usum">${uesc(e.summary)}</span>
+  ${e.rules?`<small>Affects: ${uesc(e.rules)}</small>`:''}<small>${(e.topics||'').split(',').map(s=>s.trim()).filter(s=>UTOP[s]&&s!=='general').map(s=>`<a href="#${s}">${UTOP[s]}</a>`).join(' · ')}${e.link?` · <a href="${uesc(e.link)}" target="_blank" rel="noopener">Source</a>`:''}</small></span></li>`).join(''):'<li><span>Nothing for this filter yet.</span></li>';
+}
+function drawUNotes(){
+ Object.keys(UTOP).forEach(t=>{const box=$('un-'+t);if(!box)return;
+  const e=UPD.filter(x=>ufor(x)&&!/supersed|withdrawn/i.test(x.status||'')&&(x.topics||'').split(',').map(s=>s.trim()).includes(t)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  box.innerHTML=e?`<p class="unote">Latest: <b>${uesc(e.type)}</b> ${udate(e.date)} · ${uesc(e.number.split(' · ')[0])} · <a href="#updates">Updates</a></p>`:''})}
+calcU();drawUNotes();loadUpd();
+
+recalc.push(calcF,calcS,calcFe,calcH,calcQ,calcN,drawRefs,calcC,calcU,drawUNotes);
 setRB(RB);
 }
 </script>
