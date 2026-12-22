@@ -11,6 +11,10 @@ A quick-check tool: confirm against the gazette before submitting drawings.
 
 Live app: https://whitelandjose-del.github.io/building-rule-calculator/
 
+## Q & A tab
+`qa.js` holds the prepared answers (Malayalam and English question, answer, rule number) and the small matcher that finds the closest ones on the phone. No server, no AI, no running cost.
+To add an answer, copy an entry in `qa.js`, check it against the gazette, update `QA_CHECKED`, and bump `CACHE` in `sw.js`.
+
 ## Who uses the app
 On first open the app asks for name, mobile, email, place and profession (once per device) and records one "opened" row per day.
 Both go to a Google Sheet through the Apps Script web app in `tracking/apps-script.gs`. Paste its `/exec` URL into `TRACK_URL` in `index.html`; empty switches it off.

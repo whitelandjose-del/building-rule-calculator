@@ -59,3 +59,8 @@ A1 65,3,4,6; A2 65,2.5,4,-; B<=HSS 40,2.5,3,-; B others 50,2.5,3,-; C 50,2.5,3.5
 KMBR J 65,3,4,- (WebFetch). R27 IT parks FSI 7/70%; (viii) commercial zones 70%/7 — same as KPBR.
 KMBR R29 parking (pdf p44-): Tables 9,10,10A identical to KPBR values (WebFetch check).
 KMBR R34 (pdf p53-59): Tables 13,14,15,15A identical to KPBR; 34(2)(i) excludes A1 and stand-alone toilet blocks; 34(3) list: civil stations, municipal/taluk/village offices, govt/municipality offices, hospitals >1000 sqm BUA, bus/rail/air/water terminals, fuel stations.
+
+== Q & A tab (qa.js), checked 22 Dec 2026 ==
+Sources: KPBR 2019 compiled to 19.03.2025 (KPBR2025_0.pdf), G.O.(P) 54/2025; KMBR 2019 with S.R.O. 639/2020 (2019_kmbr.pdf), G.O.(P) 53/2025.
+Not read: KMBR 2021 amendment, so KMBR Rules 12-14 time limits carry a note. Entries with p:1 were read only in KPBR.
+R8(xiii) (Cat II panchayat house up to 100 sqm, permit exemption) was removed by G.O.(P) 54/2025; the nil fee in Schedule II note 6 remains.
