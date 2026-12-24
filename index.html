@@ -147,7 +147,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <a href="#electric" id="t-electric">Electric</a>
    <a href="#sanitation" id="t-sanitation">Sanitation</a>
    <a href="#fsi" id="t-fsi">FSI</a>
-   <a href="#project" id="t-project">Project</a>
+   <a href="#project" id="t-project">Yards</a>
    <a href="#fee" id="t-fee">Fees</a>
    <a href="#exit" id="t-exit">Exits</a>
    <a href="#height" id="t-height">Height</a>
@@ -267,7 +267,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 <!-- FSI -->
 <section id="v-fsi" hidden>
  <div id="un-fsi"></div>
- <div class="warn" style="background:light-dark(#eef4ff,#1b2a44);color:inherit;border-color:#1d4fa3"><b>More than one block, or more than one occupancy, in the plot?</b> Use the <a href="#project">Project tab</a>: enter each block (A, B, C…) floor by floor. It works out coverage block by block (Rule 27(2)(v), (vi)) and the weighted FSI for all blocks together (Rule 27(2)(vii)), counting existing buildings to be retained too (Rule 3(1)(e), 2025).</div>
+ <p class="note" style="margin-top:0">Several blocks or occupancies in the plot? <button type="button" class="ghost" onclick="document.getElementById('fsi-multi').scrollIntoView({behavior:'smooth'})" style="padding:4px 12px;margin-inline-start:6px">Weighted FSI and coverage ↓</button></p>
  <div class="grid">
   <div class="panel">
    <h2>Coverage and FSI</h2>
@@ -300,14 +300,11 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note">FSI = total floor area of all floors ÷ plot area. Coverage = built-up area at ground level ÷ plot area. Commercial buildings in commercial, TOD and CBD zones of town planning schemes that set no FSI or coverage get coverage 70% and FSI 7, with fees as the scheme decides (Rule 27(2)(viii)). Yards and other rules often limit the building before FSI does.</p>
   </div>
  </div>
- <p class="note" style="margin-top:18px">More than one occupancy or block? Use the <a href="#project">Project</a> tab for weighted FSI and coverage, floor by floor.</p>
- <div id="ref-fsi"></div>
-</section>
-
-<section id="v-project" hidden>
+ <p class="note" style="margin-top:18px">More than one block, or more than one occupancy, in the plot? Use the part below: it gives coverage block by block (Rule 27(2)(v), (vi)) and the weighted FSI of all blocks together (Rule 27(2)(vii)).</p>
+ <div id="fsi-multi" style="margin-top:12px">
  <div class="grid">
   <div class="panel">
-   <h2>Project: blocks, floors and occupancies</h2>
+   <h2>Several blocks or occupancies: weighted FSI and coverage</h2>
    <p class="ref"><span class="rb">KPBR</span> 2019 · Rules 3(1)(e); 25(1) Notes (ii), (v); 27(2)(v)–(vii); 32; 67 (2025 amendments included)</p>
    <label for="pj-plot">Plot area (m²)</label>
    <input id="pj-plot" type="number" inputmode="decimal" min="0" step="any" value="1000">
@@ -328,6 +325,12 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <div id="pj-out"></div>
   </div>
  </div>
+ </div>
+ <div id="ref-fsi"></div>
+</section>
+
+<section id="v-project" hidden>
+ <p class="note" style="margin-top:0">Weighted FSI and coverage for several blocks or occupancies are in the <a href="#fsi">FSI tab</a> (second part).</p>
  <div class="grid" style="margin-top:22px">
   <div class="panel">
    <h2>Mandatory yards: 50% rules</h2>
@@ -1657,7 +1660,7 @@ $('k-top').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 
 /* ---------- PRINT ALL: every calculation on one printout ---------- */
 function printAll(){
- const tabs=[['parking','Parking'],['electric','Electric line clearance'],['sanitation','Sanitation'],['fsi','Coverage and FSI'],['project','Project: weighted FSI, coverage, yards'],['fee','Permit fee'],['exit','Exits and stairs'],['height','Height, yards and lift'],['green','Rainwater, solar and trees'],['noc','NOC'],['check','Checklist']];
+ const tabs=[['parking','Parking'],['electric','Electric line clearance'],['sanitation','Sanitation'],['fsi','Coverage and FSI'],['project','Project: yards'],['fee','Permit fee'],['exit','Exits and stairs'],['height','Height, yards and lift'],['green','Rainwater, solar and trees'],['noc','NOC'],['check','Checklist']];
  let h=`<div class="pa-head"><img src="logo.png" alt="" width="48" height="48"><div><b>Building Rule calculator · ${RB.toUpperCase()} 2019 as amended in 2025</b><br>LENSFED Building Rule Sub Committee · printed ${new Date().toLocaleString('en-IN')}</div></div>`;
  tabs.forEach(([t,n])=>{const sec=$('v-'+t);if(!sec)return;
   const cl=sec.cloneNode(true);cl.removeAttribute('id');cl.hidden=false;
