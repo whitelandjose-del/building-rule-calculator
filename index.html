@@ -267,6 +267,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 <!-- FSI -->
 <section id="v-fsi" hidden>
  <div id="un-fsi"></div>
+ <div class="warn" style="background:light-dark(#eef4ff,#1b2a44);color:inherit;border-color:#1d4fa3"><b>More than one block, or more than one occupancy, in the plot?</b> Use the <a href="#project">Project tab</a>: enter each block (A, B, C…) floor by floor. It works out coverage block by block (Rule 27(2)(v), (vi)) and the weighted FSI for all blocks together (Rule 27(2)(vii)), counting existing buildings to be retained too (Rule 3(1)(e), 2025).</div>
  <div class="grid">
   <div class="panel">
    <h2>Coverage and FSI</h2>
@@ -307,12 +308,13 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
  <div class="grid">
   <div class="panel">
    <h2>Project: blocks, floors and occupancies</h2>
-   <p class="ref"><span class="rb">KPBR</span> 2019 · Rules 25(1) Notes (ii), (v); 27(2)(v)–(vii); 32; 67 (2025 amendments included)</p>
+   <p class="ref"><span class="rb">KPBR</span> 2019 · Rules 3(1)(e); 25(1) Notes (ii), (v); 27(2)(v)–(vii); 32; 67 (2025 amendments included)</p>
    <label for="pj-plot">Plot area (m²)</label>
    <input id="pj-plot" type="number" inputmode="decimal" min="0" step="any" value="1000">
    <div id="pj-cat-box"><label for="pj-cat">Panchayat category</label>
    <select id="pj-cat"><option value="0">Category 1</option><option value="1">Category 2</option></select></div>
    <p class="note">One line for each occupancy on each floor of each block. <b>Kind</b>: Regular; Mezzanine (give the floor it sits in); Incidental (a minor use counted with the block's main occupancy, Rule 25(1) Note (v)); Accessory (car shed, toilet, watch cabin and the like, Rule 67). Leave out storeys fully below ground for coverage.</p>
+   <p class="note"><b>Several blocks:</b> give each block its own letter (A, B, C…) and enter its floors. Include existing buildings that will be retained: for FSI, coverage, parking and access width, all buildings existing to be retained and proposed in the plot are taken into account (Rule 3(1)(e), inserted in 2025).</p>
    <div id="pjrows"></div>
    <button class="ghost" id="pjadd" type="button" style="margin-top:12px">Add line</button>
    <button class="ghost" type="button" data-printall style="margin-top:12px">Print all calculations</button>
@@ -1122,12 +1124,12 @@ function calcPJ(){
  if(multi&&ex.length)W.push('G2, I and J are left out of Rule 27(2)(vii) and of a multiple occupancy building (Rule 2(1)(bq)). Check them on their own.');
  if(nul.length)W.push('Table 6 gives no FSI for '+nul.map(o=>T6[o][0]).join(', ')+'.');
  // 2. coverage: per block, per floor; mezzanine is inside its storey so not added
- let need=0;const cl=[];
+ let need=0,bigA=0;const cl=[];
  blocks.forEach(b=>{const fl={};rows.filter(r=>r.b===b&&r.k!=='M').forEach(r=>{fl[r.fl]=(fl[r.fl]||0)+r.a/(val(eff(r)).cov/100)});
-  const ks=Object.keys(fl);if(!ks.length)return;const top=ks.reduce((m,k)=>fl[k]>fl[m]?k:m);need+=fl[top];
+  const ks=Object.keys(fl);if(!ks.length)return;const top=ks.reduce((m,k)=>fl[k]>fl[m]?k:m);need+=fl[top];const ba={};rows.filter(r=>r.b===b&&r.k!=='M').forEach(r=>ba[r.fl]=(ba[r.fl]||0)+r.a);bigA+=Math.max(...Object.values(ba));
   cl.push(`<tr><td>${b}</td><td>${ks.map(k=>`${k}: ${r2(fl[k])}`).join('<br>')}</td><td>${top}</td><td><b>${r2(fl[top])}</b></td></tr>`)});
  const covOK=need<=plot+1e-9;
- h+=`<h3>2. Coverage · Rule 27(2)(v), (vi)</h3><p class="note" style="margin-top:0">Each floor: built-up area of each occupancy ÷ its permissible coverage, added. The largest floor of a block counts; blocks are added.</p><div class="scroll"><table class="reft"><thead><tr><th>Block</th><th>Plot area needed, by floor (m²)</th><th>Largest</th><th>Needed</th></tr></thead><tbody>${cl.join('')}<tr><td colspan="3"><b>Plot area needed</b> (actual ${r2(plot)} m²)</td><td><b class="${covOK?'good':'bad'}">${r2(need)}</b></td></tr></tbody></table></div>`;
+ h+=`<h3>2. Coverage · Rule 27(2)(v), (vi)</h3><p class="note" style="margin-top:0">Each floor: built-up area of each occupancy ÷ its permissible coverage, added. The largest floor of a block counts; blocks are added.</p><div class="scroll"><table class="reft"><thead><tr><th>Block</th><th>Plot area needed, by floor (m²)</th><th>Largest</th><th>Needed</th></tr></thead><tbody>${cl.join('')}<tr><td colspan="3"><b>Plot area needed</b> (actual ${r2(plot)} m²)</td><td><b class="${covOK?'good':'bad'}">${r2(need)}</b></td></tr></tbody></table></div><ul class="list"><li><span>Area covered<small>largest floor of each block, added: ${r2(bigA)} m² ÷ plot ${r2(plot)} m² (for information; the check above is the rule's test)</small></span><b>${(bigA/plot*100).toFixed(1)}%</b></li></ul>`;
  // 3. incidental, mezzanine, accessory checks
  const L=[];
  blocks.forEach(b=>{const tot=rows.filter(r=>r.b===b&&r.k!=='A').reduce((t,r)=>t+r.fa,0),inc=rows.filter(r=>r.b===b&&r.k==='I').reduce((t,r)=>t+r.fa,0);
