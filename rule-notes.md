@@ -64,3 +64,17 @@ KMBR R34 (pdf p53-59): Tables 13,14,15,15A identical to KPBR; 34(2)(i) excludes 
 Sources: KPBR 2019 compiled to 19.03.2025 (KPBR2025_0.pdf), G.O.(P) 54/2025; KMBR 2019 with S.R.O. 639/2020 (2019_kmbr.pdf), G.O.(P) 53/2025.
 Not read: KMBR 2021 amendment, so KMBR Rules 12-14 time limits carry a note. Entries with p:1 were read only in KPBR.
 R8(xiii) (Cat II panchayat house up to 100 sqm, permit exemption) was removed by G.O.(P) 54/2025; the nil fee in Schedule II note 6 remains.
+
+== August 2026 amendments (read in the gazette, 24-25 Dec 2026) ==
+KPBR G.O.(P) 36/2026/LSGD, S.R.O. 682/2026, Gazette Extraordinary No. 2219, 04.08.2026; KMBR G.O.(P) 37/2026/LSGD, S.R.O. 683/2026, No. 2220. Same text; in force at once.
+R26(4), after the note, first proviso: "for single family residential buildings in plots abutting un-notified road with width less than 6 meters, the front yard shall not be less than 2 meters". Second proviso: "any one yard other than front yard of a building referred in column (2) and (3) in Table 4 can be reduced upto 50 centimeters if there is no opening on that side".
+R33 proviso: "in the case of air conditioned rooms it shall not be less than 2.4 metres".
+Open points: which buildings the second proviso covers (column (2) is occupancy, column (3) the front yard average); "upto 50" read as "to" or "by"; whether the Table 4 front average still applies with the 2 m front yard. The 2025 50 cm proviso (rows 1, 2 up to 10 m) was not omitted.
+
+== Access width, Rule 28 (Tables 7, 8, 8A substituted 2025; KBR2025.pdf p42-44 KMBR, p45-47 KPBR, identical) ==
+A1: single unit <=300 no minimum; multiple units <=300 1.2; <=600 2; <=1000 3; <=4000 3.6; <=8000 5; <=18000 6; <=24000 7; above 8.
+A2: 300 2.4; 1000 3; 4000 3.6; 8000 5; 18000 6; above 8. B,C,D,E,F: 300 1.2; 1000 3; 1500 3.6; 6000 5; 12000 6; 18000 7; above 8. D1: 3000 3; above 5.
+G1,G2: 300 3; 1500 3.6; 6000 5; above 6. G3: 250 1.2; 750 3; above 5. H: 500 3.6; 1500 5; above 7. I 7. J 12.
+Provisos: 3 m motorable where off-street parking is required; the old fourth proviso (A1 <=8 units 2.4 m) was omitted from R28 but stays as R29(4)(i). Tolerance 20 cm on short stretches (not high-rise). High-rise 5 m or more (R81(5)). R28(2),(3) strictest occupancy on total floor area. R50(3) small plots exempt.
+LPG white category storage 6 m is a 2021 KPBR proviso; the KMBR 2021 amendment was not available, so the app shows it for KPBR only.
+App reading: in mixed use the "single unit, no minimum" relief is not used.
