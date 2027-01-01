@@ -18,3 +18,6 @@ To add an answer, copy an entry in `qa.js`, check it against the gazette, update
 ## Who uses the app
 On first open the app asks for name, mobile, email, place and profession (once per device) and records one "opened" row per day.
 Both go to a Google Sheet through the Apps Script web app in `tracking/apps-script.gs`. Paste its `/exec` URL into `TRACK_URL` in `index.html`; empty switches it off.
+
+`zones.js` and `zones/<id>.json` hold the "Zones" tab: Master Plan status of all 93 municipalities and corporations, and the zoning tables of the plans that could be read (sources are in `zones.js`).
+To add a plan, add an entry to `ZN_P` in `zones.js`, put its table in `zones/<id>.json` in the same shape, and bump `CACHE` in `sw.js`.

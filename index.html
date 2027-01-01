@@ -107,6 +107,9 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 details{margin-top:14px}
 #k-top[hidden]{display:none}.qa .act a,.k-ask{color:light-dark(#1d4fa3,#8fb4ff)}.qa{margin:0;border-top:1px solid var(--line)}.qa summary{display:block;padding:12px 0;line-height:1.45}.qa summary::before{content:"+";float:right;margin-left:12px;font-weight:700;color:var(--red)}.qa[open] summary::before{content:"–"}.qa summary small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.qa p{margin:0 0 10px;line-height:1.6;overflow-wrap:anywhere}.qa .act{display:flex;flex-wrap:wrap;gap:4px 18px;padding-bottom:8px}.qa .act a,.k-ask{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 table.reft{font-size:13px}
+.zk{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--ok)}.zk.a{background:light-dark(#c77700,#f0b04a)}.zk.b{background:var(--red)}.zk.x{background:var(--mut)}
+.zl{font-weight:700;font-size:14px;margin:14px 0 4px}.zu{margin:0;padding:0 0 0 30px;font-size:15px}.zu li{padding:3px 0}.zc{font-weight:600;font-size:14px;margin:16px 0 0;padding:8px 10px;border-radius:8px;background:var(--blue2)}
+.zs b{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;background:#0b7a3e}.zs.d b{background:#9a5b00}.zs.o b{background:#5a6680}.zs{margin:14px 0 0}#z-list{margin-top:22px}#v-zones a{color:light-dark(#1d4fa3,#8fb4ff)}mark{background:light-dark(#ffe58a,#6b5300);color:inherit;border-radius:3px}
 .form-doc{font-family:Georgia,serif;font-size:14px;line-height:1.55;background:#fff;color:#111;border:1px solid #ccc;border-radius:8px;padding:16px}.form-doc h3{text-align:center;margin:4px 0;font-size:15px}.form-doc .c{text-align:center;margin:0}.form-doc .sg{display:flex;justify-content:space-between;gap:16px;margin-top:28px}.form-doc ol{padding-left:22px}.form-doc .fl{border-bottom:1px dotted #555;min-width:120px;display:inline-block}
 @media print{body.pf>*:not(#printall){display:none!important}body.pf #printall{display:block}body.pf .form-doc{border:0;font-size:12.5pt}}
 #printall{display:none}.pa-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}.pa-sec{break-inside:auto;border-top:2px solid #1d4fa3;margin-top:10px;padding-top:6px}.pa-sec h2{font-size:17px;margin:4px 0}.pa-sec .panel{box-shadow:none;border:0;padding:4px 0;background:none}.pa-sec .grid{display:block}.pa-v{font-weight:600}
@@ -153,6 +156,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <a href="#exit" id="t-exit">Exits</a>
    <a href="#height" id="t-height">Height</a>
    <a href="#green" id="t-green">Green</a>
+   <a href="#zones" id="t-zones">Zones</a>
    <a href="#noc" id="t-noc">NOC</a>
    <a href="#search" id="t-search">Search</a>
    <a href="#check" id="t-check">Checklist</a>
@@ -594,6 +598,28 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
  </div>
 </section>
 
+<section id="v-zones" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>Master Plan zones</h2>
+   <p class="ref">Municipalities and corporations · <span id="z-cov"></span></p>
+   <label for="z-lb">Municipality / Corporation</label>
+   <select id="z-lb"></select>
+   <div id="z-st"></div>
+  </div>
+  <div class="panel res" id="z-gen"></div>
+ </div>
+ <div class="panel" id="z-list" hidden>
+  <h2 id="z-h"></h2>
+  <p class="ref" id="z-src"></p>
+  <label for="z-q">എന്ത് പണിയാനാണ്? <span lang="en">(search in English: shop, hospital, godown)</span></label>
+  <input id="z-q" type="search" autocomplete="off" enterkeyhint="search">
+  <div class="presets" id="z-chips"></div>
+  <p class="note" id="z-info" aria-live="polite"></p>
+  <div id="z-out"></div>
+ </div>
+</section>
+
 <section id="v-noc" hidden>
  <div id="un-noc"></div>
  <div class="grid">
@@ -813,6 +839,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 </footer>
 
 <script src="qa.js"></script>
+<script src="zones.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -832,7 +859,7 @@ function setRB(v){RB=v;store.rb=v;save();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
 
 /* ---------- tabs ---------- */
-const views=['ask','parking','electric','sanitation','fsi','project','access','fee','exit','height','green','noc','search','check','forms','updates','links'];
+const views=['ask','parking','electric','sanitation','fsi','project','access','fee','exit','height','green','zones','noc','search','check','forms','updates','links'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
  views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
 addEventListener('hashchange',route);route();
@@ -1805,7 +1832,7 @@ function drawUNotes(){
 calcU();drawUNotes();loadUpd();
 
 /* ---------- Q & A: prepared answers from qa.js, matched on the phone (no server, no AI) ---------- */
-const QTAB={parking:'Parking',electric:'Electric',sanitation:'Sanitation',fsi:'FSI',project:'Yards',access:'Access',fee:'Fees',exit:'Exits',height:'Height',green:'Green',noc:'NOC',search:'Search',check:'Checklist',forms:'Forms',updates:'Updates',links:'Contacts'};
+const QTAB={parking:'Parking',electric:'Electric',sanitation:'Sanitation',fsi:'FSI',project:'Yards',access:'Access',fee:'Fees',exit:'Exits',height:'Height',green:'Green',zones:'Zones',noc:'NOC',search:'Search',check:'Checklist',forms:'Forms',updates:'Updates',links:'Contacts'};
 let kTopic='';
 const kwa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 function kItem(e,open){
@@ -1873,6 +1900,62 @@ const LB_GP='Chemmaruthy|Thiruvananthapuram;Edava|Thiruvananthapuram;Elakamon|Th
 function drawLB(){const k=RB==='kmbr';
  const o=k?LB_UL.split(';').map(x=>{const[a,t,d]=x.split('|');return`${a} ${t==='C'?'Municipal Corporation':'Municipality'}, ${d}`}):LB_GP.split(';').map(x=>{const[a,d]=x.split('|');return`${a} Grama Panchayat, ${d}`});
  $('lb-dl').innerHTML=o.map(v=>`<option value="${v}">`).join('')}
+/* ---------- ZONES: Master Plan zones (data in zones.js and zones/<id>.json) ---------- */
+const znS={};for(const k in ZN_S)ZN_S[k].split('|').forEach(n=>znS[n]=k);
+const znP={};for(const k in ZN_P)ZN_P[k].lb.split('|').forEach(n=>znP[n]=k);
+const znC={},znL=LB_UL.split(';').map(x=>x.split('|')),znNm=n=>n==='koyilandy'?'Koyilandy':n==='Palai'?'Pala':n;
+const ZN_ST={s:['Sanctioned','അനുമതി ലഭിച്ച (sanctioned) Master Plan ഉണ്ട്.'],d:['Draft published','കരട് (draft) പ്രസിദ്ധീകരിച്ചു. Sanction ആയിട്ടില്ല.'],o:['In preparation','Master Plan തയ്യാറാക്കിക്കൊണ്ടിരിക്കുന്നു. Zone രേഖ ആയിട്ടില്ല.']};
+const ZN_V={final:'',pre:'Plan sanctioned ആണ്. എന്നാൽ താഴെയുള്ള zone വിവരം sanction-ന് മുമ്പുള്ള draft / report-ൽ നിന്നാണ്. അന്തിമ രേഖയിൽ മാറ്റം ഉണ്ടാകാം.',var:'നിലവിലുള്ള sanctioned plan അല്ല താഴെയുള്ളത്: അതിൽ വരുത്താൻ നിർദ്ദേശിച്ച മാറ്റങ്ങളുടെ draft (variation) ആണ്. ഇപ്പോൾ ബാധകമായ വ്യവസ്ഥ Secretary-യുടെ office-ൽ ഉറപ്പാക്കുക.',draft:'ഇത് draft ആണ്, sanction ആയിട്ടില്ല. അന്തിമ plan-ൽ മാറ്റം വരാം.'};
+const zlink=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+let znSeq=0;
+$('z-cov').textContent=`${Object.keys(znP).length} of ${znL.length} with zone tables`;
+$('z-lb').innerHTML='<option value="">തിരഞ്ഞെടുക്കുക / Select</option>'+[...new Set(znL.map(x=>x[2]))].map(d=>`<optgroup label="${d}">`+znL.filter(x=>x[2]===d).sort((a,b)=>(a[1]<b[1]?-1:a[1]>b[1]?1:a[0].localeCompare(b[0]))).map(x=>`<option value="${x[0]}">${znNm(x[0])}${x[1]==='C'?' Corporation':''}${znP[x[0]]?' · zones':''}</option>`).join('')+'</optgroup>').join('');
+$('z-chips').innerHTML=ZN_Q.map((q,i)=>`<button type="button" data-zq="${i}" aria-pressed="false">${q[0]}</button>`).join('');
+$('z-gen').innerHTML=`<h3 style="margin-top:0">വായിക്കേണ്ട വിധം</h3>
+ <ul class="list lay"><li><b><i class="zk p"></i>Permitted</b><small>Secretary-ക്ക് നേരിട്ട് അനുവദിക്കാം.</small></li>
+ <li><b><i class="zk a"></i>Restricted 1</b><small>Secretary-ക്ക് Town Planner-ന്റെ concurrence വേണം (Kochi: Senior Town Planner).</small></li>
+ <li><b><i class="zk b"></i>Restricted 2</b><small>Chief Town Planner-ന്റെ concurrence വേണം.</small></li>
+ <li><b><i class="zk x"></i>പട്ടികയിൽ ഇല്ലാത്തവ</b><small>പൊതുവേ prohibited. സമാന സ്വഭാവമുള്ള ഉപയോഗം Town Planner-ന്റെ concurrence-ഓടെ പരിഗണിക്കാൻ മിക്ക plan-കളിലും വ്യവസ്ഥയുണ്ട്.</small></li></ul>
+ <p class="warn">നിങ്ങളുടെ plot ഏത് zone-ൽ ആണെന്ന് ഈ app പറയില്ല. Survey number വെച്ച് municipality / corporation office-ലെ Proposed Land Use map നോക്കി ഉറപ്പാക്കുക. Zone അനുകൂലമായാലും KMBR, CRZ, paddy land നിയമങ്ങൾ വേറെ ബാധകമാണ്.</p>`;
+const znXR=/^all\b.*\b(uses|restricted|permitted)\b.*\bzones?\b/i;
+function znMark(t,re){return re?uesc(t).replace(re,m=>`<mark>${m}</mark>`):uesc(t)}
+function znUses(b,p,re,only){return[['p','Permitted'],['a',p.one?'Restricted':'Restricted 1'],['b','Restricted 2']].map(([k,l])=>{const L=(b[k]||[]).filter(t=>!only||re.test(t)||znXR.test(t));return L.length?`<p class="zl"><i class="zk ${k}"></i>${l}</p><ul class="zu ${k}">${L.map(t=>`<li>${znMark(t,re&&new RegExp(re.source,'gi'))}</li>`).join('')}</ul>`:''}).join('')}
+const znNotes=z=>(z.i||[]).flatMap(t=>t.split(/ (?=\(?(?:\d{1,2}|[ivx]{1,4})[.)] [A-Z])/)).map(t=>`<p class="note">${uesc(t)}</p>`).join('');
+function znZone(z,p,re){
+ const hit=b=>['p','a','b'].some(k=>(b[k]||[]).some(t=>re.test(t)||znXR.test(t))),bl=re?(z.b||[]).filter(hit):z.b||[];
+ const note=(z.i||[]).join(' '),inNote=re&&!bl.length&&(re.test(note)||re.test(z.t));
+ if(re&&!bl.length&&!inNote)return'';
+ return `<details class="qa zn"${re?' open':''}><summary>${uesc(z.t)}<small>${uesc(z.n)}</small></summary>${re&&!inNote?'':znNotes(z)}${bl.map(b=>(b.c?`<p class="zc">${uesc(b.c)}</p>`:'')+znUses(b,p,re,!!re)).join('')}</details>`}
+function znDraw(){
+ const n=$('z-lb').value,id=znP[n],D=znC[id];if(!D)return;
+ const p=ZN_P[id],q=$('z-q').value.trim(),cb=document.querySelector('#z-chips [aria-pressed=true]');
+ const w=q.toLowerCase().split(/[\s,]+/).filter(x=>x.length>2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/s$/,''));
+ const re=cb?new RegExp(ZN_Q[cb.dataset.zq][1],'i'):w.length?new RegExp(w.join('|'),'i'):null;
+ const H=D.z.map(z=>znZone(z,p,re)).filter(Boolean);
+ $('z-info').textContent=re?(H.length?`${H.length} zones. Floor area പരിധിയും road width വ്യവസ്ഥയും ശ്രദ്ധിക്കുക. മറ്റൊരു zone-ലെ uses അനുവദിക്കുന്ന zone-കളും (ഉദാ: Mixed zone) ഇതിൽ കാണിക്കുന്നു.`:'ഈ വാക്ക് ഈ plan-ന്റെ പട്ടികയിൽ ഇല്ല. മറ്റൊരു English വാക്ക് നോക്കുക.'):`${D.z.length} zones. വിശദമായി കാണാൻ zone-ൽ തൊടുക.`;
+ $('z-out').innerHTML=H.join('')}
+function calcZ(){
+ const n=$('z-lb').value,id=znP[n],p=ZN_P[id],s=ZN_ST[znS[n]],seq=++znSeq;store.zn=n;save();
+ $('z-list').hidden=!p;
+ if(!n){$('z-st').innerHTML=`<p class="note">Status: LSGD Planning ${zlink(ZN_LIST,'list as on '+ZN_DATE)}. Zone വിവരം ഔദ്യോഗിക രേഖകളിൽ നിന്ന് അതേപടി എടുത്തത് (${ZN_READ}).</p>`;return}
+ const u=ZN_U[n]||ZN_ALL;
+ $('z-st').innerHTML=`<p class="zs ${znS[n]}"><b>${s[0]}</b></p><p class="note">${s[1]} <span class="zd">(${zlink(ZN_LIST,'LSGD list, '+ZN_DATE)})</span></p>`
+ +(n==='Kochi'?'<p class="note">Central City Kochi Structure Plan-ഉം Kochi Corporation ഉൾക്കൊള്ളുന്നു.</p>':'')
+ +(p?`${p.t?`<p class="note"><b>${p.t}</b></p>`:''}<p class="note"><b>Order:</b> ${uesc(p.o)}</p>${ZN_V[p.v]?`<p class="warn">${ZN_V[p.v]}</p>`:''}
+  <h3>റോഡരികിലെ ഇളവ്</h3><div class="scroll"><table><tr><th>Road</th><th>Depth</th></tr>${p.r.map(r=>`<tr><td>${uesc(r[0])}</td><td>${uesc(r[1])}</td></tr>`).join('')}</table></div><p class="note">Land up to this depth on both sides: ${uesc(p.rt)}.</p>${p.x?`<p class="note"><b>Also check:</b> ${uesc(p.x)}</p>`:''}`
+  :znS[n]==='o'?'':`<p class="warn">ഈ plan-ന്റെ zone പട്ടിക ഈ app-ൽ ഇല്ല: വായിക്കാവുന്ന ഔദ്യോഗിക രേഖ online കിട്ടിയില്ല. Municipality / corporation office-ൽ നിന്ന് zoning regulation വാങ്ങി നോക്കുക.</p>`)
+ +`<p class="note">${zlink(u,u===ZN_ALL?'LSGD Master Plan page':'Official plan page')}${p&&p.f?' · '+zlink(p.f,'Document (PDF)'):''}</p>`;
+ if(!p)return;
+ $('z-h').textContent=p.t||`${znNm(n)}: zones`;$('z-src').textContent='Source: '+p.d+'. Words as in the document; the bullets are ours.';
+ if(znC[id]){znDraw();return}
+ $('z-out').innerHTML='';$('z-info').textContent='Loading…';
+ fetch(`zones/${id}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!d.z)throw 0;znC[id]=d;if(seq===znSeq)znDraw()}).catch(()=>{if(seq===znSeq)$('z-info').textContent='Zone വിവരം തുറക്കാനായില്ല. Internet ഉണ്ടോ എന്ന് നോക്കി വീണ്ടും തിരഞ്ഞെടുക്കുക.'})}
+$('z-lb').addEventListener('change',()=>{$('z-q').value='';document.querySelectorAll('#z-chips button').forEach(b=>b.setAttribute('aria-pressed','false'));calcZ()});
+$('z-q').addEventListener('input',()=>{document.querySelectorAll('#z-chips button').forEach(b=>b.setAttribute('aria-pressed','false'));znDraw()});
+$('z-chips').addEventListener('click',e=>{const b=e.target.closest('[data-zq]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';document.querySelectorAll('#z-chips button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');$('z-q').value='';znDraw()});
+if(znS[store.zn])$('z-lb').value=store.zn;
+let znOn=false;const znGo=()=>{if(location.hash==='#zones'&&!znOn){znOn=true;calcZ()}};addEventListener('hashchange',znGo);znGo();
+
 store.fm=store.fm||{};
 function fv(k){return uesc((store.fm[k]||'').trim())}
 function fl(k,w){const v=fv(k);return v?`<b>${v}</b>`:`<span class="fl" style="min-width:${w||140}px">&nbsp;</span>`}
