@@ -117,6 +117,7 @@ table.reft{font-size:13px}
 #c-full{position:absolute;right:10px;top:10px;z-index:2;min-height:40px;padding:6px 12px;font-size:14px}#c-box.fs{position:fixed;inset:0;z-index:50;margin:0}#c-box.fs #c-map{height:100%;border:0;border-radius:0}
 #c-map .leaflet-bar a{width:40px;height:40px;line-height:40px;color:#0f1b33}.csh{color:#1d4fa3;font-weight:700;font-size:12px;text-align:center;white-space:nowrap}.cds{text-align:left}#v-crz .panel a,#c-now a{color:light-dark(#1d4fa3,#8fb4ff)}
 .cz li{justify-content:flex-start;align-items:center}.cz i{flex:none;width:34px;height:22px;border:1px solid #7a869c;border-radius:3px}.cz.ln i{height:0;border:0;border-top:4px solid;border-radius:0}#c-out .presets a{border:1px solid currentColor;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600;font-size:14px}#c-out .presets button{min-height:40px}
+#c-house .list b{font-size:15px;white-space:normal;text-align:right;max-width:38%;flex:none}#c-house .cz span b{display:block;text-align:left;max-width:none}#c-house .cz li{align-items:flex-start}#c-house .cz i{margin-top:2px}
 @media print{body.pa>*:not(#printall){display:none!important}body.pa #printall{display:block;font-size:11px}body.pa #printall .kpi b{font-size:16px}}
 .ucard>span{display:flex;flex-direction:column;gap:3px}.ucard strong{font-size:16px}.ucard .usum{font-size:15px;line-height:1.5}.ucard.old{opacity:.65}.unote{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0d58a;font-size:14px}
 .cl{margin:0;padding:0;list-style:none}.cl li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cl input{width:22px;height:22px;margin-top:2px;flex:none}.cl label{flex:1;font-weight:600;margin:0}.cl small{display:block;color:var(--mut);font-size:13px;font-weight:400}.cl small.v{color:var(--ink);font-size:14px;font-weight:500}.cl a{font-size:13px;white-space:nowrap;margin-top:2px}.cl li.done label{opacity:.6}
@@ -671,6 +672,45 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <p class="note" id="c-src"></p>
   </div>
  </div>
+ <div class="grid" id="c-house" style="margin-top:22px">
+  <div class="panel">
+   <h3 style="margin-top:0">CRZ-ൽ പുതിയ വീട് പണിയാമോ?</h3>
+   <p class="note" style="margin-top:0">Plot മാപ്പിൽ ഏത് നിറത്തിലാണെന്ന് നോക്കി താഴെ വായിക്കുക. ദൂരം HTL-ൽ നിന്നാണ്.</p>
+   <ul class="list cz">
+    <li><i style="background:#748f2c"></i><span>CRZ-I A, I B<b>ഇല്ല</b><small>പുതിയ വീടിന് അനുമതിയില്ല</small></span></li>
+    <li><i style="background:#f9bcbc"></i><span>CRZ-II<b>നിബന്ധനയോടെ</b><small>18.01.2019-ന് മുമ്പുള്ള അംഗീകൃത റോഡിന്റെയോ അംഗീകൃത കെട്ടിടത്തിന്റെയോ കര ഭാഗത്ത് മാത്രം. FSI 18.01.2019-ലെ ചട്ടപ്രകാരം; മറ്റു കാര്യങ്ങൾ ഇപ്പോഴത്തെ കെട്ടിട ചട്ടപ്രകാരം</small></span></li>
+    <li><i style="background:#b3a300"></i><span>CRZ-III A: കടലിൽ നിന്ന് 50–500 m<b>G+1, 9 m</b><small>Ground + First floor മാത്രം, ആകെ ഉയരം 9 m വരെ</small></span></li>
+    <li><i style="background:#fff63a"></i><span>CRZ-III B: കടലിൽ നിന്ന് 200–500 m<b>G+1, 9 m</b><small>Ground + First floor മാത്രം, ആകെ ഉയരം 9 m വരെ</small></span></li>
+    <li><i style="background:#ffc000"></i><span>NDZ, CRZ-III A: കടലിൽ നിന്ന് 50 m വരെ<b>പുതിയത് ഇല്ല</b><small>നിലവിലുള്ള അംഗീകൃത വീട് അതേ plinth area-യിൽ, ഉപയോഗം മാറ്റാതെ പുതുക്കിപ്പണിയുകയോ നന്നാക്കുകയോ ചെയ്യാം</small></span></li>
+    <li><i style="background:#ffc000"></i><span>NDZ, CRZ-III B: കടലിൽ നിന്ന് 200 m വരെ<b>ചിലർക്ക് മാത്രം</b><small>നിലവിലുള്ള അംഗീകൃത വീട് അതേ plinth area-യിൽ പുതുക്കിപ്പണിയാം. പരമ്പരാഗത തീരദേശ സമൂഹത്തിന് പുതിയ വീടും അനുവദിക്കാം: ദുരന്ത നിവാരണ വ്യവസ്ഥകളും ശുചിത്വ സംവിധാനവും വേണം, ഫിഷറീസ് വകുപ്പിന്റെ G.O. 13/2020 (07.01.2020) പാലിക്കണം</small></span></li>
+    <li><i style="background:#ffc000"></i><span>NDZ, CRZ-III: പുഴ, കായൽ, തോട്<b>പുതിയത് ഇല്ല</b><small>50 m അല്ലെങ്കിൽ ജലാശയത്തിന്റെ വീതി, ഏതാണോ കുറവ്. ഇതിനുള്ളിൽ അംഗീകൃത വീട് അതേ plinth area-യിൽ പുതുക്കിപ്പണിയാം</small></span></li>
+    <li><i style="background:#ffc000"></i><span>ദ്വീപുകൾ<b>പുതിയത് ഇല്ല</b><small>ദ്വീപിന്റെ IIMP കേന്ദ്രം അംഗീകരിക്കുന്നതുവരെ HTL-ൽ നിന്ന് 50 m. ഇതിനുള്ളിൽ അംഗീകൃത വീട് അതേ plinth area-യിൽ പുതുക്കിപ്പണിയാം</small></span></li>
+   </ul>
+   <p class="note">പുഴ, കായൽ, തോട് എന്നിവയുടെ HTL-ൽ നിന്ന് 50 m-ന് അപ്പുറം CRZ അനുമതി വേണ്ട. എന്നാൽ plot കടലിന്റെ HTL-ൽ നിന്ന് 500 m-നുള്ളിലാണെങ്കിൽ വേണം.</p>
+   <p class="warn">CRZ-III A-യിലെയും പുഴ, കായൽ എന്നിവയുടെയും NDZ-ൽ പരമ്പരാഗത തീരദേശ സമൂഹത്തിന്റെ പുതിയ വീട്: 2019 വിജ്ഞാപനം (para 5.3(ii)(a)) NDZ-ൽ പൊതുവായി ഇത് അനുവദിക്കുന്നു; KCZMA ഉത്തരവിൽ III B-ക്ക് മാത്രമാണ് ഇത് പറയുന്നത്. അപേക്ഷിക്കും മുമ്പ് KCZMA-യോട് ചോദിക്കുക.</p>
+  </div>
+  <div class="panel">
+   <h3 style="margin-top:0">അനുമതി ആരാണ് തരുന്നത്?</h3>
+   <ul class="list">
+    <li><span>വീട്, 300 m² വരെ<small>CRZ-II, III A, III B, NDZ. അപേക്ഷ local body-യിൽ</small></span><b>Local body Secretary</b></li>
+    <li><span>വീട്, 300 m²-ന് മുകളിൽ<small>അപേക്ഷ local body-യുടെ ശുപാർശയോടെ KCZMA-യിലേക്ക്</small></span><b>KCZMA</b></li>
+    <li><span>വീടല്ലാത്ത കെട്ടിടം<small>വിസ്തീർണം എത്രയായാലും local body വഴി. വലിയ project-ന് കേന്ദ്ര അനുമതിയോ EC-യോ വേണ്ടിവരാം</small></span><b>KCZMA</b></li>
+    <li><span>Scrutiny fee<small>KCZMA അപേക്ഷയിൽ വ്യക്തിഗത വീടിന് 500 m² plinth area വരെ ഇല്ല; G.O.(Ms) 1/2015/S&amp;TD, 25.03.2015</small></span><b>500 m² വരെ ഇല്ല</b></li>
+   </ul>
+   <h3>അപേക്ഷയിൽ വേണ്ടത്</h3>
+   <ul class="note" style="padding-left:20px">
+    <li>അപേക്ഷാ ഫോം: CRZ-II-ന് <a href="https://keralaczma.gov.in/images/pdf/SoP-CRZ-NOTIFICATION-2019-DOECC.pdf#page=58" target="_blank" rel="noopener">Appendix 5</a>; III A, III B, NDZ എന്നിവയ്ക്ക് <a href="https://keralaczma.gov.in/images/pdf/SoP-CRZ-NOTIFICATION-2019-DOECC.pdf#page=60" target="_blank" rel="noopener">Appendix 6</a></li>
+    <li>Site plan, building plan: HTL-ൽ നിന്നുള്ള ദൂരം കാണിക്കണം</li>
+    <li>കെട്ടിടത്തിന്റെ നാല് മൂലകളുടെയും latitude, longitude</li>
+    <li>CRZ-II: 18.01.2019-ന് മുമ്പുള്ള അംഗീകൃത റോഡിന്റെ / കെട്ടിടത്തിന്റെ വിവരം (building number, പണിത വർഷം) പ്ലാനിൽ building line സഹിതം</li>
+    <li>പുതുക്കിപ്പണിയാൻ: പഴയ വീടിന്റെ number, ഉടമ, പണിത വർഷം, plinth area</li>
+    <li>അപേക്ഷകന്റെ status-ന്റെ രേഖ, budget estimate</li>
+   </ul>
+   <p class="note">“പരമ്പരാഗത തീരദേശ സമൂഹം” എന്നാൽ തീരപ്രദേശത്ത് താമസിക്കുന്നവർ എന്നാണ് KCZMA-യുടെ വ്യാഖ്യാനം (ഉത്തരവ് 382/A1/2025, 05.11.2025).</p>
+   <p class="warn">CRZ അനുമതി കിട്ടും മുമ്പ് പണി തുടങ്ങുന്നത് നിയമവിരുദ്ധമാണ്. ചട്ടത്തിന് വിരുദ്ധമായി local body നൽകിയ അനുമതി KCZMA-യ്ക്ക് റദ്ദാക്കാം.</p>
+   <p class="note">Source: KCZMA order 3149/A1/2024, <a href="https://keralaczma.gov.in/images/pdf/Orders-Circulars/Guidliance%20asper%202019%20CRZ%20Noti.pdf" target="_blank" rel="noopener">06.12.2024</a> and its <a href="https://keralaczma.gov.in/images/pdf/Orders-Circulars/3149-07152025102606.pdf" target="_blank" rel="noopener">correction, 14.07.2025</a>; KCZMA order <a href="https://keralaczma.gov.in/images/pdf/Orders-Circulars/382-TCC.pdf" target="_blank" rel="noopener">382/A1/2025</a>; <a href="https://keralaczma.gov.in/images/pdf/SoP-CRZ-NOTIFICATION-2019-DOECC.pdf" target="_blank" rel="noopener">SoP, January 2025</a>; <a href="https://keralaczma.gov.in/images/pdf/Notifications/CRZ%20Notification%202019%20with%20Amendments.pdf" target="_blank" rel="noopener">CRZ Notification 2019 with amendments</a>, paras 5.2, 5.3, 10.2; <a href="https://keralaczma.gov.in/images/pdf/Orders-Circulars/Govt%20order_scrutiny%20fee.pdf" target="_blank" rel="noopener">fee order</a>. Checked 1 Jan 2027.</p>
+  </div>
+ </div>
 </section>
 
 <section id="v-noc" hidden>
@@ -724,13 +764,13 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
     <li><span>CRZ-III A<small>Para 2.3.1: relatively undisturbed (rural etc.) land not in CRZ-II, population density more than 2161 per km² (2011 census). NDZ = 50 m from HTL; this applies now that the CZMP 2019 of all 10 coastal districts is approved (MoEFCC letter, 16 Oct 2024)</small></span><b>III A</b></li>
     <li><span>CRZ-III B<small>Para 2.3.2: all other CRZ-III land, population density less than 2161 per km². NDZ = 200 m from HTL</small></span><b>III B</b></li>
     <li><span>NDZ (No Development Zone)<small>Para 2.3: a strip inside CRZ-III, not a separate category: 50 m (III A) or 200 m (III B) from HTL on the sea; 50 m or the creek width, whichever is less, along tidal water bodies (para 2.3.3). Not applicable within notified port limits. In the NDZ only repair or reconstruction of existing authorised structures within existing FSI, plinth area and density, and dwelling units of traditional coastal communities including fisher folk (para 5.3(ii))</small></span><b>NDZ</b></li>
-    <li><span>Backwater islands and islands along the mainland coast<small>Para 10.2: CRZ of 20 m from HTL; existing dwellings of local communities may be repaired or reconstructed, no new construction within the 20 m</small></span><b>20 m</b></li>
+    <li><span>Backwater islands and islands along the mainland coast<small>Para 10.2: CRZ of 20 m from HTL, but only after the Integrated Island Management Plan (IIMP) of the island is approved. Until then the 2011 plan continues: 50 m from HTL (para 10.2(iii) as substituted by S.O. 5495(E); KCZMA order 3149/A1/2024). Within it only repair or reconstruction of authorised houses</small></span><b>50 m now</b></li>
     <li><span>CRZ-IV A / IV B<small>Para 2.4: water area and sea bed from LTL to 12 nautical miles (IV A); water and bed of tidal water bodies, bank to bank (IV B)</small></span><b>IV</b></li>
    </ul>
    <h3>Writing it on the drawing (Plan info)</h3>
    <p class="note">LENSFED suggestion: instead of <b>CRZ = YES / NO</b>, write the category, for example <b>CRZ = II</b>, <b>CRZ = III A</b>, <b>CRZ = III B</b>, <b>CRZ = I A</b> or <b>CRZ = NO</b> (plot outside CRZ). When the plot is in the No Development Zone, add it: <b>CRZ = III A, NDZ</b>. Distances in CRZ are measured from the HTL shown on the approved CZMP map.</p>
    <div class="warn">The NDZ is 50 m (III A) or 200 m (III B), not "50 m / 100 m". III A and III B are decided by population density (2161 per km²), not by urban or rural. 100 m was the old interim limit for tidal water bodies until the CZMP was approved (para 1(ii)).</div>
-   <p class="note">Source: CRZ Notification 2019, G.S.R. 37(E), Gazette of India Extraordinary No. 36, 18 January 2019 (MoEFCC), paras 2, 5.2, 5.3, 10.2, read from the gazette copy. Checked against the KCZMA consolidated copy with amendments S.O. 4886(E) (26.11.2021) and S.O. 5495(E) (2022): the categories, the 50 m / 200 m NDZ, the 2161 density and the 20 m island CRZ are unchanged. Topic sent by Jose V G, LENSFED.</p>
+   <p class="note">Source: CRZ Notification 2019, G.S.R. 37(E), Gazette of India Extraordinary No. 36, 18 January 2019 (MoEFCC), paras 2, 5.2, 5.3, 10.2, read from the gazette copy. Checked against the KCZMA consolidated copy with amendments S.O. 4886(E) (26.11.2021) and S.O. 5495(E) (2022): the categories, the 50 m / 200 m NDZ, and the 2161 density are unchanged; para 10.2(iii) on islands was substituted. Topic sent by Jose V G, LENSFED.</p>
   </details>
   <p class="note">More departments (Fire, KSEB / Electrical Inspectorate, AAI, PCB, CZMA and others) will be added after checking their official sites.</p>
  </div>
@@ -1967,7 +2007,7 @@ function calcCZ(go){const i=$('c-lb').value,x=CRZ_L[i];store.cz=x?x[0]+'|'+x[1]:
  if(!x){$('c-out').innerHTML='<h3 style="margin-top:0">എങ്ങനെ നോക്കാം</h3><ol class="note" style="padding-left:20px"><li>Local body തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ site-ൽ നിന്ന് “എന്റെ സ്ഥലം” അമർത്തുക.</li><li>മാപ്പ് zoom ചെയ്ത് survey number കണ്ടെത്തുക.</li><li>Plot-ലെ നിറം താഴെയുള്ള പട്ടികയുമായി ഒത്തുനോക്കുക.</li></ol><p class="note">പട്ടികയിൽ ഇല്ലാത്ത local body CRZ-ൽ വരുന്നതായി KCZMA കാണിച്ചിട്ടില്ല.</p>';return}
  const u=x[2]==='M'||x[2]==='C';
  $('c-out').innerHTML=`<h3 style="margin-top:0">${x[0]}${u?' '+cK[x[2]][0]:' Grama Panchayat'}, ${x[1]}</h3><div class="kpis"><div class="kpi"><span>KCZMA പട്ടികയിലെ വിഭാഗം</span><b>${u?'CRZ-II':cK[x[2]][0]}</b></div></div>
- <p class="note">ഇത് local body-യുടെ പൊതുവായ വിഭാഗമാണ്. ഓരോ plot-നും I A, I B, NDZ എന്നിവ വേറെ വരാം; മാപ്പിലെ നിറം നോക്കുക.${x[2]==='T'||x[2]==='IIT'?' പുഴ, കായൽ, തോട് എന്നിവയുടെ HTL-ൽ നിന്ന് 50 m അല്ലെങ്കിൽ ജലാശയത്തിന്റെ വീതി (ഏതാണോ കുറവ്) ആണ് ഇവിടെ NDZ.':''}</p>
+ <p class="note">ഇത് local body-യുടെ പൊതുവായ വിഭാഗമാണ്. ഓരോ plot-നും I A, I B, NDZ എന്നിവ വേറെ വരാം; മാപ്പിലെ നിറം നോക്കുക. വീടിന്റെ നിബന്ധനകൾ മാപ്പിന് താഴെയുണ്ട്.${x[2]==='T'||x[2]==='IIT'?' പുഴ, കായൽ, തോട് എന്നിവയുടെ HTL-ൽ നിന്ന് 50 m അല്ലെങ്കിൽ ജലാശയത്തിന്റെ വീതി (ഏതാണോ കുറവ്) ആണ് ഇവിടെ NDZ.':''}</p>
  <p class="note"><b>മാപ്പിൽ കാണാൻ:</b></p><div class="presets">${x[3].map((p,j)=>`<button type="button" data-cz="${j}">Sheet KL ${c2(p[0])}</button>`).join('')}</div>
  <p class="note"><b>ഔദ്യോഗിക PDF (5–16 MB):</b></p><div class="presets">${x[3].map(p=>cA(cPdf(p[0]),'KL '+c2(p[0])+' PDF')).join('')}</div>`;
  if(go)cGo(x[3][0])}

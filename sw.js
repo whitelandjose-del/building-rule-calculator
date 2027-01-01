@@ -1,4 +1,4 @@
-const CACHE='building-rule-v34';
+const CACHE='building-rule-v35';
 const MAPS='crz-2024-11'; // CRZ map pictures: kept across releases, change only when new map sheets are added
 const FILES=['./','./index.html','./qa.js','./zones.js','./crz.js','./vendor/leaflet/leaflet.js','./vendor/leaflet/leaflet.css','./logo.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon-180.png','./og-image.jpg','./handbook.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
