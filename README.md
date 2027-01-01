@@ -21,3 +21,8 @@ Both go to a Google Sheet through the Apps Script web app in `tracking/apps-scri
 
 `zones.js` and `zones/<id>.json` hold the "Zones" tab: Master Plan status of all 93 municipalities and corporations, and the zoning tables of the plans that could be read (sources are in `zones.js`).
 To add a plan, add an entry to `ZN_P` in `zones.js`, put its table in `zones/<id>.json` in the same shape, and bump `CACHE` in `sw.js`.
+
+## CRZ Map tab
+`crz.js` and `crz/` hold the "CRZ Map" tab: the approved Coastal Zone Management Plan (CZMP 2019, Edition 1, November 2024), 87 sheets, from keralaczma.gov.in.
+Each sheet was straightened to its own latitude/longitude frame, cut into 16 parts and saved as WebP; `crz.js` says where each sheet lies, the CRZ category of each local body (KCZMA order 3149/A1/2024, 06.12.2024) and the sheets it appears on.
+The map viewer is Leaflet 1.9.4, kept in `vendor/leaflet`. The pictures sit in their own phone cache (`MAPS` in `sw.js`): change that name only when KCZMA issues new sheets.
