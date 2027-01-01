@@ -113,6 +113,10 @@ table.reft{font-size:13px}
 .form-doc{font-family:Georgia,serif;font-size:14px;line-height:1.55;background:#fff;color:#111;border:1px solid #ccc;border-radius:8px;padding:16px}.form-doc h3{text-align:center;margin:4px 0;font-size:15px}.form-doc .c{text-align:center;margin:0}.form-doc .sg{display:flex;justify-content:space-between;gap:16px;margin-top:28px}.form-doc ol{padding-left:22px}.form-doc .fl{border-bottom:1px dotted #555;min-width:120px;display:inline-block}
 @media print{body.pf>*:not(#printall){display:none!important}body.pf #printall{display:block}body.pf .form-doc{border:0;font-size:12.5pt}}
 #printall{display:none}.pa-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}.pa-sec{break-inside:auto;border-top:2px solid #1d4fa3;margin-top:10px;padding-top:6px}.pa-sec h2{font-size:17px;margin:4px 0}.pa-sec .panel{box-shadow:none;border:0;padding:4px 0;background:none}.pa-sec .grid{display:block}.pa-v{font-weight:600}
+#c-box{position:relative;margin-top:22px}#c-map{height:min(72vh,640px);border:1px solid var(--line);border-radius:12px;background:#eef2f7;z-index:0;font:14px Inter,system-ui,sans-serif}
+#c-full{position:absolute;right:10px;top:10px;z-index:2;min-height:40px;padding:6px 12px;font-size:14px}#c-box.fs{position:fixed;inset:0;z-index:50;margin:0}#c-box.fs #c-map{height:100%;border:0;border-radius:0}
+#c-map .leaflet-bar a{width:40px;height:40px;line-height:40px;color:#0f1b33}.csh{color:#1d4fa3;font-weight:700;font-size:12px;text-align:center;white-space:nowrap}.cds{text-align:left}#v-crz .panel a,#c-now a{color:light-dark(#1d4fa3,#8fb4ff)}
+.cz li{justify-content:flex-start;align-items:center}.cz i{flex:none;width:34px;height:22px;border:1px solid #7a869c;border-radius:3px}.cz.ln i{height:0;border:0;border-top:4px solid;border-radius:0}#c-out .presets a{border:1px solid currentColor;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600;font-size:14px}#c-out .presets button{min-height:40px}
 @media print{body.pa>*:not(#printall){display:none!important}body.pa #printall{display:block;font-size:11px}body.pa #printall .kpi b{font-size:16px}}
 .ucard>span{display:flex;flex-direction:column;gap:3px}.ucard strong{font-size:16px}.ucard .usum{font-size:15px;line-height:1.5}.ucard.old{opacity:.65}.unote{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0d58a;font-size:14px}
 .cl{margin:0;padding:0;list-style:none}.cl li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cl input{width:22px;height:22px;margin-top:2px;flex:none}.cl label{flex:1;font-weight:600;margin:0}.cl small{display:block;color:var(--mut);font-size:13px;font-weight:400}.cl small.v{color:var(--ink);font-size:14px;font-weight:500}.cl a{font-size:13px;white-space:nowrap;margin-top:2px}.cl li.done label{opacity:.6}
@@ -157,6 +161,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
    <a href="#height" id="t-height">Height</a>
    <a href="#green" id="t-green">Green</a>
    <a href="#zones" id="t-zones">Zones</a>
+   <a href="#crz" id="t-crz">CRZ Map</a>
    <a href="#noc" id="t-noc">NOC</a>
    <a href="#search" id="t-search">Search</a>
    <a href="#check" id="t-check">Checklist</a>
@@ -620,6 +625,54 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
  </div>
 </section>
 
+<section id="v-crz" hidden>
+ <div class="grid">
+  <div class="panel">
+   <h2>CRZ Map</h2>
+   <p class="ref">CZMP 2019 · Edition 1, November 2024 · 10 coastal districts, 87 sheets</p>
+   <label for="c-lb">Panchayat / Municipality / Corporation</label>
+   <select id="c-lb"></select>
+   <button type="button" id="c-gps" style="margin-top:12px;width:100%">എന്റെ സ്ഥലം മാപ്പിൽ കാണിക്കുക</button>
+   <p class="note" id="c-msg" aria-live="polite"></p>
+  </div>
+  <div class="panel res" id="c-out" aria-live="polite"></div>
+ </div>
+ <div id="c-box">
+  <div id="c-map" role="application" aria-label="CRZ map"></div>
+  <button type="button" id="c-full" aria-pressed="false">Full screen</button>
+ </div>
+ <p class="note" id="c-now" aria-live="polite"></p>
+ <div class="grid" style="margin-top:22px">
+  <div class="panel">
+   <h3 style="margin-top:0">നിറങ്ങൾ</h3>
+   <ul class="list cz">
+    <li><i style="background:#ffc000"></i><span>No Development Zone (NDZ)<small>CRZ-III-ൽ HTL-നോട് ചേർന്ന ഭാഗം</small></span></li>
+    <li><i style="background:#b3a300"></i><span>CRZ-III A<small>HTL-ൽ നിന്ന് 50 m മുതൽ 500 m വരെ</small></span></li>
+    <li><i style="background:#fff63a"></i><span>CRZ-III B<small>HTL-ൽ നിന്ന് 200 m മുതൽ 500 m വരെ</small></span></li>
+    <li><i style="background:#f9bcbc"></i><span>CRZ-II</span></li>
+    <li><i style="background:#748f2c"></i><span>CRZ-I A<small>പച്ച കുത്തുകൾ: 50 m mangrove buffer zone</small></span></li>
+    <li><i style="background:radial-gradient(#3f86d8 1.2px,#fff 1.6px) 0 0/6px 6px"></i><span>CRZ-I B<small>വേലിയേറ്റ, വേലിയിറക്ക രേഖകൾക്കിടയിലുള്ള ഭാഗം</small></span></li>
+    <li><i style="background:repeating-linear-gradient(135deg,#fff 0 5px,#ffee00 5px 7px)"></i><span>CVCA<small>Critically Vulnerable Coastal Area: മഞ്ഞ ചരിഞ്ഞ വരകൾ</small></span></li>
+    <li><i style="background:linear-gradient(90deg,#b9e6fb 50%,#b0cff3 50%)"></i><span>CRZ-IV A, IV B<small>കടൽ (IV A), വേലിയേറ്റമുള്ള ജലാശയം (IV B)</small></span></li>
+   </ul>
+  </div>
+  <div class="panel">
+   <h3 style="margin-top:0">വരകൾ</h3>
+   <ul class="list cz ln">
+    <li><i style="border-color:#e0409a"></i><span>High Tide Line (HTL)</span></li>
+    <li><i style="border-color:#5cc39a"></i><span>CRZ അതിര്<small>ഇതിന് പുറത്ത് നിറമില്ലാത്ത ഭാഗം CRZ-ൽ അല്ല</small></span></li>
+    <li><i style="border-color:#e23b3b;border-top-style:dashed"></i><span>50 m line (CRZ-III A)</span></li>
+    <li><i style="border-color:#e23b3b;border-top-style:dotted"></i><span>20 m line for islands<small>ദ്വീപിന്റെ IIMP അംഗീകരിച്ച ശേഷം മാത്രം ബാധകം (മാപ്പിലെ Note 3)</small></span></li>
+    <li><i style="border-color:#8fd05a;border-top-style:dashed"></i><span>200 m line (NDZ)</span></li>
+    <li><i style="height:22px;border:1px dashed #7a4a3a;background:repeating-linear-gradient(45deg,#fff 0 5px,#8db8ea 5px 6px)"></i><span>Port limit<small>ഇളം നീല ചരിഞ്ഞ വരകൾ. ഇത് CRZ വിഭാഗമല്ല</small></span></li>
+    <li><i style="border-color:#3f86d8"></i><span>Hazard line<small>നീല കുത്തുകളുള്ള വര</small></span></li>
+   </ul>
+   <p class="warn">GPS-ന് ഏതാനും മീറ്റർ മുതൽ പല മീറ്റർ വരെ പിശക് വരാം. മാപ്പ് 1:25,000 scale-ലാണ്. അതിരിനോട് അടുത്ത plot-ന് survey number വെച്ച് ഔദ്യോഗിക PDF നോക്കി local body-യിലോ KCZMA-യിലോ ഉറപ്പാക്കുക.</p>
+   <p class="note" id="c-src"></p>
+  </div>
+ </div>
+</section>
+
 <section id="v-noc" hidden>
  <div id="un-noc"></div>
  <div class="grid">
@@ -663,12 +716,12 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   </details>
   <details>
    <summary><b>CRZ: which category is the plot in? (Coastal Regulation Zone Notification 2019)</b></summary>
-   <p class="note"><b>When:</b> Rule 5(4), Table A: area notified as CRZ under the Environment (Protection) Act 1986; clearance from the Kerala Coastal Zone Management Authority (KCZMA). Find the plot on the approved Coastal Zone Management Plan (CZMP 2019) map sheet of the local body: <a href="https://keralaczma.gov.in/index.php/zone-maps/coastal-zone-maps-2019" target="_blank" rel="noopener">KCZMA zone maps 2019</a>.</p>
+   <p class="note"><b>When:</b> Rule 5(4), Table A: area notified as CRZ under the Environment (Protection) Act 1986; clearance from the Kerala Coastal Zone Management Authority (KCZMA). Find the plot on the approved Coastal Zone Management Plan (CZMP 2019) map: open the <a href="#crz"><b>CRZ Map tab</b></a>, or the sheets on <a href="https://keralaczma.gov.in/index.php/zone-maps/coastal-zone-maps-2019" target="_blank" rel="noopener">KCZMA zone maps 2019</a>.</p>
    <ul class="list">
     <li><span>CRZ-I A<small>Para 2.1.1: ecologically sensitive areas: mangroves (with a 50 m buffer where the mangrove area is above 1000 m²), corals, sand dunes, biologically active mudflats, national parks, sanctuaries, reserve forests and other protected areas, salt marshes, turtle and bird nesting grounds, sea grass beds, archaeological and heritage sites</small></span><b>I A</b></li>
     <li><span>CRZ-I B<small>Para 2.1.2: the intertidal zone, between the Low Tide Line (LTL) and the High Tide Line (HTL)</small></span><b>I B</b></li>
     <li><span>CRZ-II<small>Para 2.2: developed land up to or close to the shoreline, within existing municipal limits or other legally designated urban areas, substantially built-up (built-up plots more than 50% of all plots) and with drainage, approach roads, water supply, sewerage. Buildings only on the landward side of the existing road or of existing authorised structures (para 5.2)</small></span><b>II</b></li>
-    <li><span>CRZ-III A<small>Para 2.3.1: relatively undisturbed (rural etc.) land not in CRZ-II, population density more than 2161 per km² (2011 census). NDZ = 50 m from HTL once the CZMP 2019 is approved (200 m until then)</small></span><b>III A</b></li>
+    <li><span>CRZ-III A<small>Para 2.3.1: relatively undisturbed (rural etc.) land not in CRZ-II, population density more than 2161 per km² (2011 census). NDZ = 50 m from HTL; this applies now that the CZMP 2019 of all 10 coastal districts is approved (MoEFCC letter, 16 Oct 2024)</small></span><b>III A</b></li>
     <li><span>CRZ-III B<small>Para 2.3.2: all other CRZ-III land, population density less than 2161 per km². NDZ = 200 m from HTL</small></span><b>III B</b></li>
     <li><span>NDZ (No Development Zone)<small>Para 2.3: a strip inside CRZ-III, not a separate category: 50 m (III A) or 200 m (III B) from HTL on the sea; 50 m or the creek width, whichever is less, along tidal water bodies (para 2.3.3). Not applicable within notified port limits. In the NDZ only repair or reconstruction of existing authorised structures within existing FSI, plinth area and density, and dwelling units of traditional coastal communities including fisher folk (para 5.3(ii))</small></span><b>NDZ</b></li>
     <li><span>Backwater islands and islands along the mainland coast<small>Para 10.2: CRZ of 20 m from HTL; existing dwellings of local communities may be repaired or reconstructed, no new construction within the 20 m</small></span><b>20 m</b></li>
@@ -776,7 +829,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
   <ul class="list">
    <li><span><a href="https://go.lsgkerala.gov.in/pages/orderGlance.php?Start=1&amp;Index=0" target="_blank" rel="noopener">LSGD orders, circulars and gazette notifications</a><small>Official LSGD site: all government orders and circulars, downloadable. The Updates tab adds the building-rule ones after checking each PDF. Link shared by Jose V G</small></span><b>Orders</b></li>
    <li><span><a href="https://lc.kerala.gov.in/en/headload-rates" target="_blank" rel="noopener">Headload worker wage rates, district-wise</a><small>Labour Commissionerate, Kerala: rate orders / settlements with validity period for each district. Several listed periods have ended; check the current order for the district. Link shared by Er. Anoop Agrico</small></span><b>Labour</b></li>
-   <li><span><a href="https://keralaczma.gov.in/index.php/zone-maps/coastal-zone-maps-2019" target="_blank" rel="noopener">Coastal zone maps (CZMP 2019)</a><small>Kerala Coastal Zone Management Authority: map sheets to find the CRZ category of a plot (see the CRZ guide in the NOC tab)</small></span><b>CRZ</b></li>
+   <li><span><a href="https://keralaczma.gov.in/index.php/zone-maps/coastal-zone-maps-2019" target="_blank" rel="noopener">Coastal zone maps (CZMP 2019)</a><small>Kerala Coastal Zone Management Authority: official map sheets (PDF). The same sheets open on the phone in the CRZ Map tab; categories are explained in the NOC tab</small></span><b>CRZ</b></li>
    <li><span><a href="https://nmanoc.nic.in/" target="_blank" rel="noopener">NMA NOC portal</a><small>Archaeology NOC near ASI-protected monuments (guide in the NOC tab)</small></span><b>NOC</b></li>
    <li><span><a href="https://groundwater.kerala.gov.in/application-forms/" target="_blank" rel="noopener">Ground Water Department: application forms</a><small>Groundwater investigation; pumping test / well development; permit to dig or drill a new well in a notified area; conversion permit; registration of existing well or as groundwater user; digging a well within 30 m of a public drinking-water source. NOC for industrial / infrastructure projects is on the same site. (The 2018 link shared now shows "page not found"; this is the current page.)</small></span><b>Well</b></li>
    <li><span><a href="https://www.portal.dmg.kerala.gov.in/login.nic" target="_blank" rel="noopener">KOMPAS: Mining and Geology portal</a><small>Kerala Online Mining Permit Awarding Services (Department of Mining and Geology): mineral concession registration, e-pass, goods carriage permit, check an e-pass, quarry / crusher / depot map. Link shared by Jose V G</small></span><b>Mining</b></li>
@@ -840,6 +893,7 @@ footer b{font-family:"Inter Tight",sans-serif;font-size:17px}
 
 <script src="qa.js"></script>
 <script src="zones.js"></script>
+<script src="crz.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -859,7 +913,7 @@ function setRB(v){RB=v;store.rb=v;save();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(b)setRB(b.dataset.rb)});
 
 /* ---------- tabs ---------- */
-const views=['ask','parking','electric','sanitation','fsi','project','access','fee','exit','height','green','zones','noc','search','check','forms','updates','links'];
+const views=['ask','parking','electric','sanitation','fsi','project','access','fee','exit','height','green','zones','crz','noc','search','check','forms','updates','links'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'parking';
  views.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)$('t-'+k).setAttribute('aria-current','page')})}
 addEventListener('hashchange',route);route();
@@ -1832,7 +1886,7 @@ function drawUNotes(){
 calcU();drawUNotes();loadUpd();
 
 /* ---------- Q & A: prepared answers from qa.js, matched on the phone (no server, no AI) ---------- */
-const QTAB={parking:'Parking',electric:'Electric',sanitation:'Sanitation',fsi:'FSI',project:'Yards',access:'Access',fee:'Fees',exit:'Exits',height:'Height',green:'Green',zones:'Zones',noc:'NOC',search:'Search',check:'Checklist',forms:'Forms',updates:'Updates',links:'Contacts'};
+const QTAB={parking:'Parking',electric:'Electric',sanitation:'Sanitation',fsi:'FSI',project:'Yards',access:'Access',fee:'Fees',exit:'Exits',height:'Height',green:'Green',zones:'Zones',crz:'CRZ Map',noc:'NOC',search:'Search',check:'Checklist',forms:'Forms',updates:'Updates',links:'Contacts'};
 let kTopic='';
 const kwa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 function kItem(e,open){
@@ -1900,6 +1954,60 @@ const LB_GP='Chemmaruthy|Thiruvananthapuram;Edava|Thiruvananthapuram;Elakamon|Th
 function drawLB(){const k=RB==='kmbr';
  const o=k?LB_UL.split(';').map(x=>{const[a,t,d]=x.split('|');return`${a} ${t==='C'?'Municipal Corporation':'Municipality'}, ${d}`}):LB_GP.split(';').map(x=>{const[a,d]=x.split('|');return`${a} Grama Panchayat, ${d}`});
  $('lb-dl').innerHTML=o.map(v=>`<option value="${v}">`).join('')}
+/* ---------- CRZ MAP: approved CZMP 2019 sheets (data in crz.js, pictures in crz/<sheet>/) ---------- */
+{const cK={II:['CRZ-II'],A:['CRZ-III A'],B:['CRZ-III B'],AB:['CRZ-III A, III B'],T:['CRZ-III (NDZ, tidal water body)'],IIA:['CRZ-II, III A'],IIB:['CRZ-II, III B'],IIT:['CRZ-II, III (NDZ, tidal water body)'],M:['Municipality'],C:['Corporation']};
+const c2=n=>String(n).padStart(2,'0'),cPdf=n=>`${CRZ_SITE}/images/pdf/coastal-zone-management-plan-2019-final/${CRZ_DIR[n-1]}/KL-${c2(n)}.pdf`;
+const cA=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const cB=CRZ_S.map((t,i)=>{const[,L,n,a,b]=t.match(/([A-Z])(\d+)(.)(.)/),k=L.charCodeAt(0)-65,q=n-1,N=(i>=72?16:12)-Math.floor(k/6)-(q%4)*.25-(a==='S'?.125:0),W=72+k%6+Math.floor(q/4)*.25+(b==='E'?.125:0);return[N-.125,W,N,W+.125]});
+const cAt=(la,lo)=>cB.findIndex(b=>la>=b[0]&&la<b[2]&&lo>=b[1]&&lo<b[3])+1;
+let cm,cOver={},cTile={},cPin,cBad=0;
+$('c-lb').innerHTML='<option value="">തിരഞ്ഞെടുക്കുക / Select</option>'+[...new Set(CRZ_L.map(x=>x[1]))].map(d=>`<optgroup label="${d}">`+CRZ_L.map((x,i)=>[x,i]).filter(x=>x[0][1]===d).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([x,i])=>`<option value="${i}">${x[0]}${x[2]==='M'||x[2]==='C'?' '+cK[x[2]][0]:''}</option>`).join('')+'</optgroup>').join('');
+$('c-src').innerHTML=`Source: Kerala Coastal Zone Management Authority (KCZMA). ${cA(CRZ_SITE+'/index.php/zone-maps/coastal-zone-maps-2019','Map sheets (PDF)')}, approved by MoEFCC on 16 Oct 2024 (${cA(CRZ_SITE+CRZ_APP,'letter')}). Category of each local body: KCZMA order 3149/A1/2024, 6 Dec 2024 (${cA(CRZ_SITE+CRZ_ORD,'PDF')}). Checked ${CRZ_CHK}. The sheets were straightened and joined here for viewing; the signed PDF is the record.`;
+function calcCZ(go){const i=$('c-lb').value,x=CRZ_L[i];store.cz=x?x[0]+'|'+x[1]:'';save();
+ if(!x){$('c-out').innerHTML='<h3 style="margin-top:0">എങ്ങനെ നോക്കാം</h3><ol class="note" style="padding-left:20px"><li>Local body തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ site-ൽ നിന്ന് “എന്റെ സ്ഥലം” അമർത്തുക.</li><li>മാപ്പ് zoom ചെയ്ത് survey number കണ്ടെത്തുക.</li><li>Plot-ലെ നിറം താഴെയുള്ള പട്ടികയുമായി ഒത്തുനോക്കുക.</li></ol><p class="note">പട്ടികയിൽ ഇല്ലാത്ത local body CRZ-ൽ വരുന്നതായി KCZMA കാണിച്ചിട്ടില്ല.</p>';return}
+ const u=x[2]==='M'||x[2]==='C';
+ $('c-out').innerHTML=`<h3 style="margin-top:0">${x[0]}${u?' '+cK[x[2]][0]:' Grama Panchayat'}, ${x[1]}</h3><div class="kpis"><div class="kpi"><span>KCZMA പട്ടികയിലെ വിഭാഗം</span><b>${u?'CRZ-II':cK[x[2]][0]}</b></div></div>
+ <p class="note">ഇത് local body-യുടെ പൊതുവായ വിഭാഗമാണ്. ഓരോ plot-നും I A, I B, NDZ എന്നിവ വേറെ വരാം; മാപ്പിലെ നിറം നോക്കുക.${x[2]==='T'||x[2]==='IIT'?' പുഴ, കായൽ, തോട് എന്നിവയുടെ HTL-ൽ നിന്ന് 50 m അല്ലെങ്കിൽ ജലാശയത്തിന്റെ വീതി (ഏതാണോ കുറവ്) ആണ് ഇവിടെ NDZ.':''}</p>
+ <p class="note"><b>മാപ്പിൽ കാണാൻ:</b></p><div class="presets">${x[3].map((p,j)=>`<button type="button" data-cz="${j}">Sheet KL ${c2(p[0])}</button>`).join('')}</div>
+ <p class="note"><b>ഔദ്യോഗിക PDF (5–16 MB):</b></p><div class="presets">${x[3].map(p=>cA(cPdf(p[0]),'KL '+c2(p[0])+' PDF')).join('')}</div>`;
+ if(go)cGo(x[3][0])}
+function cGo(p,z){cInit().then(()=>cm.setView([p[1],p[2]],z||14)).catch(()=>{})}
+let cP;function cInit(){return cP||(cP=new Promise((ok,no)=>{
+ const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/leaflet/leaflet.css';document.head.append(l);
+ const sc=document.createElement('script');sc.src='vendor/leaflet/leaflet.js';sc.onerror=()=>{cP=0;sc.remove();$('c-msg').textContent='മാപ്പ് തുറക്കാനായില്ല. Internet ഉണ്ടോ എന്ന് നോക്കി വീണ്ടും ശ്രമിക്കുക.';no()};
+ sc.onload=()=>{const go=()=>{cMake();ok()};l.sheet?go():(l.onload=go,l.onerror=go)};document.head.append(sc)}))}
+function cMake(){
+ cm=L.map('c-map',{minZoom:6,maxZoom:18,zoomSnap:.5,preferCanvas:true,attributionControl:false,maxBounds:[[7.6,73.6],[13.4,78.2]]});
+ cm.createPane('crz').style.zIndex=250;
+ L.control.attribution({prefix:false}).addAttribution('CZMP 2019, KCZMA / NCESS').addTo(cm);L.control.scale({imperial:false}).addTo(cm);
+ cB.forEach((b,i)=>{const r=[[b[0],b[1]],[b[2],b[3]]];
+  L.rectangle(r,{color:'#1d4fa3',weight:1,opacity:.6,fillOpacity:0,fill:true}).on('click',e=>{if(cm.getZoom()<12)cm.fitBounds(r)}).addTo(cm)});
+ const lab=L.layerGroup(cB.map((b,i)=>L.marker([(b[0]+b[2])/2,(b[1]+b[3])/2],{interactive:false,icon:L.divIcon({className:'csh',html:'KL '+c2(i+1),iconSize:[44,16]})})));
+ const dist=L.layerGroup([['Kasaragod',12.45,75.3],['Kannur',11.95,75.75],['Kozhikode',11.45,76.05],['Malappuram',10.98,76.2],['Thrissur',10.45,76.4],['Ernakulam',10.05,76.55],['Kottayam',9.7,76.6],['Alappuzha',9.35,76.75],['Kollam',8.95,76.9],['Thiruvananthapuram',8.6,77.15]].map(([t,a,o])=>L.marker([a,o],{interactive:false,icon:L.divIcon({className:'csh cds',html:t,iconSize:[0,16]})})));
+ const img=(u,b,z)=>L.imageOverlay(u,[[b[0],b[1]],[b[2],b[3]]],{zIndex:z,pane:'crz'}).on('error',()=>{if(++cBad===3)$('c-msg').innerHTML='മാപ്പിന്റെ ചിത്രം കിട്ടിയില്ല. Internet നോക്കുക, അല്ലെങ്കിൽ '+cA(CRZ_APPURL+'#crz','live app')+' തുറക്കുക.'});
+ const all=img('crz/00/all.webp',[8.25,74.75,12.875,77.125],0);
+ const upd=()=>{const z=cm.getZoom(),v=cm.getBounds(),on=(b,p)=>v.pad(p).intersects([[b[0],b[1]],[b[2],b[3]]]);
+  z>=9.5&&z<11?lab.addTo(cm):lab.remove();z<11.5?all.addTo(cm):all.remove();z<9.5?dist.addTo(cm):dist.remove();
+  cB.forEach((b,i)=>{const n=i+1,k=c2(n);
+   if(z>=11&&on(b,.1)){if(!cOver[n])cOver[n]=img(`crz/${k}/o.webp`,b,1).addTo(cm)}else if(cOver[n]){cOver[n].remove();delete cOver[n]}
+   const h=(b[2]-b[0])/4,w=(b[3]-b[1])/4;
+   for(let t=0;t<16;t++){const y=t>>2,x=t&3,key=k+t,q=[b[2]-(y+1)*h,b[1]+x*w,b[2]-y*h,b[1]+(x+1)*w];
+    if(z>=13.5&&CRZ_T[i][t]==='1'&&on(q,.05)){if(!cTile[key])cTile[key]=img(`crz/${k}/${y}${x}.webp`,q,2).addTo(cm)}else if(cTile[key]){cTile[key].remove();delete cTile[key]}}});
+  const c=cm.getCenter(),n=z>=11?cAt(c.lat,c.lng):0;$('c-now').innerHTML=n?`മാപ്പിന്റെ നടുവിൽ: Sheet KL ${c2(n)} · ${cA(cPdf(n),'ഔദ്യോഗിക PDF')}`:''};
+ cm.on('moveend',upd).fitBounds([[8.25,74.75],[12.9,77.15]]);upd()}
+function cOpen(){const i=CRZ_L.findIndex(x=>x[0]+'|'+x[1]===store.cz);if(i>=0)$('c-lb').value=i;calcCZ(false);cInit().then(()=>{cm.invalidateSize();if(i>=0)cm.setView([CRZ_L[i][3][0][1],CRZ_L[i][3][0][2]],14)}).catch(()=>{})}
+$('c-lb').addEventListener('change',()=>{$('c-msg').textContent='';calcCZ(true)});
+$('c-out').addEventListener('click',e=>{const b=e.target.closest('[data-cz]');if(b){cGo(CRZ_L[$('c-lb').value][3][b.dataset.cz]);$('c-box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
+function cFull(on){$('c-box').classList.toggle('fs',on);$('c-full').setAttribute('aria-pressed',String(on));$('c-full').textContent=on?'Close':'Full screen';document.body.style.overflow=on?'hidden':'';if(cm)cm.invalidateSize()}
+$('c-full').addEventListener('click',()=>cFull(!$('c-box').classList.contains('fs')));addEventListener('keydown',e=>{if(e.key==='Escape')cFull(false)});
+$('c-gps').addEventListener('click',()=>{const m=$('c-msg');if(!navigator.geolocation){m.textContent='ഈ browser-ൽ location കിട്ടില്ല.';return}m.textContent='സ്ഥലം കണ്ടെത്തുന്നു…';
+ navigator.geolocation.getCurrentPosition(g=>{const la=g.coords.latitude,lo=g.coords.longitude,ac=Math.round(g.coords.accuracy),n=cAt(la,lo);
+  if(!n){m.textContent='നിങ്ങൾ ഇപ്പോൾ നിൽക്കുന്ന സ്ഥലം CZMP 2019-ലെ 87 map sheet-കളിൽ ഉൾപ്പെടുന്നില്ല.';return}
+  m.innerHTML=`Sheet KL ${c2(n)} · GPS കൃത്യത ±${ac} m. നീല വൃത്തത്തിനുള്ളിൽ എവിടെയും ആകാം നിങ്ങളുടെ സ്ഥാനം. Location ഫോണിൽ തന്നെ നിൽക്കും; എങ്ങോട്ടും അയക്കുന്നില്ല.`;
+  cInit().then(()=>{if(cPin)cPin.remove();cPin=L.layerGroup([L.circle([la,lo],{radius:ac,color:'#1d4fa3',weight:2,fillOpacity:.12}),L.circleMarker([la,lo],{radius:7,color:'#fff',weight:3,fillColor:'#1d4fa3',fillOpacity:1})]).addTo(cm);cm.setView([la,lo],16);$('c-box').scrollIntoView({block:'start'})}).catch(()=>{})},
+  e=>{m.textContent=e.code===1?'Location അനുമതി കിട്ടിയില്ല. Browser settings-ൽ location അനുവദിച്ച് വീണ്ടും അമർത്തുക.':'സ്ഥലം കണ്ടെത്താനായില്ല. GPS on ആണോ എന്ന് നോക്കി തുറന്ന സ്ഥലത്ത് നിന്ന് വീണ്ടും ശ്രമിക്കുക.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})});
+let cOn=false;const cRt=()=>{if(location.hash==='#crz'){if(!cOn){cOn=true;cOpen()}else if(cm)cm.invalidateSize()}else cFull(false)};addEventListener('hashchange',cRt);cRt()}
+
 /* ---------- ZONES: Master Plan zones (data in zones.js and zones/<id>.json) ---------- */
 const znS={};for(const k in ZN_S)ZN_S[k].split('|').forEach(n=>znS[n]=k);
 const znP={};for(const k in ZN_P)ZN_P[k].lb.split('|').forEach(n=>znP[n]=k);

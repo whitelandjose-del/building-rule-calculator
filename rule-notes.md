@@ -85,3 +85,10 @@ Sanctioned text: Thiruvananthapuram, Kochi, Kozhikode, Palakkad, Guruvayoor, Kot
 Not read: Thrissur (files missing), Kannur (access denied), Koothattukulam (site not reachable), Varkala (image pages), Chavakkad, Wadakanchery, Karunagappally (maps or scans only), and the other sanctioned towns (no document found).
 Flood, landslide, TOD and CRZ overlay rules and the industry annexures are only pointed to, not copied. "Restricted 1" and "Restricted 2" follow each plan; Erattupetta has one Restricted column.
 Source oddity kept: Guruvayur Temple Core zone has its only use in the Restricted-2 column.
+
+## CRZ Map tab (checked 1 Jan 2027)
+- CZMP 2019 of all 10 coastal districts approved by MoEFCC letter F.No. IA3-12/7/2021-IA.III (E-153017), 16.10.2024. New CRZ proposals are decided under the CRZ Notification 2019 only (para 4).
+- Map sheets KL 01 to KL 87, Edition 1, November 2024, scale 1:25,000, WGS 1984; PDFs on keralaczma.gov.in dated 28.11.2024. No later edition was listed on the KCZMA site on 1 Jan 2027.
+- Category of each local body: annexure to KCZMA order 3149/A1/2024/KCZMA, 06.12.2024 (66 panchayats, 36 municipalities and 5 corporations in CRZ-II). Some panchayats are listed under two categories; the app shows both.
+- Position check: neighbouring sheets meet within a few metres; the Thangassery lighthouse falls within about 50 m of its known coordinates.
+- KCZMA copyright policy: free reproduction without permission if accurate and the source is acknowledged.
