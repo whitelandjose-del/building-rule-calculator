@@ -78,3 +78,10 @@ G1,G2: 300 3; 1500 3.6; 6000 5; above 6. G3: 250 1.2; 750 3; above 5. H: 500 3.6
 Provisos: 3 m motorable where off-street parking is required; the old fourth proviso (A1 <=8 units 2.4 m) was omitted from R28 but stays as R29(4)(i). Tolerance 20 cm on short stretches (not high-rise). High-rise 5 m or more (R81(5)). R28(2),(3) strictest occupancy on total floor area. R50(3) small plots exempt.
 LPG white category storage 6 m is a 2021 KPBR proviso; the KMBR 2021 amendment was not available, so the app shows it for KPBR only.
 App reading: in mixed use the "single unit, no minimum" relief is not used.
+
+== Zones tab (zones.js, zones/), read 1 Jan 2027 ==
+Status: LSGD Planning list "Status of Master Plans (04.08.2026)". Zone tables were extracted from the official PDFs listed in zones.js (page numbers there are PDF pages) and compared word for word with the PDF text; Thiruvananthapuram was read by OCR from a scan.
+Sanctioned text: Thiruvananthapuram, Kochi, Kozhikode, Palakkad, Guruvayoor, Kottayam, Koothuparamba. Plan sanctioned but text from a draft or earlier report: Alappuzha, Pathanamthitta, Cherthala, Pala. Draft variation: Mattannur, Thalassery, Central City Kochi Structure Plan. Draft plans: Adoor, Chengannur, Erattupetta, Kodungallur.
+Not read: Thrissur (files missing), Kannur (access denied), Koothattukulam (site not reachable), Varkala (image pages), Chavakkad, Wadakanchery, Karunagappally (maps or scans only), and the other sanctioned towns (no document found).
+Flood, landslide, TOD and CRZ overlay rules and the industry annexures are only pointed to, not copied. "Restricted 1" and "Restricted 2" follow each plan; Erattupetta has one Restricted column.
+Source oddity kept: Guruvayur Temple Core zone has its only use in the Restricted-2 column.

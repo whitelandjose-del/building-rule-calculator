@@ -4,9 +4,11 @@
    p:1 = the rule text was read only in KPBR, so KMBR users see a "check KMBR" line · o:'kpbr' = shown for KPBR only.
    Sources: KPBR 2019 compiled up to 19.03.2025, KMBR 2019 with S.R.O. 639/2020, and the 2025 amendments G.O.(P) 54/2025 (KPBR) and 53/2025 (KMBR).
    Add a new entry by copying a line. Do not add an answer that has not been checked in the gazette. */
-const QA_CHECKED='25 Dec 2026';
+const QA_CHECKED='1 Jan 2027';
 const QA=[
 /* ---- Permit ---- */
+{t:'Permit',q:'എന്റെ plot-ന്റെ zone ഏതാണ്? അവിടെ എന്ത് പണിയാം?',e:'Which Master Plan zone is my plot in, and what can I build there?',k:'zone zoning master plan land use residential commercial mixed dry agriculture town planner restricted permitted സോൺ മാസ്റ്റർ പ്ലാൻ',
+ a:'Zone അറിയാൻ survey number വെച്ച് municipality / corporation office-ലെ Proposed Land Use map നോക്കണം. Zone അറിഞ്ഞാൽ Zones tab-ൽ local body തിരഞ്ഞെടുത്ത് ആ zone-ൽ permitted, restricted ആയ uses കാണാം. Restricted 1-ന് Town Planner-ന്റെയും Restricted 2-ന് Chief Town Planner-ന്റെയും concurrence വേണം. എല്ലാ plan-കളും ഈ app-ൽ ഇല്ല; ചിലത് draft ആണ്.',r:'Master Plan zoning regulations',h:'zones'},
 {t:'Permit',q:'വീട് പണിയാൻ building permit വേണോ?',e:'Do I need a building permit to build a house?',k:'house construction permission necessary',
  a:'വേണം. പുതിയ നിർമ്മാണം, പുനർനിർമ്മാണം, addition, extension, alteration എന്നിവയ്ക്കെല്ലാം Secretary-യുടെ building permit വേണം. Low risk building ആണെങ്കിൽ permit-ന് പകരം Acknowledgement Certificate മതി; അത് permit ആയി കണക്കാക്കും.',r:'Rule 4(2) (2025)'},
 {t:'Permit',q:'Permit ആവശ്യമില്ലാത്ത പണികൾ ഏതൊക്കെ?',e:'Which works do not need a permit?',k:'without permit exempted works painting repair plastering partition window door',
