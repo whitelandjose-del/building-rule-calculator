@@ -92,3 +92,10 @@ Source oddity kept: Guruvayur Temple Core zone has its only use in the Restricte
 - Category of each local body: annexure to KCZMA order 3149/A1/2024/KCZMA, 06.12.2024 (66 panchayats, 36 municipalities and 5 corporations in CRZ-II). Some panchayats are listed under two categories; the app shows both.
 - Position check: neighbouring sheets meet within a few metres; the Thangassery lighthouse falls within about 50 m of its known coordinates.
 - KCZMA copyright policy: free reproduction without permission if accurate and the source is acknowledged.
+
+### Houses in CRZ (checked 1 Jan 2027)
+- KCZMA order 3149/A1/2024, 06.12.2024, pages 1-5, corrected 14.07.2025 (III B NDZ: "traditional coastal community" in place of fishermen). I A / I B: no new house. II: landward of authorised road or building existing on 18.01.2019 (MoEFCC O.M. 18.09.2024), FSI as on 18.01.2019. III A beyond 50 m and III B beyond 200 m: G+1, 9 m. NDZ: authorised house rebuilt on the same plinth area.
+- III A NDZ, new house for the traditional coastal community: the notification, para 5.3(ii)(a), allows it in the NDZ of CRZ-III generally; the order says so only for III B. Shown in the app as a point to ask KCZMA.
+- The order's III B paragraph once gives the CRZ along tidal water bodies as 200 m and then as 50 m or the width, whichever is less; the app uses the second, as in para 2.3.3.
+- Islands: 50 m until the IIMP is approved (order page 4; para 10.2(iii) substituted by S.O. 5495(E)). The NOC tab showed 20 m before this.
+- Up to 300 m2 house: local body Secretary; the rest: KCZMA (order, conditions 1, 2; SoP January 2025, 5.1(i)(c), 6.1). Forms: SoP Appendix 5 and 6. "Traditional coastal community" = persons living along the coastal stretches (KCZMA order 382/A1/2025, 05.11.2025). Scrutiny fee: G.O.(Ms) 1/2015/S&TD, nil for an individual house up to 500 m2 plinth area.
